@@ -379,7 +379,7 @@ section,footer{position:relative}
 .appwin{max-width:min(1200px,calc(1.6 * (100vh - 200px)));margin:0 auto;border-radius:22px;overflow:hidden;background:rgba(255,255,255,.8);border:1px solid #fff;box-shadow:0 50px 100px -50px rgba(47,95,126,.45),0 2px 8px rgba(47,95,126,.06);transform-origin:50% 0;will-change:transform}
 .appbar{position:relative;height:50px;display:flex;align-items:center;justify-content:center;background:#F6F8F9;border-bottom:1px solid var(--line)}
 .appbar .dots{position:absolute;left:20px;display:flex;gap:7px}.appbar .dots i{width:11px;height:11px;border-radius:50%;background:#D8DEE3}
-.apptabs{position:relative;width:max-content;margin:12px auto 0;z-index:4;display:flex;gap:2px;padding:4px;border-radius:14px;background:rgba(236,240,243,.82);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(255,255,255,.9);box-shadow:0 18px 40px -18px rgba(16,32,43,.35),0 2px 6px rgba(16,32,43,.06);white-space:nowrap}
+.apptabs{position:relative;width:max-content;margin:12px auto 0;z-index:4;display:flex;gap:2px;padding:4px;border-radius:14px;background:rgba(229,235,240,.9);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(255,255,255,.95);box-shadow:0 0 0 1px rgba(16,32,43,.07),0 22px 44px -18px rgba(16,32,43,.42),0 4px 12px -2px rgba(47,95,126,.14);white-space:nowrap}
 .apptabs button{position:relative;z-index:1;padding:7px 14px;font-size:13.5px;color:var(--ink-2);border-radius:9px;transition:color .4s,background .4s;overflow:hidden}
 .apptabs button:hover{color:var(--ink);background:rgba(255,255,255,.45)}
 .apptabs button.on{color:var(--ink)}.apptabs button.on:hover{background:none}
@@ -387,7 +387,7 @@ section,footer{position:relative}
 .apptabs button.on b{animation:tabprog 6s linear forwards}
 .apptabs.paused button.on b{animation-play-state:paused}
 @keyframes tabprog{to{transform:scaleX(1)}}
-.apptab-ind{position:absolute;top:4px;bottom:4px;left:4px;background:#fff;border-radius:9px;box-shadow:0 1px 2px rgba(16,32,43,.08),0 4px 10px -4px rgba(16,32,43,.12);transition:transform .6s var(--ease),width .6s var(--ease)}
+.apptab-ind{position:absolute;top:4px;bottom:4px;left:4px;background:#fff;border-radius:9px;box-shadow:0 0 0 1px rgba(16,32,43,.05),0 1px 2px rgba(16,32,43,.1),0 6px 14px -6px rgba(16,32,43,.22);transition:transform .6s var(--ease),width .6s var(--ease)}
 .appscreens{position:relative;aspect-ratio:1440/900;background:#fff}
 .appscreens img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transform:scale(1.012);transition:opacity .9s var(--ease),transform 1.2s var(--ease)}
 .appscreens img.on{opacity:1;transform:none}
@@ -568,7 +568,13 @@ svg.i1v{display:none}
 .plan.c-green:hover .tag{background:rgba(46,130,100,.08)}.plan.c-iris:hover li::before{border-color:#5E54A8}
 /* pay-as-you-go in steel */
 /* golden-ratio line variant on the proof section */
+html{touch-action:manipulation}
 #quote{position:relative;overflow:hidden}
+/* product window: a golden ratio forms behind the app window — squares first, then the spiral through them */
+#product{overflow-x:clip}
+.phi2{position:absolute;left:50%;top:44%;width:min(1760px,124vw);height:auto;aspect-ratio:1220/761.6;transform:translate(-50%,-50%);pointer-events:none;z-index:0;opacity:0;transition:opacity 1.4s var(--ease);-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 72%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 72%,transparent 100%)}
+.phi2 rect{fill:none;stroke:var(--steel);stroke-opacity:.12;stroke-width:1}
+.phi2 path{fill:none;stroke:url(#phi2G);stroke-opacity:.34;stroke-width:1.4;stroke-linecap:round}
 .phi{position:absolute;left:50%;top:50%;height:84%;width:auto;max-width:92vw;aspect-ratio:1220/761.6;transform:translate(-50%,-50%);pointer-events:none;opacity:0;transition:opacity .8s var(--ease)}
 .phi.on{opacity:1}.phi .gr{fill:none;stroke:var(--steel);stroke-opacity:.1;stroke-width:1}.phi .sp{fill:none;stroke:var(--steel);stroke-opacity:.16;stroke-width:1.2;stroke-linecap:round}
 #quote .wrap{position:relative;z-index:1}
@@ -896,6 +902,7 @@ footer{border-top:1px solid var(--line);padding:72px 0 40px;background:rgba(255,
   .pcn .pcard h3{font-size:17px;margin:6px 0 10px}.pcn .pcard p{font-size:13.5px}.pcn .pcard .q{font-size:14.5px}.pcn .pcard hr{margin:18px 0 10px}
   /* setup */
   #setup{padding:96px 0 72px}
+  .phi2{top:38%;width:170vw;transform:translate(-50%,-50%) rotate(90deg)}.phi2 rect{stroke-opacity:.2}.phi2 path{stroke-opacity:.5}
   .code-row{margin-top:40px;position:relative;z-index:2}
   .code-row .code{background:rgba(255,255,255,.97)}
   .code pre{font-size:11.5px;overflow-x:auto}
@@ -1083,6 +1090,7 @@ footer{border-top:1px solid var(--line);padding:72px 0 40px;background:rgba(255,
 
 <!-- PRODUCT WINDOW -->
 <section id="product">
+  <svg class="phi2" id="phi2" viewBox="-10 -10 1220 761.6" aria-hidden="true"><defs><linearGradient id="phi2G" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FB3D6"/><stop offset=".6" stop-color="#2F5F7E"/><stop offset="1" stop-color="#2F5F7E" stop-opacity=".4"/></linearGradient></defs><g id="phi2R"></g><path id="phi2S"/></svg>
   <div class="wrap z">
     <div class="appwin" id="win">
       <div class="appbar"><span class="dots"><i></i><i></i><i></i></span>
@@ -1810,6 +1818,19 @@ requestAnimationFrame(rcScene);
  const phi=$('#phi'),q=$('#quote');let PH=true,pc=0;phi.classList.add('on');
  (function tick(){if(PH){const r=q.getBoundingClientRect();const T=clamp((innerHeight*.9-r.top)/(r.height*.75+innerHeight*.2));pc+=(T-pc)*.05;
    sp.style.strokeDashoffset=L*(1-sm(.05,.95,pc))}requestAnimationFrame(tick)})();}
+/* ---- product window: golden ratio forms as you scroll through the section ---- */
+{const W=1200,H=W/1.6180339887;let x=0,y=0,w=W,h=H,d=`M0 ${H}`;const sq=[];
+ for(let i=0;i<10;i++){const k=i%4;
+  if(k===0){const q=h;sq.push([x,y,q]);d+=` A${q} ${q} 0 0 1 ${x+q} ${y}`;x+=q;w-=q}
+  else if(k===1){const q=w;sq.push([x,y,q]);d+=` A${q} ${q} 0 0 1 ${x+q} ${y+q}`;y+=q;h-=q}
+  else if(k===2){const q=h;sq.push([x+w-q,y,q]);d+=` A${q} ${q} 0 0 1 ${x+w-q} ${y+q}`;w-=q}
+  else{const q=w;sq.push([x,y+h-q,q]);d+=` A${q} ${q} 0 0 1 ${x} ${y+h-q}`;h-=q}}
+ const g=$('#phi2R'),sp=$('#phi2S'),sec=$('#product');
+ g.innerHTML=`<rect x="0" y="0" width="${W}" height="${H.toFixed(1)}"/>`+sq.map(([a,b,q])=>`<rect x="${a.toFixed(1)}" y="${b.toFixed(1)}" width="${q.toFixed(1)}" height="${q.toFixed(1)}"/>`).join('');
+ sp.setAttribute('d',d);const L=sp.getTotalLength();sp.style.strokeDasharray=L;sp.style.strokeDashoffset=L;
+ const rs=[...g.children].map(r=>{const l=r.getTotalLength();r.style.strokeDasharray=l;r.style.strokeDashoffset=l;return [r,l]});
+ const svg=$('#phi2'),pst=$('#pStage'),pb=$('#problem');let pc=0;(function tick(){const r=sec.getBoundingClientRect();if(r.top<innerHeight*1.2&&r.bottom>-200){const ok=pst.classList.contains('popped')||pb.getBoundingClientRect().bottom<innerHeight*.4;svg.style.opacity=ok?1:0;const T=ok?clamp((innerHeight*.75-r.top)/(r.height*.7)):0;pc+=(T-pc)*.04;
+   rs.forEach(([el,l],i)=>{el.style.strokeDashoffset=l*(1-sm(i*.055,i*.055+.3,pc))});sp.style.strokeDashoffset=L*(1-sm(.3,.95,pc))}requestAnimationFrame(tick)})();}
 /* fit the security illustrations into whatever height the card has */
 function fitIll(){$$('.scard .vis').forEach(v=>{const il=v.querySelector('div.ill');if(!il)return;il.style.transform='';const cs=getComputedStyle(v),avail=v.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),need=il.scrollHeight;il.style.transform=need>avail?`scale(${Math.max(.6,avail/need).toFixed(3)})`:''})}
 document.fonts.ready.then(fitIll);addEventListener('resize',fitIll);
