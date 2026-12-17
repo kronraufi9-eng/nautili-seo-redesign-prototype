@@ -744,7 +744,7 @@ footer{border-top:1px solid var(--line);padding:72px 0 40px;background:rgba(255,
   .pcn .pcard{position:relative;left:auto!important;top:auto!important;width:auto;display:flex;flex-direction:column}
   .pcn .pcard hr{margin-top:auto}
   .pcn.popped{opacity:0;transform:translateY(-30px) scale(.96);filter:blur(8px)}
-  #pStage .stat{transform-origin:50% 0;transform:scale(var(--sk,1))}
+  #pStage .stat{transform-origin:50% 0;transform:translateY(var(--sy,0px)) scale(var(--sk,1))}
   /* SETUP */
   #setup{padding:110px 0 96px}
   .code-row{margin-top:56px}
@@ -1607,7 +1607,7 @@ function layoutProblem(){const W=vw(),H=innerHeight;const headB=pHead.offsetTop+
     const slotTop=H-pad-pch, sf=Math.min(W*(MOB?1.42:1.05)/1560,(slotTop-88)/780*1.08), free=Math.max(0,slotTop-12-80-780*sf), off=free*.5;
     pBox.style.bottom=(pad+off)+'px';
     const s0=Math.min(sf*.78,(H-headB-30)/700);
-    PG={W,H,sf,s0,top0:headB+34-120*s0,topf:80+off-120*sf};pStage.style.setProperty('--sk',Math.max(1,(MOB?.88:.6)/sf).toFixed(3));return}
+    PG={W,H,sf,s0,top0:headB+34-120*s0,topf:80+off-120*sf};pStage.style.setProperty('--sk',Math.max(1,(MOB?.88:.6)/sf).toFixed(3));pStage.style.setProperty('--sy',(MOB?30/sf:0).toFixed(1)+'px');return}
   const sf=Math.min(W/1600,(H-20)/790,1.25), s0=Math.min(sf*.78,(H-headB-30)/700);
   PG={W,H,sf,s0,top0:headB+34-120*s0,topf:H-900*sf};
   if(SMALL){const m=MQM.matches,ps=W*(m?1.45:.88)/1540;pStage.style.setProperty('--ps',ps.toFixed(4));pStage.style.setProperty('--sk',((m?.56:.75)/ps).toFixed(3))}}
