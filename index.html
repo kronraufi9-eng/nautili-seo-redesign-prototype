@@ -936,9 +936,8 @@ footer{border-top:1px solid var(--line);padding:72px 0 40px;background:rgba(255,
   #pPin{height:100svh}
 
   /* the product window rises into the space the bubble leaves when it pops */
-  #product.afterpop{margin-top:-50vh;margin-top:-50svh}
-  #product>.wrap{opacity:0;transform:translateY(40px);pointer-events:none;transition:opacity .8s var(--ease),transform 1s var(--ease)}
-  #product.after-pop>.wrap{opacity:1;transform:none;pointer-events:auto;transition-delay:.05s}
+  /* bubble → product: the popped bubble scrolls away, a little white space, then the product window, as a normal scroll */
+  #product.afterpop{margin-top:0;padding-top:9svh}
   .pcn{display:block;left:16px;right:16px;bottom:30px;height:var(--pch,260px)}
   .pcn .pcard{position:absolute;left:0!important;right:0;top:0!important;height:100%;padding:24px 22px 26px;opacity:1;filter:none;transform:translate3d(0,78vh,0);transform-origin:50% 0;visibility:hidden;transition:transform .6s cubic-bezier(.5,0,.75,.2),visibility 0s linear .6s,background .5s var(--ease),box-shadow .5s var(--ease);background:linear-gradient(160deg,#fff,#F9FBFC);will-change:transform;box-shadow:0 18px 34px -24px rgba(47,95,126,.34)}
   /* a real deck: the new card travels up on a soft curve; the ones below step back and peek above it */
@@ -1691,7 +1690,7 @@ function updProblem(){if(SMALL)return;const r=prob.getBoundingClientRect();
   if(r.bottom<0||r.top>innerHeight)return;const p=clamp(-r.top/(r.height-innerHeight));
   if(NAR&&MOB){pTween(r.top<=1?1:0);
     const tops=pcards.map(c=>c.getBoundingClientRect().top),sl=pSlot;pcards.forEach((c,i)=>{const nx=tops[i+1];const cov=nx!==undefined&&nx<=sl+12*(i+1)+40;if(c._b!==cov){c._b=cov;c.classList.toggle('back',cov)}});
-    const db=pDeckEl.getBoundingClientRect().bottom,pop=db<innerHeight*1.02;   /* the bubble pops while the full deck is still held */
+    const db=pDeckEl.getBoundingClientRect().bottom,pop=db<innerHeight*1.3;   /* the bubble pops while the full deck is still held */
     pStage.classList.toggle('popped',pop);pDeckEl.classList.toggle('popped',pop);$('#product').classList.toggle('after-pop',pop);if(!pZraf)pApply();return}
   const z=smooth(clamp(p/.3));const sc=PG.s0+(PG.sf-PG.s0)*z, top=PG.top0+(PG.topf-PG.top0)*z;
   const out=0;
@@ -2120,9 +2119,9 @@ let ticking=false;
 function onScroll(){onHdr();if(!ticking){ticking=true;requestAnimationFrame(()=>{ticking=false;updProblem();updJourney();updHarness();updGateway();updRollout();updWorld();updStack();updThread();
   const wr=win.getBoundingClientRect();if(!SMALL&&wr.top<innerHeight&&wr.bottom>0){const p=clamp(1-(wr.top-innerHeight*.35)/(innerHeight*.65));win.style.transform=`perspective(1600px) rotateX(${(1-ease(p))*10}deg) scale(${.94+.06*ease(p)})`;win.style.opacity=.55+.45*ease(p)}})}}
 addEventListener('scroll',onScroll,{passive:true});
-let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{layout();onScroll()},120)});
+let rz,rzW=innerWidth,rzH=innerHeight;addEventListener('resize',e=>{const w=innerWidth,h=innerHeight;if(e.isTrusted&&MOB&&w===rzW&&Math.abs(h-rzH)<160){onScroll();return}rzW=w;rzH=h;clearTimeout(rz);rz=setTimeout(()=>{layout();onScroll()},120)});
 const heroH=()=>{const r=heroSec.getBoundingClientRect();return clamp(-r.top/r.height)};
-function frame(now){if(hxOn&&Math.abs(hxT-hxC)>.0003){hxC+=(hxT-hxC)*.06;renderHarness(hxC)}if(hxOn&&hxS0){const q=hxQ(now);if(q!==hxLastQ){hxLastQ=q;hxStory(q)}}R1.draw(now,heroH());R2.draw(now,0);requestAnimationFrame(frame)}
+let fN=0;function frame(now){if(hxOn&&Math.abs(hxT-hxC)>.0003){hxC+=(hxT-hxC)*.06;renderHarness(hxC)}if(hxOn&&hxS0){const q=hxQ(now);if(q!==hxLastQ){hxLastQ=q;hxStory(q)}}fN++;if(!MOB||fN%2===0){R1.draw(now,heroH());R2.draw(now,0)}requestAnimationFrame(frame)}
 document.fonts.ready.then(()=>{layout();onScroll();requestAnimationFrame(frame)});
 /* entrance: wait for the font stylesheet + fonts (capped), re-run layout with real fonts, then lift the entrance and play the hero */
 {const t0=performance.now(),wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -2132,7 +2131,7 @@ document.fonts.ready.then(()=>{layout();onScroll();requestAnimationFrame(frame)}
  Promise.race([fonts,wait(1800)]).then(()=>{layout();onScroll();return wait(Math.max(0,900-(performance.now()-t0)))}).then(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.add('ready'))))}
 addEventListener('load',()=>{layout();onScroll()});
 new IntersectionObserver(es=>{if(es[0].isIntersecting)buildThread()},{rootMargin:'200px 0px'}).observe($('#setup'));
-let lastH=0;new ResizeObserver(()=>{const h=document.documentElement.scrollHeight;if(Math.abs(h-lastH)<2)return;lastH=h;clearTimeout(rz);rz=setTimeout(()=>{buildThread()},200)}).observe(document.body);
+let lastH=0,rzT;new ResizeObserver(()=>{const h=document.documentElement.scrollHeight;if(Math.abs(h-lastH)<2)return;lastH=h;clearTimeout(rzT);rzT=setTimeout(()=>{buildThread()},200)}).observe(document.body);
 })();
 </script>
 </body>
