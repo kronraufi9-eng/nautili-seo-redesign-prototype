@@ -406,7 +406,7 @@ section,footer{position:relative}
 .apptabs button.on{color:var(--ink)}.apptabs button.on:hover{background:none}
 .apptabs button b{position:absolute;left:12px;right:12px;bottom:3px;height:2px;border-radius:2px;background:var(--steel);transform:scaleX(0);transform-origin:left;opacity:.55}
 .apptabs button.on b{animation:tabprog 6s linear forwards}
-.apptabs.paused button.on b{animation-play-state:paused}
+.apptabs.paused button.on b{animation:none;transform:scaleX(1);transition:transform .45s var(--ease)}   /* paused (hovering): the line stays as a full underline instead of freezing at zero */
 @keyframes tabprog{to{transform:scaleX(1)}}
 .apptab-ind{position:absolute;top:4px;bottom:4px;left:4px;background:#fff;border-radius:9px;box-shadow:0 0 0 1px rgba(16,32,43,.05),0 1px 2px rgba(16,32,43,.1),0 6px 14px -6px rgba(16,32,43,.22);transition:transform .6s var(--ease),width .6s var(--ease)}
 .appscreens{position:relative;aspect-ratio:1440/900;background:#fff}
@@ -1617,7 +1617,7 @@ const appTabs=$('#appTabs'), appBtns=$$('#appTabs button'), appImgs=$$('.appscre
 const appPlace=()=>{const b=appBtns[appI];appInd.style.width=b.offsetWidth+'px';appInd.style.transform=`translateX(${b.offsetLeft-4}px)`};
 function appShow(i){appI=i;appBtns.forEach((b,k)=>{b.classList.toggle('on',k===i);const bar=b.querySelector('b');bar.style.animation='none';void bar.offsetWidth;bar.style.animation=''});appImgs.forEach((im,k)=>im.classList.toggle('on',k===i));appPlace();if(appTabs.scrollWidth>appTabs.clientWidth+1){const b=appBtns[i];appTabs.scrollTo({left:Math.max(0,b.offsetLeft-(appTabs.clientWidth-b.offsetWidth)/2),behavior:RM?'auto':'smooth'})}clearTimeout(appTimer);appTimer=setTimeout(()=>{if(!appTabs.classList.contains('paused'))appShow((appI+1)%appBtns.length)},MQM.matches?10400:7000);appExplain(i)}
 appBtns.forEach((b,k)=>b.addEventListener('click',()=>appShow(k)));
-[$('#win'),appTabs].forEach(el=>{el.addEventListener('mouseenter',()=>appTabs.classList.add('paused'));el.addEventListener('mouseleave',()=>{appTabs.classList.remove('paused');appShow(appI)})});
+[$('#win'),appTabs].forEach(el=>{el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')appTabs.classList.add('paused')});el.addEventListener('pointerleave',e=>{if(e.pointerType!=='mouse')return;appTabs.classList.remove('paused');appShow(appI)})});   /* only a real mouse pauses; taps never freeze the tabs */
 document.fonts.ready.then(()=>appShow(0));addEventListener('resize',appPlace);
 
 /* ===== line ribbon (canvas) ===== */
