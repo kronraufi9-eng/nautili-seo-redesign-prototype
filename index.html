@@ -1,14 +1,16 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="robots" content="noindex, nofollow, noarchive">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
 <title>Nautili · AI gateway for knowing, controlling and cutting AI spend</title>
 <meta name="description" content="Know what every developer’s AI costs. Then cut it. Nautili puts a name on every request, enforces budgets before the spend happens, and routes work to cheaper models that pass a test on your own traffic.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Chivo+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Chivo+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet';window.__fcss=1;dispatchEvent(new Event('fcss'))">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Chivo+Mono:wght@400;500&display=swap"><style>#intro{display:none}</style></noscript>
+<script>/* safety net: never leave the entrance up if something fails */setTimeout(function(){document.documentElement.classList.add('ready')},4000)</script>
 <style>
 :root{
   --ink:#10202B; --ink-2:#55626B; --ink-3:#8A959C;
@@ -26,6 +28,7 @@ html{scroll-behavior:auto;-webkit-text-size-adjust:100%}
 body{font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.5;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a,button,[role=button]{-webkit-tap-highlight-color:transparent}
 img{display:block;max-width:100%}
 .wrap{width:min(1280px,100% - 32px);margin:0 auto;position:relative}
 .mono{font-family:var(--mono)}
@@ -53,6 +56,20 @@ img{display:block;max-width:100%}
 .link:hover span{transform:translateX(4px)}
 /* glass */
 .glass{background:rgba(255,255,255,.78);border:1px solid var(--glass-b);border-radius:var(--r-card);box-shadow:var(--shadow)}
+/* entrance: shows in the very first paint, lifts when fonts + layout are ready, then the hero plays */
+#intro{position:fixed;inset:0;z-index:100;background:var(--bg);transition:opacity .8s var(--ease),visibility 0s linear .8s}
+/* a faint golden ratio forms across the screen: the squares divide, then the spiral draws through them */
+#intro .lphi{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-linecap:round}
+#intro .lphi-p{display:none}
+@media (orientation:portrait){#intro .lphi{display:none}#intro .lphi-p{display:block}}
+#intro .lphi-p .lsq path{stroke-width:2}#intro .lphi-p .lsp{stroke-width:2.6}
+#intro .lsq path{stroke:var(--steel);stroke-width:1;stroke-opacity:.09;stroke-dasharray:1;stroke-dashoffset:1;animation:phiDraw .9s var(--ease) var(--d) forwards}
+#intro .lsp{stroke:var(--steel);stroke-width:1.4;stroke-opacity:.22;stroke-dasharray:1;stroke-dashoffset:1;animation:phiDraw 1.6s cubic-bezier(.45,.05,.25,1) .15s forwards}
+@keyframes phiDraw{to{stroke-dashoffset:0}}
+html.ready #intro{opacity:0;visibility:hidden}
+html:not(.ready) .load{animation-play-state:paused}
+#ribbon{opacity:0;transition:opacity 1.6s var(--ease) .25s}
+html.ready #ribbon{opacity:1}
 /* reveal */
 .rv{opacity:0;transform:translateY(28px);filter:blur(6px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease),filter 1.1s var(--ease)}
 .rv.in{opacity:1;transform:none;filter:none}
@@ -272,7 +289,7 @@ section,footer{position:relative}
 .hx-prom b{display:block;font-weight:400;font-size:16px}
 .hx-prom span{font-size:13px;color:var(--ink-2)}
 
-#harness .pinwrap{height:420vh}
+#harness .pinwrap{height:260vh}
 .hx-rib{position:absolute;left:-2400px;top:0;width:3840px;height:900px;z-index:3}
 .hx-pane{position:absolute;left:280px;top:120px;width:1000px;height:640px;border-radius:30px;background:linear-gradient(160deg,rgba(255,255,255,.86),rgba(241,245,248,.8));border:1px solid #fff;box-shadow:0 50px 90px -40px rgba(47,95,126,.38),0 2px 6px rgba(47,95,126,.06);z-index:1;clip-path:inset(50% 50% 50% 50%)}
 .hx-glass{position:absolute;left:0;top:0;width:1440px;height:900px;z-index:1;clip-path:inset(50% 50% 50% 50%);will-change:clip-path}
@@ -449,6 +466,7 @@ section,footer{position:relative}
 .whover.on{opacity:1}
 .wzoom{position:absolute;right:max(24px,calc(50% - 680px));bottom:60px;display:flex;flex-direction:column;border-radius:14px;overflow:hidden}
 .wzoom button{width:44px;height:44px;font-size:20px;color:var(--ink-2)}.wzoom button:hover{background:rgba(16,32,43,.05)}
+.whint .tp{display:none}@media (hover:none){.whint .hv{display:none}.whint .tp{display:inline}}
 .whint{position:absolute;right:max(90px,calc(50% - 600px));bottom:70px;font-size:13px;color:var(--ink-3)}
 /* ---------- security pinned stack ---------- */
 .sec-intro{text-align:center;padding:150px 16px 40px}
@@ -732,6 +750,9 @@ footer{border-top:1px solid var(--line);padding:72px 0 40px;background:rgba(255,
    text that would get too small moves into screen space (problem points, journey card, spine cards, rollout steps). */
 .nav-menu,.mnav,.pcards,.pcn,.jcards,.xplist,.gw-rod,.ro-rod{display:none}
 @media (max-width:1099px){
+  /* reveals: quicker and without blur, so fast scrolling never shows ghosted text over the art */
+  .rv{transform:translateY(16px);filter:none;transition:opacity .6s var(--ease),transform .7s var(--ease)}
+  .rv.d1{transition-delay:.06s}.rv.d2{transition-delay:.12s}.rv.d3{transition-delay:.18s}.rv.d4{transition-delay:.24s}
   /* header: Product · Docs · Pricing + two buttons */
   .nav-l{gap:20px}
   .nav-links{display:flex}.nav-links a{min-height:44px}
@@ -843,7 +864,17 @@ footer{border-top:1px solid var(--line);padding:72px 0 40px;background:rgba(255,
   header.menu-open .nav-menu i:first-child{transform:translateY(3.75px) rotate(45deg)}
   header.menu-open .nav-menu i:last-child{transform:translateY(-3.75px) rotate(-45deg)}
   .mnav{display:block;position:absolute;left:0;right:0;top:100%;padding:4px 16px 20px;background:var(--bg);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);box-shadow:0 1px 0 var(--line),0 30px 40px -30px rgba(16,32,43,.3);opacity:0;transform:translateY(-8px);visibility:hidden;transition:opacity .45s var(--ease),transform .45s var(--ease),visibility 0s linear .45s}
-  header.menu-open .mnav{opacity:1;transform:none;visibility:visible;transition:opacity .45s var(--ease),transform .45s var(--ease),visibility 0s}
+  /* open: the sheet is opaque at once (no page showing through); its contents rise in. close: the sheet fades quickly */
+  .mnav{transition:opacity .25s ease-out,transform .25s ease-out,visibility 0s linear .25s!important}
+  header.menu-open .mnav{opacity:1;transform:none;visibility:visible;transition:visibility 0s!important}
+  header.menu-open{transition:none!important}
+  .mnav>*{opacity:0;transform:translateY(-6px);transition:opacity .2s ease-out,transform .2s ease-out}
+  header.menu-open .mnav>*{opacity:1;transform:none;transition:opacity .45s var(--ease) .05s,transform .55s var(--ease) .05s}
+  /* press: a soft squeeze of the whole card, never the grey system box */
+  .mnav .mch,.mnav .mtile,.mnav .mgo,.mnav .btn{transition:transform .4s var(--ease),background .3s var(--ease)}
+  .mnav .mch:has(>.mh:active),.mnav .mtile:active,.mnav .mgo:active,.mnav .btn:active{transform:scale(.975);transition-duration:.12s}
+  .mnav .mlinks a{transition:color .2s,opacity .2s}.mnav .mlinks a:active{color:var(--ink);opacity:.6}
+  .msign{transition:opacity .2s}.msign:active{opacity:.5}
   .mnav>a{display:flex;align-items:center;min-height:48px;font-size:17px;color:var(--ink);border-bottom:1px solid var(--line)}
   .mnav{position:fixed!important;top:64px!important;bottom:0;height:calc(100svh - 64px);display:flex!important;flex-direction:column;overflow-y:auto;padding:8px 16px calc(24px + env(safe-area-inset-bottom))!important;background:var(--bg)!important;box-shadow:none!important}
   .mnav-ctas{display:flex;flex-direction:column;gap:10px;margin-top:auto;padding-top:20px}.mnav-ctas .btn{justify-content:center}
@@ -895,10 +926,11 @@ footer{border-top:1px solid var(--line);padding:72px 0 40px;background:rgba(255,
   #problem{height:640vh}
   /* the product window rises into the space the bubble leaves when it pops */
   #product.afterpop{margin-top:-50vh;margin-top:-50svh}
-  #product>.wrap{opacity:0;transform:translateY(60px);pointer-events:none;transition:opacity 1.4s var(--ease),transform 1.6s var(--ease)}
-  #product.after-pop>.wrap{opacity:1;transform:none;pointer-events:auto;transition-delay:.25s}
+  #product>.wrap{opacity:0;transform:translateY(40px);pointer-events:none;transition:opacity .8s var(--ease),transform 1s var(--ease)}
+  #product.after-pop>.wrap{opacity:1;transform:none;pointer-events:auto;transition-delay:.05s}
   .pcn{display:block;left:16px;right:16px;bottom:30px;height:var(--pch,260px)}
-  .pcn .pcard{position:absolute;left:0!important;right:0;top:0!important;height:100%;padding:24px 22px 26px;opacity:1;filter:none;transform:translate3d(0,110vh,0);transition:none;background:linear-gradient(160deg,#fff,#F9FBFC);will-change:transform;box-shadow:0 18px 34px -24px rgba(47,95,126,.34)}
+  .pcn .pcard{position:absolute;left:0!important;right:0;top:0!important;height:100%;padding:24px 22px 26px;opacity:1;filter:none;transform:translate3d(0,110vh,0);visibility:hidden;transition:transform .55s cubic-bezier(.55,0,.8,.4),visibility 0s linear .55s;background:linear-gradient(160deg,#fff,#F9FBFC);will-change:transform;box-shadow:0 18px 34px -24px rgba(47,95,126,.34)}
+  .pcn .pcard.up{transform:none;visibility:visible;transition:transform .75s cubic-bezier(.16,.84,.3,1),visibility 0s}
   .pcn .pcard h3{font-size:17px;margin:6px 0 10px}.pcn .pcard p{font-size:13.5px}.pcn .pcard .q{font-size:14.5px}.pcn .pcard hr{margin:18px 0 10px}
   /* setup */
   #setup{padding:96px 0 72px}
@@ -1021,6 +1053,10 @@ footer{border-top:1px solid var(--line);padding:72px 0 40px;background:rgba(255,
   .urlbox{font-size:min(14px,calc((100vw - 108px) / 27));padding:8px 8px 8px 14px;gap:8px;margin-top:32px;border-radius:18px}
   .urlbox code{white-space:nowrap;overflow:visible;line-height:1.5;flex:1;min-width:0}
   .urlbox .caret{display:none}
+  @media (max-width:520px){   /* two lines: readable type instead of a squeezed single line */
+    .urlbox{font-size:min(15px,calc((100vw - 112px) / 20.5));padding:12px 10px 12px 18px}
+    .urlbox code{white-space:normal;min-height:3em}.urlbox .uk{display:block}.urlbox .uv{white-space:nowrap}
+  }
   .copy{width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:12px}
   .copy .ct{display:none}.copy svg{display:block}
   /* footer */
@@ -1038,10 +1074,12 @@ footer{border-top:1px solid var(--line);padding:72px 0 40px;background:rgba(255,
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
   .rv,.pcard,.load{opacity:1!important;transform:none!important;filter:none!important}
+  #intro{display:none}#ribbon{opacity:1}
 }
 </style>
 </head>
 <body>
+<div id="intro" aria-hidden="true"><svg class="lphi" viewBox="0 0 1618 1000" preserveAspectRatio="xMidYMid slice"><g class="lsq"><path pathLength="1" d="M1000.0 0.0L1000.0 1000.0" style="--d:0.00s"/><path pathLength="1" d="M1000.0 618.0L1618.0 618.0" style="--d:0.06s"/><path pathLength="1" d="M1236.0 618.0L1236.0 1000.0" style="--d:0.12s"/><path pathLength="1" d="M1000.0 764.0L1236.0 764.0" style="--d:0.18s"/><path pathLength="1" d="M1146.0 618.0L1146.0 764.0" style="--d:0.24s"/><path pathLength="1" d="M1146.0 708.0L1236.0 708.0" style="--d:0.30s"/><path pathLength="1" d="M1180.0 708.0L1180.0 764.0" style="--d:0.36s"/><path pathLength="1" d="M1146.0 730.0L1180.0 730.0" style="--d:0.42s"/></g><path class="lsp" pathLength="1" d="M0.0 1000.0 L2.1 934.6 L8.6 869.5 L19.2 804.9 L34.1 741.2 L53.1 678.6 L76.1 617.3 L103.1 557.7 L134.0 500.0 L168.5 444.4 L206.6 391.2 L248.2 340.7 L292.9 292.9 L340.7 248.2 L391.2 206.6 L444.4 168.5 L500.0 134.0 L557.7 103.1 L617.3 76.1 L678.6 53.1 L741.2 34.1 L804.9 19.2 L869.5 8.6 L934.6 2.1 L1000.0 0.0 L1040.4 1.3 L1080.7 5.3 L1120.6 11.9 L1160.0 21.1 L1198.6 32.8 L1236.5 47.0 L1273.3 63.7 L1309.0 82.8 L1343.3 104.2 L1376.2 127.7 L1407.5 153.4 L1437.0 181.0 L1464.6 210.5 L1490.3 241.8 L1513.8 274.7 L1535.2 309.0 L1554.3 344.7 L1571.0 381.5 L1585.2 419.4 L1596.9 458.0 L1606.1 497.4 L1612.7 537.3 L1616.7 577.6 L1618.0 618.0 L1617.2 643.0 L1614.7 667.9 L1610.7 692.5 L1605.0 716.9 L1597.7 740.8 L1588.9 764.2 L1578.6 787.0 L1566.8 809.0 L1553.6 830.2 L1539.1 850.5 L1523.2 869.9 L1506.1 888.1 L1487.9 905.2 L1468.5 921.1 L1448.2 935.6 L1427.0 948.8 L1405.0 960.6 L1382.2 970.9 L1358.8 979.7 L1334.9 987.0 L1310.5 992.7 L1285.9 996.7 L1261.0 999.2 L1236.0 1000.0 L1220.6 999.5 L1205.2 998.0 L1190.0 995.5 L1174.9 992.0 L1160.1 987.5 L1145.7 982.0 L1131.6 975.7 L1118.0 968.4 L1104.9 960.2 L1092.3 951.2 L1080.4 941.4 L1069.1 930.9 L1058.6 919.6 L1048.8 907.7 L1039.8 895.1 L1031.6 882.0 L1024.3 868.4 L1018.0 854.3 L1012.5 839.9 L1008.0 825.1 L1004.5 810.0 L1002.0 794.8 L1000.5 779.4 L1000.0 764.0 L1000.3 754.5 L1001.2 744.9 L1002.8 735.5 L1005.0 726.2 L1007.7 717.1 L1011.1 708.1 L1015.1 699.4 L1019.6 691.0 L1024.6 682.9 L1030.2 675.1 L1036.2 667.7 L1042.8 660.8 L1049.7 654.2 L1057.1 648.2 L1064.9 642.6 L1073.0 637.6 L1081.4 633.1 L1090.1 629.1 L1099.1 625.7 L1108.2 623.0 L1117.5 620.8 L1126.9 619.2 L1136.5 618.3 L1146.0 618.0 L1151.9 618.2 L1157.7 618.8 L1163.6 619.7 L1169.3 621.1 L1174.9 622.8 L1180.4 624.9 L1185.8 627.3 L1191.0 630.1 L1196.0 633.2 L1200.8 636.6 L1205.3 640.3 L1209.6 644.4 L1213.7 648.7 L1217.4 653.2 L1220.8 658.0 L1223.9 663.0 L1226.7 668.2 L1229.1 673.6 L1231.2 679.1 L1232.9 684.7 L1234.3 690.4 L1235.2 696.3 L1235.8 702.1 L1236.0 708.0 L1235.9 711.7 L1235.5 715.3 L1234.9 718.9 L1234.1 722.5 L1233.0 726.0 L1231.7 729.4 L1230.2 732.8 L1228.5 736.0 L1226.6 739.1 L1224.4 742.1 L1222.1 744.9 L1219.6 747.6 L1216.9 750.1 L1214.1 752.4 L1211.1 754.6 L1208.0 756.5 L1204.8 758.2 L1201.4 759.7 L1198.0 761.0 L1194.5 762.1 L1190.9 762.9 L1187.3 763.5 L1183.7 763.9 L1180.0 764.0 L1177.8 763.9 L1175.6 763.7 L1173.4 763.3 L1171.2 762.8 L1169.1 762.2 L1167.0 761.4 L1165.0 760.5 L1163.0 759.4 L1161.1 758.3 L1159.3 757.0 L1157.6 755.6 L1156.0 754.0 L1154.4 752.4 L1153.0 750.7 L1151.7 748.9 L1150.6 747.0 L1149.5 745.0 L1148.6 743.0 L1147.8 740.9 L1147.2 738.8 L1146.7 736.6 L1146.3 734.4 L1146.1 732.2 L1146.0 730.0 L1146.0 728.6 L1146.2 727.1 L1146.4 725.7 L1146.7 724.3 L1147.2 722.9 L1147.7 721.6 L1148.3 720.3 L1148.9 719.0 L1149.7 717.8 L1150.5 716.6 L1151.5 715.5 L1152.4 714.4 L1153.5 713.5 L1154.6 712.5 L1155.8 711.7 L1157.0 710.9 L1158.3 710.3 L1159.6 709.7 L1160.9 709.2 L1162.3 708.7 L1163.7 708.4 L1165.1 708.2 L1166.6 708.0 L1168.0 708.0 L1168.8 708.0 L1169.6 708.1 L1170.3 708.2 L1171.1 708.4 L1171.9 708.6 L1172.6 708.9 L1173.3 709.2 L1174.0 709.6 L1174.7 710.0 L1175.3 710.5 L1175.9 711.0 L1176.5 711.5 L1177.0 712.1 L1177.5 712.7 L1178.0 713.3 L1178.4 714.0 L1178.8 714.7 L1179.1 715.4 L1179.4 716.1 L1179.6 716.9 L1179.8 717.7 L1179.9 718.4 L1180.0 719.2 L1180.0 720.0"/></svg><svg class="lphi lphi-p" viewBox="0 0 1000 1618" preserveAspectRatio="xMidYMid slice"><g transform="translate(1000 0) rotate(90)"><g class="lsq"><path pathLength="1" d="M1000.0 0.0L1000.0 1000.0" style="--d:0.00s"/><path pathLength="1" d="M1000.0 618.0L1618.0 618.0" style="--d:0.06s"/><path pathLength="1" d="M1236.0 618.0L1236.0 1000.0" style="--d:0.12s"/><path pathLength="1" d="M1000.0 764.0L1236.0 764.0" style="--d:0.18s"/><path pathLength="1" d="M1146.0 618.0L1146.0 764.0" style="--d:0.24s"/><path pathLength="1" d="M1146.0 708.0L1236.0 708.0" style="--d:0.30s"/><path pathLength="1" d="M1180.0 708.0L1180.0 764.0" style="--d:0.36s"/><path pathLength="1" d="M1146.0 730.0L1180.0 730.0" style="--d:0.42s"/></g><path class="lsp" pathLength="1" d="M0.0 1000.0 L2.1 934.6 L8.6 869.5 L19.2 804.9 L34.1 741.2 L53.1 678.6 L76.1 617.3 L103.1 557.7 L134.0 500.0 L168.5 444.4 L206.6 391.2 L248.2 340.7 L292.9 292.9 L340.7 248.2 L391.2 206.6 L444.4 168.5 L500.0 134.0 L557.7 103.1 L617.3 76.1 L678.6 53.1 L741.2 34.1 L804.9 19.2 L869.5 8.6 L934.6 2.1 L1000.0 0.0 L1040.4 1.3 L1080.7 5.3 L1120.6 11.9 L1160.0 21.1 L1198.6 32.8 L1236.5 47.0 L1273.3 63.7 L1309.0 82.8 L1343.3 104.2 L1376.2 127.7 L1407.5 153.4 L1437.0 181.0 L1464.6 210.5 L1490.3 241.8 L1513.8 274.7 L1535.2 309.0 L1554.3 344.7 L1571.0 381.5 L1585.2 419.4 L1596.9 458.0 L1606.1 497.4 L1612.7 537.3 L1616.7 577.6 L1618.0 618.0 L1617.2 643.0 L1614.7 667.9 L1610.7 692.5 L1605.0 716.9 L1597.7 740.8 L1588.9 764.2 L1578.6 787.0 L1566.8 809.0 L1553.6 830.2 L1539.1 850.5 L1523.2 869.9 L1506.1 888.1 L1487.9 905.2 L1468.5 921.1 L1448.2 935.6 L1427.0 948.8 L1405.0 960.6 L1382.2 970.9 L1358.8 979.7 L1334.9 987.0 L1310.5 992.7 L1285.9 996.7 L1261.0 999.2 L1236.0 1000.0 L1220.6 999.5 L1205.2 998.0 L1190.0 995.5 L1174.9 992.0 L1160.1 987.5 L1145.7 982.0 L1131.6 975.7 L1118.0 968.4 L1104.9 960.2 L1092.3 951.2 L1080.4 941.4 L1069.1 930.9 L1058.6 919.6 L1048.8 907.7 L1039.8 895.1 L1031.6 882.0 L1024.3 868.4 L1018.0 854.3 L1012.5 839.9 L1008.0 825.1 L1004.5 810.0 L1002.0 794.8 L1000.5 779.4 L1000.0 764.0 L1000.3 754.5 L1001.2 744.9 L1002.8 735.5 L1005.0 726.2 L1007.7 717.1 L1011.1 708.1 L1015.1 699.4 L1019.6 691.0 L1024.6 682.9 L1030.2 675.1 L1036.2 667.7 L1042.8 660.8 L1049.7 654.2 L1057.1 648.2 L1064.9 642.6 L1073.0 637.6 L1081.4 633.1 L1090.1 629.1 L1099.1 625.7 L1108.2 623.0 L1117.5 620.8 L1126.9 619.2 L1136.5 618.3 L1146.0 618.0 L1151.9 618.2 L1157.7 618.8 L1163.6 619.7 L1169.3 621.1 L1174.9 622.8 L1180.4 624.9 L1185.8 627.3 L1191.0 630.1 L1196.0 633.2 L1200.8 636.6 L1205.3 640.3 L1209.6 644.4 L1213.7 648.7 L1217.4 653.2 L1220.8 658.0 L1223.9 663.0 L1226.7 668.2 L1229.1 673.6 L1231.2 679.1 L1232.9 684.7 L1234.3 690.4 L1235.2 696.3 L1235.8 702.1 L1236.0 708.0 L1235.9 711.7 L1235.5 715.3 L1234.9 718.9 L1234.1 722.5 L1233.0 726.0 L1231.7 729.4 L1230.2 732.8 L1228.5 736.0 L1226.6 739.1 L1224.4 742.1 L1222.1 744.9 L1219.6 747.6 L1216.9 750.1 L1214.1 752.4 L1211.1 754.6 L1208.0 756.5 L1204.8 758.2 L1201.4 759.7 L1198.0 761.0 L1194.5 762.1 L1190.9 762.9 L1187.3 763.5 L1183.7 763.9 L1180.0 764.0 L1177.8 763.9 L1175.6 763.7 L1173.4 763.3 L1171.2 762.8 L1169.1 762.2 L1167.0 761.4 L1165.0 760.5 L1163.0 759.4 L1161.1 758.3 L1159.3 757.0 L1157.6 755.6 L1156.0 754.0 L1154.4 752.4 L1153.0 750.7 L1151.7 748.9 L1150.6 747.0 L1149.5 745.0 L1148.6 743.0 L1147.8 740.9 L1147.2 738.8 L1146.7 736.6 L1146.3 734.4 L1146.1 732.2 L1146.0 730.0 L1146.0 728.6 L1146.2 727.1 L1146.4 725.7 L1146.7 724.3 L1147.2 722.9 L1147.7 721.6 L1148.3 720.3 L1148.9 719.0 L1149.7 717.8 L1150.5 716.6 L1151.5 715.5 L1152.4 714.4 L1153.5 713.5 L1154.6 712.5 L1155.8 711.7 L1157.0 710.9 L1158.3 710.3 L1159.6 709.7 L1160.9 709.2 L1162.3 708.7 L1163.7 708.4 L1165.1 708.2 L1166.6 708.0 L1168.0 708.0 L1168.8 708.0 L1169.6 708.1 L1170.3 708.2 L1171.1 708.4 L1171.9 708.6 L1172.6 708.9 L1173.3 709.2 L1174.0 709.6 L1174.7 710.0 L1175.3 710.5 L1175.9 711.0 L1176.5 711.5 L1177.0 712.1 L1177.5 712.7 L1178.0 713.3 L1178.4 714.0 L1178.8 714.7 L1179.1 715.4 L1179.4 716.1 L1179.6 716.9 L1179.8 717.7 L1179.9 718.4 L1180.0 719.2 L1180.0 720.0"/></g></svg></div>
 <svg id="thread" aria-hidden="true"></svg>
 
 <header id="hdr">
@@ -1095,7 +1133,7 @@ footer{border-top:1px solid var(--line);padding:72px 0 40px;background:rgba(255,
     <div class="appwin" id="win">
       <div class="appbar"><span class="dots"><i></i><i></i><i></i></span>
         </div>
-      <div class="appscreens"><img class="on" src="assets/app-overview.webp" alt="Nautili Overview: paid this month, requests, cache hit rate and who is using it" width="1440" height="900"><img src="assets/app-spend.webp" alt="Nautili Spend: paid this month by day, credits, team budgets and subscriptions" width="1440" height="900"><img src="assets/app-people.webp" alt="Nautili People: every member with team, requests, spend and sessions" width="1440" height="900" loading="lazy"><img src="assets/app-traces.webp" alt="Nautili Traces: requests per day, errors, latency and every traced request" width="1440" height="900" loading="lazy"><img src="assets/app-guardrails.webp?v=2" alt="Nautili Guardrails: active guardrails with budgets, rate limits and model access" width="1440" height="900" loading="lazy"><img src="assets/app-routing.webp?v=2" alt="Nautili Routing: routing profiles, defaults, fallbacks and who picked the path" width="1440" height="900" loading="lazy"><img src="assets/app-trials.webp" alt="Nautili Trials: cheaper models tested on live traffic, running and completed" width="1440" height="900" loading="lazy"></div>
+      <div class="appscreens"><img fetchpriority="low" decoding="async" class="on" src="assets/app-overview.webp" alt="Nautili Overview: paid this month, requests, cache hit rate and who is using it" width="1440" height="900"><img fetchpriority="low" decoding="async" src="assets/app-spend.webp" alt="Nautili Spend: paid this month by day, credits, team budgets and subscriptions" width="1440" height="900"><img fetchpriority="low" decoding="async" src="assets/app-people.webp" alt="Nautili People: every member with team, requests, spend and sessions" width="1440" height="900" loading="lazy"><img fetchpriority="low" decoding="async" src="assets/app-traces.webp" alt="Nautili Traces: requests per day, errors, latency and every traced request" width="1440" height="900" loading="lazy"><img fetchpriority="low" decoding="async" src="assets/app-guardrails.webp?v=2" alt="Nautili Guardrails: active guardrails with budgets, rate limits and model access" width="1440" height="900" loading="lazy"><img fetchpriority="low" decoding="async" src="assets/app-routing.webp?v=2" alt="Nautili Routing: routing profiles, defaults, fallbacks and who picked the path" width="1440" height="900" loading="lazy"><img fetchpriority="low" decoding="async" src="assets/app-trials.webp" alt="Nautili Trials: cheaper models tested on live traffic, running and completed" width="1440" height="900" loading="lazy"></div>
     </div>
     <div class="apptabs" id="appTabs"><span class="apptab-ind" id="appInd"></span><button class="on" data-s="0">Overview<b></b></button><button data-s="1">Spend<b></b></button><button data-s="2">People<b></b></button><button data-s="3">Traces<b></b></button><button data-s="4">Guardrails<b></b></button><button data-s="5">Routing<b></b></button><button data-s="6">Trials<b></b></button></div>
     <div class="window glass" id="winOld" style="display:none">
@@ -1204,7 +1242,7 @@ footer{border-top:1px solid var(--line);padding:72px 0 40px;background:rgba(255,
     </div>
         <div class="stage" id="pStage">
       <div class="dome" id="dome">
-        <img src="assets/dome-water.webp" alt="" width="1800" height="900">
+        <img fetchpriority="low" decoding="async" src="assets/dome-water.webp" alt="" width="1800" height="900">
         <div class="bubbles" id="bubbles"></div>
       </div>
       <div class="stat" id="pStat" style="opacity:0;transition:opacity 1s var(--ease)"><div class="v">$41,280</div><div class="s">this month · owner unknown</div></div>
@@ -1249,7 +1287,7 @@ footer{border-top:1px solid var(--line);padding:72px 0 40px;background:rgba(255,
   </div>
   <div class="pinwrap" id="jPin"><div class="pin">
     <div class="jstage" id="jStage">
-      <img src="assets/journey-glass.webp" alt="One request, drawn as a ribbon, passing through four glass panes" width="1440" height="1320">
+      <img fetchpriority="low" decoding="async" src="assets/journey-glass.webp" alt="One request, drawn as a ribbon, passing through four glass panes" width="1440" height="1320">
       <div class="pglow" id="pGlow"></div>
       <div class="pulse" id="pulse"></div>
       <div class="jlabel" style="left:525px;top:378px"><b>See</b><span>Every AI dollar has an owner.</span></div>
@@ -1274,7 +1312,7 @@ footer{border-top:1px solid var(--line);padding:72px 0 40px;background:rgba(255,
   <div class="pinwrap" id="hxPin"><div class="pin">
     <div class="hx-stage" id="hxStage">
       <div class="hx-pane" id="hxPane"></div>
-      <img class="hx-glass" id="hxGlass" src="assets/harness-glass.webp" alt="" width="1440" height="900">
+      <img fetchpriority="low" decoding="async" class="hx-glass" id="hxGlass" src="assets/harness-glass.webp" alt="" width="1440" height="900">
       <div class="hx-rim" id="hxRim"></div>
       <div class="hx-drop" id="hxDrop"></div>
       <canvas class="hx-rib" id="hxRib" width="1920" height="450" aria-hidden="true"></canvas>
@@ -1302,7 +1340,7 @@ footer{border-top:1px solid var(--line);padding:72px 0 40px;background:rgba(255,
 <!-- 07 GATEWAY · spine -->
 <section id="gateway">
   <div class="sc-in" id="gwIn" style="height:1500px">
-    <img class="gw-rib" id="gwRib" src="assets/gw_spine.webp" alt="" width="1440" height="1300"><div class="ripples"><span class="ripple top"></span><span class="ripple top"></span><span class="ripple top"></span></div>
+    <img fetchpriority="low" decoding="async" class="gw-rib" id="gwRib" src="assets/gw_spine.webp" alt="" width="1440" height="1300"><div class="ripples"><span class="ripple top"></span><span class="ripple top"></span><span class="ripple top"></span></div>
     <h2 class="h2 rv center" id="gw" style="position:absolute;left:220px;top:40px;width:1000px">One gateway. Three teams get what they need from it.</h2>
     <div class="tcard l" style="left:330px;top:500px;width:560px"><p class="eyebrow" style="margin:0">Engineering leaders</p><h3>Know what AI costs per developer, and whether it’s worth it.</h3><p>Spend by team, tool and person, budgets before rollout, and a monthly report finance can read.</p><a class="link" href="#">For engineering leaders <span>→</span></a></div>
     <div class="tcard r" style="left:610px;top:760px;width:560px"><p class="eyebrow" style="margin:0">Platform teams</p><h3>One endpoint for every team, on your infrastructure.</h3><p>Self-host with Helm, keep your provider keys, set fallbacks and access rules once, and give every team the same front door.</p><a class="link" href="#">For platform teams <span>→</span></a></div>
@@ -1313,9 +1351,9 @@ footer{border-top:1px solid var(--line);padding:72px 0 40px;background:rgba(255,
 <!-- 08 ROLLOUT · rings -->
 <section id="rollout">
   <div class="sc-in" id="roIn" style="height:1560px">
-    <img class="ring back" src="assets/ring0_back.webp" alt="" style="top:180px"><img class="ring back" src="assets/ring1_back.webp" alt="" style="top:480px"><img class="ring back" src="assets/ring2_back.webp" alt="" style="top:780px"><img class="ring back" src="assets/ring3_back.webp" alt="" style="top:1080px">
-    <img class="ro-rib" src="assets/ro_ribbon_end.webp" alt="" width="1440" height="1560"><div class="ripples"><span class="ripple"></span><span class="ripple"></span><span class="ripple"></span></div>
-    <img class="ring front" src="assets/ring0_front.webp" alt="" style="top:180px"><img class="ring front" src="assets/ring1_front.webp" alt="" style="top:480px"><img class="ring front" src="assets/ring2_front.webp" alt="" style="top:780px"><img class="ring front" src="assets/ring3_front.webp" alt="" style="top:1080px">
+    <img fetchpriority="low" decoding="async" class="ring back" src="assets/ring0_back.webp" alt="" style="top:180px"><img fetchpriority="low" decoding="async" class="ring back" src="assets/ring1_back.webp" alt="" style="top:480px"><img fetchpriority="low" decoding="async" class="ring back" src="assets/ring2_back.webp" alt="" style="top:780px"><img fetchpriority="low" decoding="async" class="ring back" src="assets/ring3_back.webp" alt="" style="top:1080px">
+    <img fetchpriority="low" decoding="async" class="ro-rib" src="assets/ro_ribbon_end.webp" alt="" width="1440" height="1560"><div class="ripples"><span class="ripple"></span><span class="ripple"></span><span class="ripple"></span></div>
+    <img fetchpriority="low" decoding="async" class="ring front" src="assets/ring0_front.webp" alt="" style="top:180px"><img fetchpriority="low" decoding="async" class="ring front" src="assets/ring1_front.webp" alt="" style="top:480px"><img fetchpriority="low" decoding="async" class="ring front" src="assets/ring2_front.webp" alt="" style="top:780px"><img fetchpriority="low" decoding="async" class="ring front" src="assets/ring3_front.webp" alt="" style="top:1080px">
     <div style="position:absolute;left:120px;top:80px;width:460px;z-index:4" data-gap><h2 class="h2 rv">Live in an afternoon. Enforced when you’re ready.</h2><p class="lead rv d1" style="margin-top:16px;font-size:16px;max-width:420px">Move one team at a time. Nothing is blocked until you have seen what would have been.</p></div>
     <div class="rstep" style="left:960px;top:230px"><div class="w">Day 1</div><h3>Connect</h3><p>Change the base URL and key. Start on the Shared Gateway with nothing to install.</p></div>
     <div class="rstep right" style="left:120px;top:530px"><div class="w">Week 1</div><h3>Attribute</h3><p>Add team and project tags, or let key owners and vendor logins fill them in. Spend by owner appears straight away.</p></div>
@@ -1337,10 +1375,10 @@ footer{border-top:1px solid var(--line);padding:72px 0 40px;background:rgba(255,
       </div>
       <div class="rc-mid"><svg id="rcSvg" viewBox="0 0 360 560" preserveAspectRatio="none"></svg><i class="rc-rip"></i><i class="rc-rip"></i><i class="rc-rip"></i><div class="rc-orb"></div><p id="rcLbl">Nautili gateway</p></div>
       <div class="rc-models" id="rcModels">
-        <div class="rcm"><i class="lg"><img src="assets/providers/anthropic.svg" alt="Anthropic"></i><div><b>Claude Sonnet</b><span>Anthropic · coding and reasoning</span></div></div>
-        <div class="rcm"><i class="lg"><img src="assets/providers/gemini.svg" alt="Google Gemini"></i><div><b>Gemini Flash</b><span>Google · long documents, volume</span></div></div>
-        <div class="rcm"><i class="lg"><img src="assets/providers/openai.svg" alt="OpenAI"></i><div><b>GPT mini</b><span>OpenAI · small edits, sorting</span></div></div>
-        <div class="rcm"><i class="lg"><img src="assets/providers/mistralai.svg" alt="Mistral"></i><div><b>Mistral Medium</b><span>Mistral · EU residency</span></div></div>
+        <div class="rcm"><i class="lg"><img fetchpriority="low" decoding="async" src="assets/providers/anthropic.svg" alt="Anthropic"></i><div><b>Claude Sonnet</b><span>Anthropic · coding and reasoning</span></div></div>
+        <div class="rcm"><i class="lg"><img fetchpriority="low" decoding="async" src="assets/providers/gemini.svg" alt="Google Gemini"></i><div><b>Gemini Flash</b><span>Google · long documents, volume</span></div></div>
+        <div class="rcm"><i class="lg"><img fetchpriority="low" decoding="async" src="assets/providers/openai.svg" alt="OpenAI"></i><div><b>GPT mini</b><span>OpenAI · small edits, sorting</span></div></div>
+        <div class="rcm"><i class="lg"><img fetchpriority="low" decoding="async" src="assets/providers/mistralai.svg" alt="Mistral"></i><div><b>Mistral Medium</b><span>Mistral · EU residency</span></div></div>
         <div class="rcm"><i class="lg"><svg viewBox="0 0 24 24" aria-label="Your own GPUs" fill="none" stroke="#2F5F7E" stroke-width="1.6" stroke-linecap="round"><rect x="6" y="6" width="12" height="12" rx="2.5"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg></i><div><b>Your fine-tune</b><span>Custom GPUs · full privacy</span></div></div>
       </div>
     </div>
@@ -1368,7 +1406,7 @@ footer{border-top:1px solid var(--line);padding:72px 0 40px;background:rgba(255,
   </div>
   <div class="whover glass-p" id="wHover"><b id="wHT">You’re over Europe</b><span id="wHS">eu-central · 2 teams pinned</span></div>
   <div class="wzoom glass-p"><button id="wZin" aria-label="Zoom in">+</button><button id="wZout" aria-label="Zoom out">–</button></div>
-  <p class="whint">Drag to turn the globe · hover a region</p>
+  <p class="whint">Drag to turn the globe · <span class="hv">hover</span><span class="tp">tap</span> a region</p>
 </div></div></section>
 
 <section id="quote">
@@ -1443,14 +1481,14 @@ footer{border-top:1px solid var(--line);padding:72px 0 40px;background:rgba(255,
 <div class="r kept"><span>model</span><em>claude-sonnet</em></div><div class="r kept"><span>tokens</span><em>1,284</em></div><div class="r kept"><span>latency</span><em>2.1 s</em></div><div class="r kept"><span>cost</span><em>$0.004</em></div></div></div></div></div>
       <div class="scard"><div class="edge">03 · Your keys and contracts</div><div class="txt"><h3>Your keys and contracts</h3><p>Use your provider keys, enterprise discounts, Claude seats or ChatGPT logins. Requests on your credentials pass through.</p></div><div class="vis"><div class="ill i3" role="img" aria-label="Your own provider keys and contracts; requests on your credentials pass through">
 <p class="cap">Requests go out on your credentials</p>
-<div class="key"><img src="assets/providers/anthropic.svg" alt=""><div><b>Anthropic</b><span>sk-ant-•••• 3f9a</span></div><em>enterprise discount</em></div>
-<div class="key"><img src="assets/providers/openai.svg" alt=""><div><b>ChatGPT logins</b><span>sso · 48 seats</span></div><em>your contract</em></div>
-<div class="key"><img src="assets/providers/gemini.svg" alt=""><div><b>Google Vertex</b><span>sa-•••• vertex-prod</span></div><em>committed spend</em></div>
+<div class="key"><img fetchpriority="low" decoding="async" src="assets/providers/anthropic.svg" alt=""><div><b>Anthropic</b><span>sk-ant-•••• 3f9a</span></div><em>enterprise discount</em></div>
+<div class="key"><img fetchpriority="low" decoding="async" src="assets/providers/openai.svg" alt=""><div><b>ChatGPT logins</b><span>sso · 48 seats</span></div><em>your contract</em></div>
+<div class="key"><img fetchpriority="low" decoding="async" src="assets/providers/gemini.svg" alt=""><div><b>Google Vertex</b><span>sa-•••• vertex-prod</span></div><em>committed spend</em></div>
 <div class="pass"><i></i>passes through · no markup</div></div></div></div>
       <div class="scard flip"><div class="edge">04 · Access by team</div><div class="txt"><h3>Access by team</h3><p>Scoped keys with rotation, model and provider allowlists, and SSO, SAML and SCIM on Enterprise.</p></div><div class="vis"><div class="ill i4" role="img" aria-label="Each team has its own model allowlist; a request outside it is refused">
-<div class="team"><b>design</b><span class="chips"><img src="assets/providers/anthropic.svg" alt=""><img src="assets/providers/gemini.svg" alt=""><img src="assets/providers/openai.svg" alt=""></span><em>6 models · key rotated 7 d</em></div>
-<div class="team"><b>platform</b><span class="chips"><img src="assets/providers/anthropic.svg" alt=""><img src="assets/providers/openai.svg" alt=""><img src="assets/providers/mistralai.svg" alt=""><img src="assets/providers/gemini.svg" alt=""></span><em>12 models · SSO</em></div>
-<div class="team hl"><b>contractors</b><span class="chips"><img src="assets/providers/gemini.svg" alt=""></span><em>2 models · SCIM</em></div>
+<div class="team"><b>design</b><span class="chips"><img fetchpriority="low" decoding="async" src="assets/providers/anthropic.svg" alt=""><img fetchpriority="low" decoding="async" src="assets/providers/gemini.svg" alt=""><img fetchpriority="low" decoding="async" src="assets/providers/openai.svg" alt=""></span><em>6 models · key rotated 7 d</em></div>
+<div class="team"><b>platform</b><span class="chips"><img fetchpriority="low" decoding="async" src="assets/providers/anthropic.svg" alt=""><img fetchpriority="low" decoding="async" src="assets/providers/openai.svg" alt=""><img fetchpriority="low" decoding="async" src="assets/providers/mistralai.svg" alt=""><img fetchpriority="low" decoding="async" src="assets/providers/gemini.svg" alt=""></span><em>12 models · SSO</em></div>
+<div class="team hl"><b>contractors</b><span class="chips"><img fetchpriority="low" decoding="async" src="assets/providers/gemini.svg" alt=""></span><em>2 models · SCIM</em></div>
 <div class="toast"><span class="mono">contractors → claude-opus</span><b>refused · not on allowlist</b></div></div></div></div>
       <div class="scard"><div class="edge">05 · A record of every request</div><div class="txt"><h3>A record of every request</h3><p>Every response carries a request ID so you can trace it to its owner, the model it went to and what it cost.</p></div><div class="vis"><div class="ill i5" role="img" aria-label="Every response carries a request ID that traces to owner, model and cost">
 <div class="rcpt"><div class="hd"><b>req_8f21c</b><span>14:02:31 · us-east</span></div>
@@ -1501,7 +1539,7 @@ footer{border-top:1px solid var(--line);padding:72px 0 40px;background:rgba(255,
 
 <footer class="gfoot">
   <div class="gf">
-    <div class="gf-a ch dark1"><img src="assets/nautili.svg" alt="nautili" width="93" height="28" style="filter:brightness(0) invert(1)"><p class="gf-tag">The AI gateway for knowing, controlling and cutting AI spend.</p><p class="gf-small">Built by DevZero · © 2026 Nautili</p></div>
+    <div class="gf-a ch dark1"><img fetchpriority="low" decoding="async" src="assets/nautili.svg" alt="nautili" width="93" height="28" style="filter:brightness(0) invert(1)"><p class="gf-tag">The AI gateway for knowing, controlling and cutting AI spend.</p><p class="gf-small">Built by DevZero · © 2026 Nautili</p></div>
     <div class="gf-b ch pearl"><h5>Product</h5><a href="#">How it works</a><a href="#">Spend attribution</a><a href="#">Budgets and access</a><a href="#">Trials and routing</a><a href="#">Nautili Harness</a><a href="#">Security</a><a href="#pricing">Pricing</a></div>
     <div class="gf-c ch lilac"><h5>Solutions</h5><a href="#">Engineering leaders</a><a href="#">Platform teams</a><a href="#">AI product teams</a><a href="#">Claude Code for teams</a><a href="#">Cursor for teams</a><a href="#">Codex for teams</a></div>
     <div class="gf-d ch mint"><h5>Resources</h5><div class="gf-cols"><a href="#">Docs</a><a href="#">Guides</a><a href="#">Blog</a><a href="#">Compare gateways</a><a href="#">Models</a><a href="#">About</a><a href="#">Careers</a></div></div>
@@ -1531,11 +1569,12 @@ const MQS=matchMedia('(max-width:1099px)'), MQM=matchMedia('(max-width:640px)');
  $$('.mh',mn).forEach(b=>b.addEventListener('click',()=>{const c=b.parentNode,open=!c.classList.contains('open');$$('.mch',mn).forEach(o=>{o.classList.remove('open');$('.mh',o).setAttribute('aria-expanded','false')});if(open){c.classList.add('open');b.setAttribute('aria-expanded','true')}}));
  addEventListener('keydown',e=>{if(e.key==='Escape'&&hd.classList.contains('menu-open')){set(false);mb.focus()}});MQM.addEventListener('change',()=>set(false))}
 
+document.addEventListener('touchstart',()=>{},{passive:true});   /* lets iOS apply :active press styles */
 /* header */
 const hdr=$('#hdr'); const onHdr=()=>hdr.classList.toggle('scrolled',scrollY>20);
 
 /* reveal */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.18,rootMargin:'0px 0px -6% 0px'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),MQS.matches?{threshold:.01,rootMargin:'0px 0px 6% 0px'}:{threshold:.18,rootMargin:'0px 0px -6% 0px'});
 $$('.rv').forEach(el=>io.observe(el));
 
 /* count-up */
@@ -1623,15 +1662,17 @@ function layoutProblem(){const W=vw(),H=innerHeight;const headB=pHead.offsetTop+
   for(let i=0;i<54;i++){const a=Math.PI+Math.PI*(i+Math.random()*.6)/54, rr=780+(Math.random()-.5)*14, d=document.createElement('i');d.className='drop';const sz=4+Math.random()*12;const dist=90+Math.random()*220;
     d.style.cssText=`left:${900+rr*Math.cos(a)-sz/2}px;top:${900+rr*Math.sin(a)-sz/2}px;width:${sz}px;height:${sz}px;--dx:${Math.cos(a)*dist}px;--dy:${Math.sin(a)*dist+60+Math.random()*80}px;animation-delay:${Math.random()*.12}s`;st.appendChild(d)}}
 const bubbles=$('#bubbles'); if(!RM){for(let i=0;i<16;i++){const b=document.createElement('i');const s=3+Math.random()*9;b.style.cssText=`left:${480+Math.random()*840}px;width:${s}px;height:${s}px;--dx:${(Math.random()-.5)*60}px;animation-duration:${9+Math.random()*10}s;animation-delay:${-Math.random()*16}s`;bubbles.appendChild(b)}}
+/* phones: scroll only decides how many cards are up; each card then slides in on its own clock, one at a time, so a fast flick never skips or teleports them */
+let pT=0,pS=0,pTm=0;function pStep(){if(pS===pT){pTm=0;return}pS+=pS<pT?1:-1;pcards.forEach((c,i)=>{c.classList.toggle('up',i<pS);c.style.zIndex=10+i});pTm=setTimeout(pStep,RM?0:240)}
 function updProblem(){if(SMALL)return;const r=prob.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const p=clamp(-r.top/(r.height-innerHeight));
   const z=smooth(clamp(p/.3));const sc=PG.s0+(PG.sf-PG.s0)*z, top=PG.top0+(PG.topf-PG.top0)*z;
   const out=0;
   pStage.style.transform=`translate(${PG.W/2-900*sc}px,${top-out*90}px) scale(${sc})`;
   const ho=smooth(clamp((p-.04)/.22));pHead.style.opacity=1-ho;pHead.style.transform=`translateY(${-ho*60}px)`;
   pStat.style.opacity=p>.22?1:0;
-  if(NAR&&MOB){const H=innerHeight;pcards.forEach((c,i)=>{const e=smooth(clamp((p-(.27+i*.15))/.15));c.style.transform=e>=1?'none':`translate3d(0,${((1-e)*H).toFixed(1)}px,0)`;c.style.zIndex=10+i;c.style.visibility=e<=0?'hidden':'';c.style.boxShadow=e>0&&e<1?'0 -24px 48px -28px rgba(47,95,126,.35)':''})}
+  if(NAR&&MOB){pT=pcards.filter((c,i)=>p>.32+i*.15).length;if(pT!==pS&&!pTm)pStep()}
   else pcards.forEach((c,i)=>c.classList.toggle('in',p>.26+i*.09));
-  const pp=NAR&&MOB?.95:.9;pStage.classList.toggle('popped',p>pp);if(MOB)$('#product').classList.toggle('after-pop',p>.99);pBox.classList.toggle('popped',p>pp);
+  const pp=NAR&&MOB?.95:.9;pStage.classList.toggle('popped',p>pp);if(MOB)$('#product').classList.toggle('after-pop',p>pp-.02);pBox.classList.toggle('popped',p>pp);
 }
 
 /* ===== setup typing ===== */
@@ -1641,7 +1682,7 @@ function typeAll(){const spans=$$('[data-type]',after);let i=0;const next=()=>{i
   $$('#codeBefore [data-l] .t').forEach(l=>{l.style.textDecoration='line-through';l.style.textDecorationColor='rgba(16,32,43,.3)';l.style.color='var(--ink-3)'});setTimeout(next,500)}
 $$('[data-type]',after).forEach(s=>s.textContent='');
 const tools=[['Claude Code','tools/claude.svg'],['Cursor','tools/cursor.svg'],['Codex','providers/openai.svg'],['Gemini CLI','providers/gemini.svg'],['Continue.dev','tools/continue.png'],['OpenAI SDK','providers/openai.svg'],['Anthropic SDK','providers/anthropic.svg'],['Gemini SDK','providers/gemini.svg'],['Vercel AI SDK','tools/vercel.svg'],['LangChain','tools/langchain.svg']];
-$('#mq').innerHTML=[...tools,...tools].map(([t,l],i)=>`<span${i>=tools.length?' class="dup" aria-hidden="true"':''}><img src="assets/${l}" alt="" width="24" height="24">${t}</span>`).join('');
+$('#mq').innerHTML=[...tools,...tools].map(([t,l],i)=>`<span${i>=tools.length?' class="dup" aria-hidden="true"':''}><img fetchpriority="low" decoding="async" src="assets/${l}" alt="" width="24" height="24">${t}</span>`).join('');
 
 /* ===== journey ===== */
 const jPin=$('#jPin'), jStage=$('#jStage'), labels=$$('.jlabel'), pulse=$('#pulse'), pGlow=$('#pGlow'), dBody=$('#dBody'), dDots=[...document.getElementById('dN').parentNode.querySelectorAll('i')], dN=$('#dN');
@@ -1664,7 +1705,7 @@ function setFeat(i){if(i===jIdx)return;const first=jIdx<0;jIdx=i;const f=feats[i
   labels.forEach((l,k)=>{l.classList.toggle('on',k===i);l.classList.toggle('dim',k!==i)});
   pGlow.style.left=pierce[i][0]+'px';pGlow.style.top=pierce[i][1]+'px';}
 let JG={};const dcard=$('.dcard');
-{const jc=document.createElement('div');jc.className='jcards wrap z';jc.innerHTML='<div class="jart"><img src="assets/journey-glass.webp" alt="" width="1440" height="1320" loading="lazy"></div>'+feats.map((f,i)=>`<div class="dcard glass jc rv"><div class="dots">${[0,1,2,3].map(k=>`<i${k===i?' class="on"':''}></i>`).join('')}<span style="margin-left:6px">${i+1} of 4</span></div><div class="lay">${featHTML(f)}</div></div>`).join('');jPin.after(jc);$$('.rv',jc).forEach(el=>io.observe(el))}
+{const jc=document.createElement('div');jc.className='jcards wrap z';jc.innerHTML='<div class="jart"><img fetchpriority="low" decoding="async" src="assets/journey-glass.webp" alt="" width="1440" height="1320" loading="lazy"></div>'+feats.map((f,i)=>`<div class="dcard glass jc rv"><div class="dots">${[0,1,2,3].map(k=>`<i${k===i?' class="on"':''}></i>`).join('')}<span style="margin-left:6px">${i+1} of 4</span></div><div class="lay">${featHTML(f)}</div></div>`).join('');jPin.after(jc);$$('.rv',jc).forEach(el=>io.observe(el))}
 function layoutJourney(){const W=vw(),H=innerHeight;
   if(NAR){dcard.classList.remove('nobul');dMeasure();if(MOB&&dcard.offsetHeight>H*.56){dcard.classList.add('nobul');dMeasure()}
     JG={n:true,s:MOB?W/760:Math.min(1,W/1000),W,H,dh:dcard.offsetHeight,pad:MOB?16:24};return}
@@ -1709,7 +1750,7 @@ function hxGeo(){if(!MOB)return null;const {W,H}=HX,s=Math.min(1,(W-32)/400),wS=
 /* tablet/mobile: the settled screen, scaled to the column */
 function hxSmall(){hxOn=false;renderHarness(1);const W=vw(),pad=MQM.matches?16:24,avail=Math.min(1000,W-2*pad),s=avail/1000;hxStage.style.transform=`translate(${(W-avail)/2-280*s}px,${-120*s}px) scale(${s})`;hxPin.style.setProperty('--hxh',Math.round(640*s+40)+'px');hxProm.style.top=''}
 const show=(el,on)=>{el.classList.toggle('show',on)};
-let hxT=0,hxC=-1,hxOn=false;function updHarness(){if(SMALL){hxOn=false;return}const r=hxPin.getBoundingClientRect();hxOn=!(r.bottom<0||r.top>innerHeight);const pe=clamp((innerHeight-r.top)/innerHeight);hxT=pe<1?(pe-1)*.45:clamp(-r.top/(r.height-innerHeight));if(hxC<0||!hxOn){hxC=hxT;renderHarness(hxC)}}
+let hxT=0,hxC=-1,hxOn=false;function updHarness(){if(SMALL){hxOn=false;return}const r=hxPin.getBoundingClientRect();hxOn=!(r.bottom<0||r.top>innerHeight);if(r.top>innerHeight&&hxS0){hxS0=0;hxLastQ=-1;hxStory(.1)}const pe=clamp((innerHeight-r.top)/innerHeight);hxT=pe<1?(pe-1)*.45:clamp(-r.top/(r.height-innerHeight));if(hxC<0||!hxOn){hxC=hxT;renderHarness(hxC)}}
 function renderHarness(p){
   // 1 · ribbon draws in while the section scrolls into view (p −.45 → −.1)
   const a=MOB?clamp((p+.45)/.2):clamp((p+.42)/.34);hxDrawRibbon(a<1?smooth(a):1);
@@ -1725,7 +1766,11 @@ function renderHarness(p){
   if(G){hxStage.style.transform=`translate(${G.tx.toFixed(1)}px,${G.ty.toFixed(1)}px) scale(${G.s.toFixed(4)})`;hxProm.style.top=(G.ty+G.B*G.s+18)+'px'}
   else{const L1=W/2-780*s1, T1=top0-120*s1;hxStage.style.transform=`translate(${L1}px,${T1}px) scale(${s1})`;
   hxProm.style.top=(T1+760*s1+(NAR?(MOB?18:32):40))+'px'}hxProm.classList.toggle('in',p>.12);
-  // 3 · the screen plays out while pinned
+  // 3 · once the window has grown, the chat plays out on its own clock (not tied to scroll)
+  if(!hxS0&&g>=.999)hxS0=performance.now();hxStory(hxQ(performance.now()));}
+/* story time: q runs .16 → .9 over HXDUR ms after the window opens */
+const HXDUR=RM?1:7600;let hxS0=0,hxLastQ=-1;const hxQ=now=>hxS0?.16+.74*clamp((now-hxS0)/HXDUR):.1;
+function hxStory(p){const G=HX.G;
   const ty=clamp((p-.18)/.16);hxType.textContent=p<.38?PROMPT.slice(0,Math.round(ty*PROMPT.length)):'';
   show(hxYou,p>=.38);hxEmail.classList.toggle('amber',p>=.38&&p<.46);hxEmail.textContent=p>=.46?'[email redacted]':'anna@acme.com';
   show(hxNote,p>=.46);
@@ -1837,7 +1882,9 @@ document.fonts.ready.then(fitIll);addEventListener('resize',fitIll);
 /* ---- final CTA: typed URL, copy buttons, A/B switch ---- */
 {const code=$('#ctaUrl'),TXT='base_url = "https://your-nautili-gateway/v1"',H0=20,H1=40;let typed=false;
  const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
- const show=n=>{code.innerHTML=esc(TXT.slice(0,Math.min(n,H0)))+(n>H0?'<b>'+esc(TXT.slice(H0,Math.min(n,H1)))+'</b>':'')+(n>H1?esc(TXT.slice(H1,n)):'')};show(0);
+ const K=11;   /* 'base_url = ' · on narrow phones the URL drops to its own line */
+ const part=(a,z,n)=>{const e=Math.min(n,z);if(e<=a)return '';let h='';const seg=(x,y,w)=>{const u=Math.max(x,a),v=Math.min(y,e);if(v>u)h+=w?'<b>'+esc(TXT.slice(u,v))+'</b>':esc(TXT.slice(u,v))};seg(0,H0,0);seg(H0,H1,1);seg(H1,TXT.length,0);return h};
+ const show=n=>{code.innerHTML='<span class="uk">'+part(0,K,n)+'</span><span class="uv">'+part(K,TXT.length,n)+'</span>'};show(0);
  new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!typed){typed=true;o.disconnect();let n=0;setTimeout(function step(){n++;show(n);if(n<TXT.length)setTimeout(step,n<H0?38:30)},500)}},{threshold:.5}).observe($('.urlbox'));
  $$('#cta .copy').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.copy;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).catch(()=>{}).finally(()=>{const t=b.querySelector('.ct');t.textContent='Copied';b.classList.add('ok');setTimeout(()=>{t.textContent='Copy';b.classList.remove('ok')},1600)})}));
 }
@@ -1937,9 +1984,9 @@ function wTick(now){if(wVis){
   if(mouse){const {R,cx,cy}=geom();const ll=unproject(mouse[0],mouse[1],R,cx,cy);const r=ll?regionAt(...ll):-1;if(r!==hoverReg){hoverReg=r;flashT=now}
     wHover.classList.toggle('on',r>=0);if(r>=0){wHT.textContent='You’re over '+REG[r][0];wHS.textContent=REG[r][1];wHover.style.left=mouse[0]+'px';wHover.style.top=mouse[1]+'px'}}
   wDraw(now)}requestAnimationFrame(wTick)}
-let drag=null;wCv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY,cam.lon,cam.lat];userCtl=true;wCv.classList.add('drag');wCv.setPointerCapture(e.pointerId)});
-wCv.addEventListener('pointermove',e=>{const b=wCv.getBoundingClientRect();mouse=[e.clientX-b.left,e.clientY-b.top];if(drag){const {R}=geom();cam.lon=drag[2]-(e.clientX-drag[0])/R*57;cam.lat=clamp(drag[3]+(e.clientY-drag[1])/R*57,-60,70)}});
-wCv.addEventListener('pointerup',()=>{drag=null;wCv.classList.remove('drag')});wCv.addEventListener('pointerleave',()=>{mouse=null;hoverReg=-1;wHover.classList.remove('on')});
+let drag=null;wCv.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'){mouse=null;hoverReg=-1;wHover.classList.remove('on')}drag=[e.clientX,e.clientY,cam.lon,cam.lat];userCtl=true;wCv.classList.add('drag');wCv.setPointerCapture(e.pointerId)});
+wCv.addEventListener('pointermove',e=>{const b=wCv.getBoundingClientRect();if(e.pointerType==='mouse')mouse=[e.clientX-b.left,e.clientY-b.top];if(drag){const {R}=geom();cam.lon=drag[2]-(e.clientX-drag[0])/R*57;cam.lat=clamp(drag[3]+(e.clientY-drag[1])/R*57,-60,70)}});
+wCv.addEventListener('pointerup',e=>{/* touch: a tap (no drag) pins the region label where you tapped */if(e.pointerType!=='mouse'&&drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<10){const b=wCv.getBoundingClientRect();mouse=[e.clientX-b.left,e.clientY-b.top];hoverReg=-2}drag=null;wCv.classList.remove('drag')});wCv.addEventListener('pointerleave',e=>{if(e.pointerType!=='mouse')return;mouse=null;hoverReg=-1;wHover.classList.remove('on')});
 const zoomBy=f=>{userCtl=true;cam.zoom=clamp(cam.zoom*f,.8,2.6)};$('#wZin').addEventListener('click',()=>zoomBy(1.25));$('#wZout').addEventListener('click',()=>zoomBy(.8));
 wCv.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();zoomBy(e.deltaY<0?1.08:.93)}},{passive:false});
 const wHint=$('.whint');function layoutWorld(){wSize();WPH=Math.max(wA.offsetHeight,wB.offsetHeight)}
@@ -2031,7 +2078,7 @@ function updThread(){
 
 /* ===== responsive mode ===== */
 const pBox=document.createElement('div');pBox.className='pcn';pPin.appendChild(pBox);
-function placeCards(){pcards.forEach(c=>{(NAR?pBox:pStage).appendChild(c);c.style.transform=c.style.zIndex=c.style.visibility=c.style.boxShadow=c.style.height=''});if(!NAR)pBox.style.bottom=''}
+function placeCards(){clearTimeout(pTm);pTm=0;pS=pT=0;pcards.forEach(c=>{c.classList.remove('up');(NAR?pBox:pStage).appendChild(c);c.style.transform=c.style.zIndex=c.style.visibility=c.style.boxShadow=c.style.height=''});if(!NAR)pBox.style.bottom=''}
 function placeDcard(){(NAR?jPin.querySelector('.pin'):jStage).appendChild(dcard);dcard.style.top='';if(!NAR)dcard.classList.remove('nobul')}
 placeCards();placeDcard();
 const onBP=()=>{NAR=MQS.matches;MOB=MQM.matches;placeCards();placeDcard();hxC=-1;layout();rcLines();onScroll()};MQS.addEventListener('change',onBP);MQM.addEventListener('change',onBP);
@@ -2044,8 +2091,14 @@ function onScroll(){onHdr();if(!ticking){ticking=true;requestAnimationFrame(()=>
 addEventListener('scroll',onScroll,{passive:true});
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{layout();onScroll()},120)});
 const heroH=()=>{const r=heroSec.getBoundingClientRect();return clamp(-r.top/r.height)};
-function frame(now){if(hxOn&&Math.abs(hxT-hxC)>.0003){hxC+=(hxT-hxC)*.06;renderHarness(hxC)}R1.draw(now,heroH());R2.draw(now,0);requestAnimationFrame(frame)}
+function frame(now){if(hxOn&&Math.abs(hxT-hxC)>.0003){hxC+=(hxT-hxC)*.06;renderHarness(hxC)}if(hxOn&&hxS0){const q=hxQ(now);if(q!==hxLastQ){hxLastQ=q;hxStory(q)}}R1.draw(now,heroH());R2.draw(now,0);requestAnimationFrame(frame)}
 document.fonts.ready.then(()=>{layout();onScroll();requestAnimationFrame(frame)});
+/* entrance: wait for the font stylesheet + fonts (capped), re-run layout with real fonts, then lift the entrance and play the hero */
+{const t0=performance.now(),wait=ms=>new Promise(r=>setTimeout(r,ms));
+ const css=window.__fcss?Promise.resolve():new Promise(r=>addEventListener('fcss',r,{once:true}));
+ const fonts=css.then(()=>Promise.all(['400 1em "Instrument Sans"','500 1em "Instrument Sans"','400 1em "Chivo Mono"'].map(f=>document.fonts.load(f).catch(()=>{})))).then(()=>document.fonts.ready);
+ fonts.then(()=>dispatchEvent(new Event('resize')));   /* layouts that measured text before the fonts arrived */
+ Promise.race([fonts,wait(1800)]).then(()=>{layout();onScroll();return wait(Math.max(0,900-(performance.now()-t0)))}).then(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.add('ready'))))}
 addEventListener('load',()=>{layout();onScroll()});
 new IntersectionObserver(es=>{if(es[0].isIntersecting)buildThread()},{rootMargin:'200px 0px'}).observe($('#setup'));
 let lastH=0;new ResizeObserver(()=>{const h=document.documentElement.scrollHeight;if(Math.abs(h-lastH)<2)return;lastH=h;clearTimeout(rz);rz=setTimeout(()=>{buildThread()},200)}).observe(document.body);
