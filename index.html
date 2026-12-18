@@ -473,7 +473,8 @@ section,footer{position:relative}
 .sec-intro{text-align:center;padding:150px 16px 40px}
 .spin{position:relative;height:480vh}
 .sstick{position:sticky;top:0;height:100vh;overflow:hidden}
-.sstick .scard{position:absolute;left:50%;top:100px;width:min(1200px,100vw - 64px);height:min(600px,calc(100vh - 220px));box-shadow:0 30px 60px -36px rgba(47,95,126,.28),0 -1px 0 #fff;margin-left:calc(min(1200px,100vw - 64px) / -2);transform-origin:50% 0;will-change:transform}
+.sstick .scard.idle *{animation-play-state:paused!important}
+.sstick .scard{contain:layout paint;backface-visibility:hidden;position:absolute;left:50%;top:100px;width:min(1200px,100vw - 64px);height:min(600px,calc(100vh - 220px));box-shadow:0 30px 60px -36px rgba(47,95,126,.28),0 -1px 0 #fff;margin-left:calc(min(1200px,100vw - 64px) / -2);transform-origin:50% 0;will-change:transform}
 /* ---------- FAQ like the SEO site ---------- */
 #faq{padding:140px 0;background:radial-gradient(60% 50% at 10% 30%,rgba(206,224,238,.8),transparent 70%),radial-gradient(50% 50% at 90% 0%,rgba(236,242,247,.9),transparent 70%),linear-gradient(160deg,#E9F1F7,#F3F7FA 50%,#E2EBF2)}
 .faq-docs{font-size:22px;margin-top:22px;color:var(--ink-2)}.faq-docs a{color:var(--steel);text-decoration:underline;text-underline-offset:4px}
@@ -924,7 +925,11 @@ footer{border-top:1px solid var(--line);padding:72px 0 40px;background:rgba(255,
   .xplist .xl b{display:none}
   /* problem: heading left, the points stack in one slot under the dome */
   .p-head{text-align:left;left:20px;right:20px}.p-head .lead{margin-left:0;font-size:15px;margin-top:14px}
-  #problem{height:560vh}
+  #problem{height:440vh}
+  #pPin{height:100svh}
+  /* snap stops: a flick can't skip the four cards */
+  html.psnapon{scroll-snap-type:y proximity}
+  .psnap{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start;scroll-snap-stop:always;pointer-events:none}
   /* the product window rises into the space the bubble leaves when it pops */
   #product.afterpop{margin-top:-50vh;margin-top:-50svh}
   #product>.wrap{opacity:0;transform:translateY(40px);pointer-events:none;transition:opacity .8s var(--ease),transform 1s var(--ease)}
@@ -1653,7 +1658,11 @@ const win=$('#win');
 /* ===== problem (pinned dome) ===== */
 const prob=$('#problem'), pStage=$('#pStage'), dome=$('#dome'), pHead=$('#pHead'), pLine=$('#pLine'), pStat=$('#pStat'), pcards=$$('.pcard'), pPin=$('#pPin');
 let PG={};
-function layoutProblem(){const W=vw(),H=innerHeight;const headB=pHead.offsetTop+pHead.offsetHeight;
+const PSNAP=[.03,.23,.43,.63];let pSnaps=[];
+function placeSnaps(){document.documentElement.classList.toggle('psnapon',NAR&&MOB);if(!(NAR&&MOB)){pSnaps.forEach(a=>a.remove());pSnaps=[];return}
+  if(!pSnaps.length)pSnaps=PSNAP.map(()=>{const a=document.createElement('i');a.className='psnap';a.setAttribute('aria-hidden','true');prob.appendChild(a);return a});
+  const range=prob.offsetHeight-pPin.clientHeight;pSnaps.forEach((a,i)=>a.style.top=Math.round(PSNAP[i]*range)+'px')}
+function layoutProblem(){placeSnaps();const W=vw(),H=MOB?pPin.clientHeight:innerHeight;const headB=pHead.offsetTop+pHead.offsetHeight;
   if(NAR){const pad=MOB?30:24;let pch;
     if(MOB){pcards.forEach(c=>c.style.height='auto');pch=Math.max(...pcards.map(c=>c.offsetHeight));pcards.forEach(c=>c.style.height='');pBox.style.setProperty('--pch',pch+'px')}else{pBox.style.bottom=pad+'px';pch=pBox.offsetHeight}
     const slotTop=H-pad-pch, sf=Math.min(W*(MOB?1.42:1.05)/1560,(slotTop-88)/780*1.08), free=Math.max(0,slotTop-12-80-780*sf), off=free*.5;
@@ -1669,15 +1678,17 @@ function layoutProblem(){const W=vw(),H=innerHeight;const headB=pHead.offsetTop+
 const bubbles=$('#bubbles'); if(!RM){for(let i=0;i<16;i++){const b=document.createElement('i');const s=3+Math.random()*9;b.style.cssText=`left:${480+Math.random()*840}px;width:${s}px;height:${s}px;--dx:${(Math.random()-.5)*60}px;animation-duration:${9+Math.random()*10}s;animation-delay:${-Math.random()*16}s`;bubbles.appendChild(b)}}
 /* phones: scroll only decides how many cards are up; each card then slides in on its own clock, one at a time, so a fast flick never skips or teleports them */
 let pT=0,pS=0,pTm=0;function pDeck(){pcards.forEach((c,i)=>{const up=i<pS,d=Math.max(0,pS-1-i);c.classList.toggle('up',up);c.classList.toggle('back',up&&d>0);c.classList.toggle('far',up&&d>2);c.style.setProperty('--d',Math.min(d,3));c.style.zIndex=10+i})}
-function pStep(){if(pS===pT||pZ<.98){pTm=0;return}pS+=pS<pT?1:-1;pDeck();pTm=setTimeout(pStep,RM?0:(pS<pT?620:420))}
+function pStep(){if(pS===pT||(pS<pT&&pZ<.75)){pTm=0;return}pS+=pS<pT?1:-1;pDeck();pTm=setTimeout(pStep,RM?0:(pS<pT?620:420))}
 /* phones: the bubble's entrance plays on a timer once the section pins (scroll only starts it), so iOS scrolling can't make it jump */
 let pZ=0,pZf=0,pZt=0,pZ0=-1,pZraf=0;const ioc=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 function pApply(){const z=pZ,sc=PG.s0+(PG.sf-PG.s0)*z,top=PG.top0+(PG.topf-PG.top0)*z;pStage.style.transform=`translate(${PG.W/2-900*sc}px,${top}px) scale(${sc})`;
   const ho=smooth(clamp(z/.55));pHead.style.opacity=1-ho;pHead.style.transform=`translateY(${-ho*50}px)`;pStat.style.opacity=z>.7?1:0}
 function pTween(t){if(t===pZt&&pZ0>=0)return;pZf=pZ;pZt=t;pZ0=performance.now();if(!pZraf)pZraf=requestAnimationFrame(pTick)}
-function pTick(now){const e=clamp((now-pZ0)/(RM?1:(pZt?1300:900)));pZ=pZf+(pZt-pZf)*ioc(e);pApply();if(e<1)pZraf=requestAnimationFrame(pTick);else{pZraf=0;if(pT!==pS&&!pTm)pStep()}}
-function updProblem(){if(SMALL)return;const r=prob.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const p=clamp(-r.top/(r.height-innerHeight));
-  if(NAR&&MOB){pTween(p>.012?1:0);pT=pZt?pcards.filter((c,i)=>p>.1+i*.16).length:0;if(pT!==pS&&!pTm)pStep();
+function pTick(now){const e=clamp((now-pZ0)/(RM?1:(pZt?1300:900)));pZ=pZf+(pZt-pZf)*ioc(e);pApply();if(pZt&&pZ>.75&&pT!==pS&&!pTm)pStep();if(e<1)pZraf=requestAnimationFrame(pTick);else{pZraf=0;if(pT!==pS&&!pTm)pStep()}}
+function updProblem(){if(SMALL)return;const r=prob.getBoundingClientRect();
+  if(NAR&&MOB&&r.top>innerHeight&&(pS||pZ)){clearTimeout(pTm);pTm=0;pT=pS=0;pDeck();cancelAnimationFrame(pZraf);pZraf=0;pZ=pZf=pZt=0;pZ0=-1;pApply()}   /* fully below the screen: reset quietly, so the next visit plays from the start */
+  if(r.bottom<0||r.top>innerHeight)return;const p=clamp(-r.top/(r.height-innerHeight));
+  if(NAR&&MOB){pTween(p>.012?1:0);pT=pZt?pcards.filter((c,i)=>p>.012+i*.2).length:0;if(pT!==pS&&!pTm)pStep();
     const pp=.9;pStage.classList.toggle('popped',p>pp);$('#product').classList.toggle('after-pop',p>pp-.02);pBox.classList.toggle('popped',p>pp);if(!pZraf)pApply();return}
   const z=smooth(clamp(p/.3));const sc=PG.s0+(PG.sf-PG.s0)*z, top=PG.top0+(PG.topf-PG.top0)*z;
   const out=0;
@@ -2015,8 +2026,10 @@ requestAnimationFrame(wTick);
 /* ===== security: pinned stack, the current card always on top ===== */
 const sPin=$('#sPin'),scards=$$('.sstick .scard');
 function updStack(){if(SMALL)return;const r=sPin.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const n=scards.length;const p=clamp(-r.top/(r.height-innerHeight))*(n-1)*1.1;
-  scards.forEach((c,i)=>{const enter=i===0?1:smooth(clamp(p-i+1));c.style.transform=`translateY(${(1-enter)*innerHeight}px)`;c.style.zIndex=10+i;c.style.opacity=i>0&&enter<=0?0:1;c.style.filter='';
-    c.style.boxShadow=enter<1&&enter>0?'0 -30px 60px -30px rgba(47,95,126,.35)':''})}
+  const H=innerHeight,top=Math.min(n-1,Math.round(p));
+  scards.forEach((c,i)=>{const enter=i===0?1:smooth(clamp(p-i+1)),ty=Math.round((1-enter)*H),k=ty+'|'+(enter>0);if(c._k===k)return;c._k=k;
+    c.style.transform=`translate3d(0,${ty}px,0)`;c.style.zIndex=10+i;c.style.visibility=i>0&&enter<=0?'hidden':'';
+    c.classList.toggle('idle',enter<=0||i<top-1)})}   /* only the visible cards animate inside; positions are written only when they change */
 
 /* ===== gateway spine + rollout rings ===== */
 const gwSec=$('#gateway'), gwIn=$('#gwIn'), gwRib=$('#gwRib'), tcards=$$('.tcard'), roSec=$('#rollout'), roIn=$('#roIn'), ringsB=$$('.ring.back'), ringsF=$$('.ring.front'), rsteps=$$('.rstep');
