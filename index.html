@@ -245,7 +245,8 @@ section,footer{position:relative}
 .dbody{position:relative;display:flex;flex-direction:column}
 .dbody .lay{flex:1;display:flex;flex-direction:column}.dbody .lay>.link{margin-top:auto;align-self:flex-start}
 .dbody .lay{transition:opacity .8s var(--ease),transform 1s var(--ease);will-change:opacity,transform}
-.dbody .lay.gone{position:absolute;left:0;right:0;top:0;bottom:0;opacity:0;transform:translateY(-14px);pointer-events:none}
+.dbody .lay.gone{position:absolute;left:0;right:0;top:0;bottom:0;opacity:0;transform:translateY(-14px);pointer-events:none;transition:opacity .3s var(--ease),transform .4s var(--ease)}
+.dbody .lay:not(.gone):not(.pre){transition-delay:.28s}
 .dbody .lay.pre{opacity:0;transform:translateY(16px);transition:none}
 .dbody .lay.meas{position:absolute;left:0;right:0;top:0;visibility:hidden}
 
@@ -857,7 +858,7 @@ footer{border-top:1px solid var(--line);padding:72px 0 40px;background:rgba(255,
   .gf-bot a{padding:0 4px}
   .nav-links,.nav-r .btn{display:none!important}
   .nav-menu{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-right:-10px;border-radius:12px;transition:background .35s var(--ease)}
-  .nav-menu:hover{background:rgba(16,32,43,.05)}
+  @media (hover:hover){.nav-menu:hover{background:rgba(16,32,43,.05)}}
   .nav-menu span{display:flex;flex-direction:column;gap:6px}
   .nav-menu i{display:block;width:20px;height:1.5px;border-radius:1px;background:var(--ink);transition:transform .5s var(--ease)}
   header.menu-open{background:rgba(247,249,250,.96);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3)}
@@ -923,14 +924,18 @@ footer{border-top:1px solid var(--line);padding:72px 0 40px;background:rgba(255,
   .xplist .xl b{display:none}
   /* problem: heading left, the points stack in one slot under the dome */
   .p-head{text-align:left;left:20px;right:20px}.p-head .lead{margin-left:0;font-size:15px;margin-top:14px}
-  #problem{height:640vh}
+  #problem{height:560vh}
   /* the product window rises into the space the bubble leaves when it pops */
   #product.afterpop{margin-top:-50vh;margin-top:-50svh}
   #product>.wrap{opacity:0;transform:translateY(40px);pointer-events:none;transition:opacity .8s var(--ease),transform 1s var(--ease)}
   #product.after-pop>.wrap{opacity:1;transform:none;pointer-events:auto;transition-delay:.05s}
   .pcn{display:block;left:16px;right:16px;bottom:30px;height:var(--pch,260px)}
-  .pcn .pcard{position:absolute;left:0!important;right:0;top:0!important;height:100%;padding:24px 22px 26px;opacity:1;filter:none;transform:translate3d(0,110vh,0);visibility:hidden;transition:transform .55s cubic-bezier(.55,0,.8,.4),visibility 0s linear .55s;background:linear-gradient(160deg,#fff,#F9FBFC);will-change:transform;box-shadow:0 18px 34px -24px rgba(47,95,126,.34)}
-  .pcn .pcard.up{transform:none;visibility:visible;transition:transform .75s cubic-bezier(.16,.84,.3,1),visibility 0s}
+  .pcn .pcard{position:absolute;left:0!important;right:0;top:0!important;height:100%;padding:24px 22px 26px;opacity:1;filter:none;transform:translate3d(0,78vh,0);transform-origin:50% 0;visibility:hidden;transition:transform .6s cubic-bezier(.5,0,.75,.2),visibility 0s linear .6s,background .5s var(--ease),box-shadow .5s var(--ease);background:linear-gradient(160deg,#fff,#F9FBFC);will-change:transform;box-shadow:0 18px 34px -24px rgba(47,95,126,.34)}
+  /* a real deck: the new card travels up on a soft curve; the ones below step back and peek above it */
+  .pcn .pcard.up{transform:translate3d(0,calc(var(--d,0) * -11px),0) scale(calc(1 - var(--d,0) * .045));visibility:visible;transition:transform .9s cubic-bezier(.3,.15,.15,1),visibility 0s,background .5s var(--ease),box-shadow .5s var(--ease)}
+  .pcn .pcard>*{transition:opacity .45s var(--ease)}
+  .pcn .pcard.back{background:linear-gradient(160deg,#F3F6F8,#EDF2F5);box-shadow:0 10px 24px -20px rgba(47,95,126,.3)}.pcn .pcard.back>*{opacity:0}
+  .pcn .pcard.far{visibility:hidden}
   .pcn .pcard h3{font-size:17px;margin:6px 0 10px}.pcn .pcard p{font-size:13.5px}.pcn .pcard .q{font-size:14.5px}.pcn .pcard hr{margin:18px 0 10px}
   /* setup */
   #setup{padding:96px 0 72px}
@@ -947,8 +952,8 @@ footer{border-top:1px solid var(--line);padding:72px 0 40px;background:rgba(255,
   #jPin{margin-top:-150px}
   .jlabel{width:calc(190px * var(--ls,1.8));opacity:0;transform:translateY(14px)}
   .jlabel b{font-size:calc(22px * var(--ls,1.8));line-height:1.15}.jlabel span{display:block;font-size:calc(14px * var(--ls,1.8));line-height:1.4;margin-top:calc(3px * var(--ls,1.8))}
-  .jlabel.on,.jlabel.dim{opacity:0;transition:opacity .6s var(--ease),transform .8s var(--ease)}
-  #jPin.lbl .jlabel.on{opacity:1;transform:none;transition:opacity 1s var(--ease) .2s,transform 1.1s var(--ease) .2s}
+  .jlabel.on,.jlabel.dim{opacity:0;transition:opacity .3s var(--ease),transform .5s var(--ease)}
+  #jPin.lbl .jlabel.on{opacity:1;transform:none;transition:opacity .9s var(--ease) .35s,transform 1s var(--ease) .35s}
   .pin>.dcard{left:16px;right:16px;bottom:16px;width:auto;padding:18px 20px}
   .pin>.dcard .eyebrow{margin-top:12px}
   .pin>.dcard h3{font-size:21px;margin:6px 0 8px}.pin>.dcard .body{font-size:15px}
@@ -1022,7 +1027,7 @@ footer{border-top:1px solid var(--line);padding:72px 0 40px;background:rgba(255,
   .wtog{min-height:44px}
   #wTogN{margin-top:8px!important}
   .wzoom{display:none}
-  .whint{left:16px;right:16px;top:74px}
+  .whint{left:16px;right:16px;top:74px;transition:opacity .4s var(--ease)}
   /* proof */
   #quote{padding:80px 0 48px}
   .stats{gap:12px;margin-top:40px}
@@ -1663,16 +1668,24 @@ function layoutProblem(){const W=vw(),H=innerHeight;const headB=pHead.offsetTop+
     d.style.cssText=`left:${900+rr*Math.cos(a)-sz/2}px;top:${900+rr*Math.sin(a)-sz/2}px;width:${sz}px;height:${sz}px;--dx:${Math.cos(a)*dist}px;--dy:${Math.sin(a)*dist+60+Math.random()*80}px;animation-delay:${Math.random()*.12}s`;st.appendChild(d)}}
 const bubbles=$('#bubbles'); if(!RM){for(let i=0;i<16;i++){const b=document.createElement('i');const s=3+Math.random()*9;b.style.cssText=`left:${480+Math.random()*840}px;width:${s}px;height:${s}px;--dx:${(Math.random()-.5)*60}px;animation-duration:${9+Math.random()*10}s;animation-delay:${-Math.random()*16}s`;bubbles.appendChild(b)}}
 /* phones: scroll only decides how many cards are up; each card then slides in on its own clock, one at a time, so a fast flick never skips or teleports them */
-let pT=0,pS=0,pTm=0;function pStep(){if(pS===pT){pTm=0;return}pS+=pS<pT?1:-1;pcards.forEach((c,i)=>{c.classList.toggle('up',i<pS);c.style.zIndex=10+i});pTm=setTimeout(pStep,RM?0:240)}
+let pT=0,pS=0,pTm=0;function pDeck(){pcards.forEach((c,i)=>{const up=i<pS,d=Math.max(0,pS-1-i);c.classList.toggle('up',up);c.classList.toggle('back',up&&d>0);c.classList.toggle('far',up&&d>2);c.style.setProperty('--d',Math.min(d,3));c.style.zIndex=10+i})}
+function pStep(){if(pS===pT||pZ<.98){pTm=0;return}pS+=pS<pT?1:-1;pDeck();pTm=setTimeout(pStep,RM?0:(pS<pT?620:420))}
+/* phones: the bubble's entrance plays on a timer once the section pins (scroll only starts it), so iOS scrolling can't make it jump */
+let pZ=0,pZf=0,pZt=0,pZ0=-1,pZraf=0;const ioc=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function pApply(){const z=pZ,sc=PG.s0+(PG.sf-PG.s0)*z,top=PG.top0+(PG.topf-PG.top0)*z;pStage.style.transform=`translate(${PG.W/2-900*sc}px,${top}px) scale(${sc})`;
+  const ho=smooth(clamp(z/.55));pHead.style.opacity=1-ho;pHead.style.transform=`translateY(${-ho*50}px)`;pStat.style.opacity=z>.7?1:0}
+function pTween(t){if(t===pZt&&pZ0>=0)return;pZf=pZ;pZt=t;pZ0=performance.now();if(!pZraf)pZraf=requestAnimationFrame(pTick)}
+function pTick(now){const e=clamp((now-pZ0)/(RM?1:(pZt?1300:900)));pZ=pZf+(pZt-pZf)*ioc(e);pApply();if(e<1)pZraf=requestAnimationFrame(pTick);else{pZraf=0;if(pT!==pS&&!pTm)pStep()}}
 function updProblem(){if(SMALL)return;const r=prob.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const p=clamp(-r.top/(r.height-innerHeight));
+  if(NAR&&MOB){pTween(p>.012?1:0);pT=pZt?pcards.filter((c,i)=>p>.1+i*.16).length:0;if(pT!==pS&&!pTm)pStep();
+    const pp=.9;pStage.classList.toggle('popped',p>pp);$('#product').classList.toggle('after-pop',p>pp-.02);pBox.classList.toggle('popped',p>pp);if(!pZraf)pApply();return}
   const z=smooth(clamp(p/.3));const sc=PG.s0+(PG.sf-PG.s0)*z, top=PG.top0+(PG.topf-PG.top0)*z;
   const out=0;
   pStage.style.transform=`translate(${PG.W/2-900*sc}px,${top-out*90}px) scale(${sc})`;
   const ho=smooth(clamp((p-.04)/.22));pHead.style.opacity=1-ho;pHead.style.transform=`translateY(${-ho*60}px)`;
   pStat.style.opacity=p>.22?1:0;
-  if(NAR&&MOB){pT=pcards.filter((c,i)=>p>.32+i*.15).length;if(pT!==pS&&!pTm)pStep()}
-  else pcards.forEach((c,i)=>c.classList.toggle('in',p>.26+i*.09));
-  const pp=NAR&&MOB?.95:.9;pStage.classList.toggle('popped',p>pp);if(MOB)$('#product').classList.toggle('after-pop',p>pp-.02);pBox.classList.toggle('popped',p>pp);
+  pcards.forEach((c,i)=>c.classList.toggle('in',p>.26+i*.09));
+  const pp=.9;pStage.classList.toggle('popped',p>pp);if(MOB)$('#product').classList.toggle('after-pop',p>pp-.02);pBox.classList.toggle('popped',p>pp);
 }
 
 /* ===== setup typing ===== */
@@ -1807,24 +1820,25 @@ async function rcLoop(){if(rcRun)return;rcRun=true;while(true){const L=MOB?RC.fi
 /* ---- D · drop in from the bubble: scroll-driven, eased (never snappy) ---- */
 const rcGrid=$('.rc-grid'),rcChat=$('.rc-chat'),rcRips=$$('.rc-rip'),rcLbl=$('#rcLbl'),roInEl=$('#roIn');let rcC=0;
 const sm=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
-let rcY=null,rcAsm=0,rcLand=false;
+let rcY=null,rcAsm=0,rcLand=false,rcT=performance.now();
 function rcScene(){const r=rcGrid.getBoundingClientRect();
   if(SMALL){rcAsm=1;rcLand=true;rcY=null;rcOrb.style.visibility='';tBub.style.opacity=0;tRing.style.opacity=0;tDrops.forEach(d=>d.style.opacity=0);wCvEl.style.opacity='';wCvEl.style.transform='';
     if(!rcRun&&r.top<innerHeight&&r.bottom>0)rcLoop();requestAnimationFrame(rcScene);return}
   if(r.top<innerHeight*3&&r.bottom>-300){const H=innerHeight,hr0=NAR?rcOrb.parentNode.getBoundingClientRect():r,home=hr0.top+hr0.height/2,hold=H*(NAR?(MOB?.66:.6):.5);
     let wC,wa,wb,wx;if(NAR){const rr=roRod.getBoundingClientRect(),k=rr.width/1440;wC=rr.bottom-140*k;wa=300*k;wb=60*k;wx=rr.left+720*k}else{const ri=roInEl.getBoundingClientRect(),k=ri.height/1560;wC=ri.top+1420*k;wa=300*k;wb=60*k;wx=ri.left+720*k}   // the water disc (ellipse)
     let cy,sc=1,sx=1,sy=1,op=1,bl=0,att=false;const rel=wC+wb+80;
-    if(rel>hold+80){att=true;const g=clamp(1-(rel-(hold+80))/(H*.5));cy=wC+(wb+80)*sm(0,1,g);op=sm(0,.6,g);bl=(1-sm(0,.85,g))*12;sc=.74+.26*sm(.15,1,g);const pull=Math.sin(Math.PI*sm(.55,1,g));sy=1+.2*pull;sx=1-.1*pull}   // condenses behind the water and slips out from underneath
-    else{cy=Math.min(home,hold+80);const fall=clamp((home-cy)/(H*.4));sx=1-.08*fall;sy=1+.12*fall}   // let go: rides with the reader until home arrives
-    if(rcY===null||att)rcY=cy;else rcY+=(cy-rcY)*.16;
-    const want=home<=hold+82;if(want!==rcLand)rcLand=want;rcAsm+=((rcLand?1:0)-rcAsm)*(rcLand?.028:.06);const A=rcAsm;
+    if(!MOB&&rel>hold+80){att=true;const g=clamp(1-(rel-(hold+80))/(H*.5));cy=wC+(wb+80)*sm(0,1,g);op=sm(0,.6,g);bl=(1-sm(0,.85,g))*12;sc=.74+.26*sm(.15,1,g);const pull=Math.sin(Math.PI*sm(.55,1,g));sy=1+.2*pull;sx=1-.1*pull}   // condenses behind the water and slips out from underneath
+    else{cy=MOB?home:Math.min(home,hold+80);const fall=MOB?0:clamp((home-cy)/(H*.4));sx=1-.08*fall;sy=1+.12*fall}   // let go: rides with the reader until home arrives
+    if(rcY===null||att||MOB)rcY=cy;else rcY+=(cy-rcY)*.16;
+    /* phones: the ball stays home under the heading; the scene builds once on a timer and only resets when you scroll back above the section */
+    if(MOB){if(home<H*.85)rcLand=true;else if(r.top>H)rcLand=false;const now=performance.now(),dt=Math.min(64,now-rcT);rcT=now;rcAsm=clamp(rcAsm+(rcLand?dt:-dt*2)/1100)}else{const want=home<=hold+82;if(want!==rcLand)rcLand=want;rcAsm+=((rcLand?1:0)-rcAsm)*(rcLand?.028:.06)}const A=rcAsm;
     const sq=Math.sin(Math.PI*sm(0,.3,A));sx*=1+.1*sq;sy*=1-.1*sq;const SX=sx*sc,SY=sy*sc;
     rcOrb.style.transform=`translateY(${rcY-home}px) scale(${SX},${SY})`;rcOrb.style.opacity=op;rcOrb.style.filter=bl>.15?`blur(${bl.toFixed(1)}px)`:'';
-    if(rcY-70*SY<wC+wb+6){const mr=rcOrb.parentNode.getBoundingClientRect(),mcx=mr.left+mr.width/2,ex=70+(wx-mcx)/SX,ey=70+(wC-rcY)/SY,rx=wa/SX,ry=wb/SY;
+    if(!MOB&&rcY-70*SY<wC+wb+6){const mr=rcOrb.parentNode.getBoundingClientRect(),mcx=mr.left+mr.width/2,ex=70+(wx-mcx)/SX,ey=70+(wC-rcY)/SY,rx=wa/SX,ry=wb/SY;
       rcOrb.style.clipPath=`path(evenodd,"M-5000 -5000H5000V5000H-5000Z M${(ex-rx).toFixed(1)} ${ey.toFixed(1)} a${rx.toFixed(1)} ${ry.toFixed(1)} 0 1 0 ${(2*rx).toFixed(1)} 0 a${rx.toFixed(1)} ${ry.toFixed(1)} 0 1 0 ${(-2*rx).toFixed(1)} 0 Z")`}else rcOrb.style.clipPath='';
     rcRips.forEach((e,i)=>{const q=sm(.02+i*.1,.62+i*.1,A);e.style.transform=`scale(${1+q*(3.2+i*.8)})`;e.style.opacity=q>0&&q<1?(1-q)*.7:0});
     rcLbl.style.opacity=sm(.15,.4,A);
-    const cI=sm(.12,.55,A);rcChat.style.transform=cI>.999?'':`translateX(${(1-cI)*-140}px)`;rcChat.style.opacity=cI;
+    const cI=sm(.12,.55,A);rcChat.style.transform=cI>.999?'':(MOB?`translateY(${(1-cI)*24}px)`:`translateX(${(1-cI)*-140}px)`);rcChat.style.opacity=cI;
     rcM.forEach((m,i)=>{const q=sm(.18+i*.06,.58+i*.06,A);m.style.transform=q>.999?'':(MOB?`translateY(${(1-q)*60}px)`:`translateX(${(1-q)*160}px)`);m.style.opacity=q});
     const g=sm(.45,.95,A);$$('path',rcSvg).forEach(pa=>{const L=pa.getTotalLength();pa.style.strokeDasharray=L;pa.style.strokeDashoffset=L*(1-(pa.dataset.k===undefined?sm(.35,.6,A):g))});
     if(A>.96&&!rcRun)rcLoop();
@@ -1920,8 +1934,8 @@ function appExplain(i,force){if(i===xpCur&&!force)return;xpCur=i;const tok=++xpT
   const placed=[];xpZoom(null);
   if(MQM.matches){const hd=document.createElement('div');hd.className='xph dots';hd.innerHTML=regs.map(()=>'<i></i>').join('')+`<span style="margin-left:6px">1 of ${regs.length}</span>`;xpList.appendChild(hd);requestAnimationFrame(()=>requestAnimationFrame(()=>hd.classList.add('on')));
     regs.forEach(([x,y,w,h,t],k)=>setTimeout(()=>{if(tok!==xpTok)return;xpZoom([x,y,w,h]);[...hd.querySelectorAll('i')].forEach((d,j)=>d.classList.toggle('on',j===k));hd.querySelector('span').textContent=`${k+1} of ${regs.length}`;
-      [...xpList.querySelectorAll('.xl')].forEach(o=>o.classList.add('past'));const li=document.createElement('div');li.className='xl';li.innerHTML=`<b>${k+1}</b><span>${t}</span>`;xpList.appendChild(li);requestAnimationFrame(()=>requestAnimationFrame(()=>li.classList.add('on')))},1700+k*3700));
-    setTimeout(()=>{if(tok===xpTok)xpZoom(null)},1700+regs.length*3700);return}
+      [...xpList.querySelectorAll('.xl')].forEach(o=>o.classList.add('past'));const li=document.createElement('div');li.className='xl';li.innerHTML=`<b>${k+1}</b><span>${t}</span>`;xpList.appendChild(li);requestAnimationFrame(()=>requestAnimationFrame(()=>li.classList.add('on')))},450+k*3700));
+    setTimeout(()=>{if(tok===xpTok)xpZoom(null)},450+regs.length*3700);return}
   regs.forEach(([x,y,w,h,t],k)=>{setTimeout(()=>{if(tok!==xpTok)return;if(MQM.matches){const li=document.createElement('div');li.className='xl';li.innerHTML=`<b>${k+1}</b><span>${t}</span>`;xpList.appendChild(li);requestAnimationFrame(()=>requestAnimationFrame(()=>li.classList.add('on')));return}const W=xpT.clientWidth,H=xpT.clientHeight,M=10;
     const lb=document.createElement('div');lb.className='xl';lb.innerHTML=`<b>${k+1}</b><span>${t}</span>`;xpT.appendChild(lb);
     const rx=x/100*W,ry=y/100*H,rw=w/100*W,rh=h/100*H;let lw,lh,pos=null;
@@ -1994,7 +2008,7 @@ function updWorld(){const r=$('#wPin').getBoundingClientRect();wVis=r.top<innerH
   if(SMALL){wP=0;if(!intro&&r.top<innerHeight*.6){intro=true;introT=performance.now()}return}wP=clamp(-r.top/(r.height-innerHeight));
   if(!intro&&r.top<innerHeight*.4){intro=true;introT=performance.now()}
   if(wP>.45&&userCtl&&!drag)userCtl=false;
-  const tb=clamp((wP-.38)/.16),ta=sm(0,.45,tb),tbb=sm(.55,1,tb);wA.style.opacity=1-ta;const b0=NAR?'0px':'-50%';if(NAR)wHint.style.opacity=1-ta;else wHint.style.opacity='';wA.style.transform=`translateY(calc(${b0} - ${20*ta}px))`;wB.style.opacity=tbb;wB.style.transform=`translateY(calc(${b0} + ${20*(1-tbb)}px))`;wA.style.visibility=ta>=1?'hidden':'';wB.style.visibility=tbb<=0?'hidden':'';wB.style.pointerEvents=tb>.5?'auto':'none';wA.style.pointerEvents=tb<.5?'auto':'none';
+  const tb=clamp((wP-.38)/.16),ta=sm(0,.45,tb),tbb=sm(.55,1,tb);wA.style.opacity=1-ta;const b0=NAR?'0px':'-50%';if(NAR)wHint.style.opacity=(1-ta)*($('#wPin').getBoundingClientRect().top<innerHeight*.2?1:0);else wHint.style.opacity='';wA.style.transform=`translateY(calc(${b0} - ${20*ta}px))`;wB.style.opacity=tbb;wB.style.transform=`translateY(calc(${b0} + ${20*(1-tbb)}px))`;wA.style.visibility=ta>=1?'hidden':'';wB.style.visibility=tbb<=0?'hidden':'';wB.style.pointerEvents=tb>.5?'auto':'none';wA.style.pointerEvents=tb<.5?'auto':'none';
   $$('#wB .wrow').forEach((r2,k)=>r2.classList.toggle('on',k===0&&wP>.7))}
 requestAnimationFrame(wTick);
 
@@ -2078,7 +2092,7 @@ function updThread(){
 
 /* ===== responsive mode ===== */
 const pBox=document.createElement('div');pBox.className='pcn';pPin.appendChild(pBox);
-function placeCards(){clearTimeout(pTm);pTm=0;pS=pT=0;pcards.forEach(c=>{c.classList.remove('up');(NAR?pBox:pStage).appendChild(c);c.style.transform=c.style.zIndex=c.style.visibility=c.style.boxShadow=c.style.height=''});if(!NAR)pBox.style.bottom=''}
+function placeCards(){clearTimeout(pTm);pTm=0;pS=pT=0;pcards.forEach(c=>{c.classList.remove('up','back','far');(NAR?pBox:pStage).appendChild(c);c.style.transform=c.style.zIndex=c.style.visibility=c.style.boxShadow=c.style.height=''});if(!NAR)pBox.style.bottom=''}
 function placeDcard(){(NAR?jPin.querySelector('.pin'):jStage).appendChild(dcard);dcard.style.top='';if(!NAR)dcard.classList.remove('nobul')}
 placeCards();placeDcard();
 const onBP=()=>{NAR=MQS.matches;MOB=MQM.matches;placeCards();placeDcard();hxC=-1;layout();rcLines();onScroll()};MQS.addEventListener('change',onBP);MQM.addEventListener('change',onBP);
