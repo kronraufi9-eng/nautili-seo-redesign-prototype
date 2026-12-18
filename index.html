@@ -1666,7 +1666,7 @@ function layoutProblem(){const W=vw(),H=MOB?pPin.clientHeight:innerHeight;const 
   if(NAR){const pad=MOB?30:24;let pch;
     if(MOB){pcards.forEach(c=>c.style.height='auto');pch=Math.max(...pcards.map(c=>c.offsetHeight));pcards.forEach(c=>c.style.height='');pDeckEl.style.setProperty('--pch',pch+'px')}else{pBox.style.bottom=pad+'px';pch=pBox.offsetHeight}
     const slotTop=H-pad-pch-(MOB?36:0), sf=Math.min(W*(MOB?1.42:1.05)/1560,(slotTop-88)/780*1.08), free=Math.max(0,slotTop-12-80-780*sf), off=free*.5;
-    pBox.style.bottom=(pad+off)+'px';if(MOB){const slot=Math.round(slotTop-off);pDeckEl.style.setProperty('--slot',slot+'px');pDeckEl.style.setProperty('--gap',Math.round(H*.5)+'px');pDeckEl.style.setProperty('--hold',Math.round(H*.55)+'px');pSlot=slot}
+    pBox.style.bottom=(pad+off)+'px';if(MOB){const slot=Math.round(slotTop-off);pDeckEl.style.setProperty('--slot',slot+'px');pDeckEl.style.setProperty('--gap',Math.round(H*.5)+'px');pDeckEl.style.setProperty('--hold',Math.round(H*1.05)+'px');pSlot=slot}
     const s0=Math.min(sf*.78,(H-headB-30)/700);
     PG={W,H,sf,s0,top0:headB+34-120*s0,topf:80+off-120*sf};pStage.style.setProperty('--sk',Math.max(1,(MOB?.88:.6)/sf).toFixed(3));pStage.style.setProperty('--sy',(MOB?30/sf:0).toFixed(1)+'px');return}
   const sf=Math.min(W/1600,(H-20)/790,1.25), s0=Math.min(sf*.78,(H-headB-30)/700);
@@ -1690,7 +1690,7 @@ function updProblem(){if(SMALL)return;const r=prob.getBoundingClientRect();
   if(r.bottom<0||r.top>innerHeight)return;const p=clamp(-r.top/(r.height-innerHeight));
   if(NAR&&MOB){pTween(r.top<=1?1:0);
     const tops=pcards.map(c=>c.getBoundingClientRect().top),sl=pSlot;pcards.forEach((c,i)=>{const nx=tops[i+1];const cov=nx!==undefined&&nx<=sl+12*(i+1)+40;if(c._b!==cov){c._b=cov;c.classList.toggle('back',cov)}});
-    const db=pDeckEl.getBoundingClientRect().bottom,pop=db<innerHeight*1.3;   /* the bubble pops while the full deck is still held */
+    const db=pDeckEl.getBoundingClientRect().bottom,pop=db<innerHeight*1.25;   /* the bubble pops while the full deck is still held */
     pStage.classList.toggle('popped',pop);pDeckEl.classList.toggle('popped',pop);$('#product').classList.toggle('after-pop',pop);if(!pZraf)pApply();return}
   const z=smooth(clamp(p/.3));const sc=PG.s0+(PG.sf-PG.s0)*z, top=PG.top0+(PG.topf-PG.top0)*z;
   const out=0;
