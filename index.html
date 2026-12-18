@@ -930,7 +930,11 @@ footer{border-top:1px solid var(--line);padding:72px 0 40px;background:rgba(255,
   /* problem: heading left, the points stack in one slot under the dome */
   .p-head{text-align:left;left:20px;right:20px}
   #problem>.p-head{position:relative;left:auto;right:auto;top:auto;padding:96px 20px 8px;will-change:auto}
-  #problem>.p-head>*{transition:none;will-change:opacity,transform}.p-head .lead{margin-left:0;font-size:15px;margin-top:14px}
+  #problem>.p-head h2{opacity:1;transform:none;transition:none}
+  #problem>.p-head .phw{display:inline-block;opacity:0;transform:translate3d(0,.55em,0);transition:opacity .9s var(--ease),transform 1.1s var(--ease);transition-delay:calc(var(--k) * 55ms)}
+  #problem>.p-head.show .phw{opacity:1;transform:none}
+  #problem>.p-head .lead{opacity:0;transform:translate3d(0,16px,0);transition:opacity 1s var(--ease) .55s,transform 1.1s var(--ease) .55s}
+  #problem>.p-head.show .lead{opacity:1;transform:none}.p-head .lead{margin-left:0;font-size:15px;margin-top:14px}
   #problem{height:auto}
   .pdeck{display:block;position:relative;z-index:5;margin-top:-100svh;padding:100svh 16px 0}
   .pdeck .pcard{position:sticky!important;left:auto!important;top:calc(var(--slot) + var(--i) * 12px)!important;width:auto;height:var(--pch);margin:0;padding:24px 22px 26px;opacity:1;filter:none;transform:none;z-index:calc(10 + var(--i));background:linear-gradient(160deg,#fff,#F9FBFC);box-shadow:0 -10px 30px -22px rgba(47,95,126,.35),0 18px 34px -24px rgba(47,95,126,.34);transition:opacity .6s var(--ease),transform .7s var(--ease),filter .6s var(--ease)}
@@ -1093,7 +1097,7 @@ footer{border-top:1px solid var(--line);padding:72px 0 40px;background:rgba(255,
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
-  .rv,.pcard,.load,.p-head>*{opacity:1!important;transform:none!important;filter:none!important}
+  .rv,.pcard,.load,.p-head>*,.phw{opacity:1!important;transform:none!important;filter:none!important}
   #intro{display:none}#ribbon{opacity:1}
 }
 </style>
@@ -1691,8 +1695,9 @@ function pApply(){const z=pZ,sc=PG.s0+(PG.sf-PG.s0)*z,top=PG.top0+(PG.topf-PG.to
   if(!MOB){const ho=smooth(clamp(z/.55));pHead.style.opacity=1-ho;pHead.style.transform=`translateY(${-ho*50}px)`}pStat.style.opacity=z>.7?1:0}
 function pTween(t){if(t===pZt&&pZ0>=0)return;pZf=pZ;pZt=t;pZ0=performance.now();if(!pZraf)pZraf=requestAnimationFrame(pTick)}
 function pTick(now){const e=clamp((now-pZ0)/(RM?1:(pZt?1300:900)));pZ=pZf+(pZt-pZf)*ioc(e);pApply();if(e<1)pZraf=requestAnimationFrame(pTick);else{pZraf=0;if(pT!==pS&&!pTm)pStep()}}
-function phReveal(){if(!MOB||pHead.parentNode!==prob)return;const H=innerHeight;[...pHead.children].forEach((el,i)=>{const t=el.getBoundingClientRect().top;if(t>H*1.05||t<-H){return}
-  const e=smooth(clamp((H*.98-t)/(H*.5)-i*.16));const v=(e*1000|0)/1000;if(el._v===v)return;el._v=v;el.style.opacity=v;el.style.transform=v>=1?'none':`translate3d(0,${((1-v)*40).toFixed(1)}px,0)`})}
+/* phones: split the heading into words once; they fade up in turn when the heading is clearly on screen, and reset once it is below the screen again */
+{const h=pHead.querySelector('h2');let k=0;h.innerHTML=h.innerHTML.split(/(<br>)/).map(part=>part==='<br>'?part:part.split(/(\s+)/).map(t=>/^\s+$/.test(t)||!t?t:`<span class="phw" style="--k:${k++}">${t}</span>`).join('')).join('')}
+function phReveal(){if(!MOB||pHead.parentNode!==prob)return;const t=pHead.querySelector('h2').getBoundingClientRect().top,H=innerHeight;if(t<H*.7)pHead.classList.add('show');else if(t>H)pHead.classList.remove('show')}
 function updProblem(){if(SMALL)return;phReveal();const r=prob.getBoundingClientRect();{const ht=MOB?pHead.getBoundingClientRect().top+96:r.top;if(ht<innerHeight*.88)pHead.classList.add('in');else if(r.top>innerHeight)pHead.classList.remove('in')}
   if(NAR&&MOB&&r.top>innerHeight&&pZ){cancelAnimationFrame(pZraf);pZraf=0;pZ=pZf=pZt=0;pZ0=-1;pApply()}   /* fully below the screen: reset quietly, so the next visit plays from the start */
   if(r.bottom<0||r.top>innerHeight)return;const p=clamp(-r.top/(r.height-innerHeight));
@@ -2116,7 +2121,7 @@ function updThread(){
 /* ===== responsive mode ===== */
 const pBox=document.createElement('div');pBox.className='pcn';pPin.appendChild(pBox);
 const pDeckEl=document.createElement('div');pDeckEl.className='pdeck';prob.appendChild(pDeckEl);
-function placeCards(){if(MOB){if(pHead.parentNode!==prob)prob.insertBefore(pHead,pPin)}else if(pHead.parentNode!==pPin)pPin.insertBefore(pHead,pPin.firstChild);pHead.style.opacity=pHead.style.transform='';if(!MOB)[...pHead.children].forEach(el=>{el.style.opacity=el.style.transform='';el._v=undefined});pDeckEl.querySelectorAll('.pgap').forEach(g=>g.remove());clearTimeout(pTm);pTm=0;pS=pT=0;pcards.forEach(c=>{c.classList.remove('up','back','far');(MOB?pDeckEl:NAR?pBox:pStage).appendChild(c);if(MOB){const g=document.createElement('i');g.className='pgap';g.setAttribute('aria-hidden','true');pDeckEl.appendChild(g)}c.style.transform=c.style.zIndex=c.style.visibility=c.style.boxShadow=c.style.height='';c.style.setProperty('--i',pcards.indexOf(c))});if(!NAR)pBox.style.bottom=''}
+function placeCards(){if(MOB){if(pHead.parentNode!==prob)prob.insertBefore(pHead,pPin)}else if(pHead.parentNode!==pPin)pPin.insertBefore(pHead,pPin.firstChild);pHead.style.opacity=pHead.style.transform='';pDeckEl.querySelectorAll('.pgap').forEach(g=>g.remove());clearTimeout(pTm);pTm=0;pS=pT=0;pcards.forEach(c=>{c.classList.remove('up','back','far');(MOB?pDeckEl:NAR?pBox:pStage).appendChild(c);if(MOB){const g=document.createElement('i');g.className='pgap';g.setAttribute('aria-hidden','true');pDeckEl.appendChild(g)}c.style.transform=c.style.zIndex=c.style.visibility=c.style.boxShadow=c.style.height='';c.style.setProperty('--i',pcards.indexOf(c))});if(!NAR)pBox.style.bottom=''}
 function placeDcard(){(NAR?jPin.querySelector('.pin'):jStage).appendChild(dcard);dcard.style.top='';if(!NAR)dcard.classList.remove('nobul')}
 placeCards();placeDcard();
 const onBP=()=>{NAR=MQS.matches;MOB=MQM.matches;placeCards();placeDcard();hxC=-1;layout();rcLines();onScroll()};MQS.addEventListener('change',onBP);MQM.addEventListener('change',onBP);
