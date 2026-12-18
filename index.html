@@ -423,7 +423,7 @@ section,footer{position:relative}
 .glass-p{background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.95);border-radius:28px;box-shadow:0 30px 60px -30px rgba(47,95,126,.32),0 2px 6px rgba(47,95,126,.05);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2)}
 /* ---------- routing chat ---------- */
 #rchat{padding:150px 0 130px}
-.rc-head{position:relative;z-index:6}   /* the travelling ball passes behind the heading, never over the words */
+.rc-title{position:relative;z-index:6}   /* the travelling ball passes behind the heading, never over the words */
 .rc-grid{display:grid;grid-template-columns:440px 1fr 440px;align-items:center;margin-top:70px;gap:0}
 .rc-chat{height:560px;display:flex;flex-direction:column;overflow:hidden}
 .rc-head{padding:20px 24px;border-bottom:1px solid var(--line)}.rc-head b{display:block;font-weight:500}.rc-head span{font-size:13px;color:var(--ink-3)}
@@ -1385,7 +1385,7 @@ footer{border-top:1px solid var(--line);padding:72px 0 40px;background:rgba(255,
 <!-- ROUTING CHAT -->
 <section id="rchat">
   <div class="wrap z">
-    <div class="center rv rc-head" data-gap><p class="eyebrow">Routing</p><h2 class="h2" style="margin-top:10px">Say what the job is.<br>Nautili picks the model that fits.</h2></div>
+    <div class="center rv rc-title" data-gap><p class="eyebrow">Routing</p><h2 class="h2" style="margin-top:10px">Say what the job is.<br>Nautili picks the model that fits.</h2></div>
     <div class="rc-grid">
       <div class="rc-chat glass-p">
         <div class="rc-head"><b>Nautili chat</b><span>Demo router</span></div>
