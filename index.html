@@ -793,7 +793,7 @@ footer{border-top:1px solid var(--line);padding:72px 0 40px;background:rgba(255,
   #gwIn{position:relative;left:auto;width:auto;max-width:720px;margin:0 auto;height:auto!important;transform:none!important;padding:96px 24px 40px}
   #gw{position:relative!important;left:auto!important;top:auto!important;width:auto!important;margin:0 auto calc(120px * var(--gs,.6));z-index:4}
   .gw-rib{display:none}
-  .gw-rod{display:block;position:absolute;left:50%;top:var(--gt,200px);bottom:0;width:calc(1440px * var(--gs,.6));transform:translateX(-50%);background:url(assets/gw_spine.webp) 50% 0/100% auto no-repeat;clip-path:inset(0 0 100% 0);z-index:0;pointer-events:none}
+  .gw-rod{display:block;position:absolute;left:50%;top:var(--gt,200px);bottom:0;width:calc(1440px * var(--gs,.6));transform:translateX(-50%);background:url(assets/gw_spine.webp) 50% 0/100% auto no-repeat;z-index:0;pointer-events:none}
   .gw-rod::after{content:"";position:absolute;left:0;right:0;top:calc(1300px * var(--gs,.6) - 2px);bottom:0;background:url(assets/gw_spine.webp) 50% 100%/100% 6000% no-repeat}
   #gwIn .ripples{z-index:1}
   .ripple.top{left:calc(50% - 240px * var(--gs,.6));top:calc(var(--gt,200px) + 6px * var(--gs,.6));width:calc(480px * var(--gs,.6));height:calc(92px * var(--gs,.6))}
@@ -804,7 +804,7 @@ footer{border-top:1px solid var(--line);padding:72px 0 40px;background:rgba(255,
   #rollout{height:auto!important}
   #roIn{position:relative;left:auto;width:auto;max-width:720px;margin:0 auto;height:auto!important;transform:none!important;padding:40px 24px calc(250px * var(--rs,.6))}
   .ro-rib{display:none}
-  .ro-rod{clip-path:inset(0 0 100% 0);display:block;position:absolute;left:50%;top:0;bottom:0;width:calc(1440px * var(--rs,.6));transform:translateX(-50%);background:url(assets/ro_ribbon_end.webp) 50% 100%/100% auto no-repeat;z-index:2;pointer-events:none}
+  .ro-rod{display:block;position:absolute;left:50%;top:0;bottom:0;width:calc(1440px * var(--rs,.6));transform:translateX(-50%);background:url(assets/ro_ribbon_end.webp) 50% 100%/100% auto no-repeat;z-index:2;pointer-events:none}
   .ro-rod::before{content:"";position:absolute;left:0;right:0;top:0;bottom:calc(1560px * var(--rs,.6) - 2px);background:url(assets/ro_ribbon_end.webp) 50% 0/100% 6000% no-repeat}
   #roIn .ripple:not(.top){left:calc(50% - 300px * var(--rs,.6));top:calc(100% - 198px * var(--rs,.6));width:calc(600px * var(--rs,.6));height:calc(116px * var(--rs,.6))}
   #roIn>[data-gap]{position:relative!important;left:auto!important;top:auto!important;width:auto!important;z-index:5;text-align:center;padding:28px 0;background:linear-gradient(180deg,rgba(247,249,250,0),var(--bg) 20%,var(--bg) 80%,rgba(247,249,250,0))}
@@ -927,7 +927,9 @@ footer{border-top:1px solid var(--line);padding:72px 0 40px;background:rgba(255,
   .xplist .xl{transition:opacity .9s var(--ease),transform 1s var(--ease)}.xplist .xl.on{opacity:1;transform:none}.xplist .xl.on.past{opacity:0;transform:translateY(-6px)}
   .xplist .xl b{display:none}
   /* problem: heading left, the points stack in one slot under the dome */
-  .p-head{text-align:left;left:20px;right:20px}.p-head .lead{margin-left:0;font-size:15px;margin-top:14px}
+  .p-head{text-align:left;left:20px;right:20px}
+  #problem>.p-head{position:relative;left:auto;right:auto;top:auto;padding:96px 20px 8px;will-change:auto}
+  #problem>.p-head>*{transition:opacity .9s var(--ease),transform 1s var(--ease)}.p-head .lead{margin-left:0;font-size:15px;margin-top:14px}
   #problem{height:auto}
   .pdeck{display:block;position:relative;z-index:5;margin-top:-100svh;padding:100svh 16px 0}
   .pdeck .pcard{position:sticky!important;left:auto!important;top:calc(var(--slot) + var(--i) * 12px)!important;width:auto;height:var(--pch);margin:0;padding:24px 22px 26px;opacity:1;filter:none;transform:none;z-index:calc(10 + var(--i));background:linear-gradient(160deg,#fff,#F9FBFC);box-shadow:0 -10px 30px -22px rgba(47,95,126,.35),0 18px 34px -24px rgba(47,95,126,.34);transition:opacity .6s var(--ease),transform .7s var(--ease),filter .6s var(--ease)}
@@ -1665,7 +1667,7 @@ const win=$('#win');
 /* ===== problem (pinned dome) ===== */
 const prob=$('#problem'), pStage=$('#pStage'), dome=$('#dome'), pHead=$('#pHead'), pLine=$('#pLine'), pStat=$('#pStat'), pcards=$$('.pcard'), pPin=$('#pPin');
 let PG={};
-function layoutProblem(){const W=vw(),H=MOB?pPin.clientHeight:innerHeight;const headB=pHead.offsetTop+pHead.offsetHeight;
+function layoutProblem(){const W=vw(),H=MOB?pPin.clientHeight:innerHeight;const headB=MOB?H*.2:pHead.offsetTop+pHead.offsetHeight;   /* phones: the heading sits above the pin, so the bubble starts low in the pin */
   if(NAR){const pad=MOB?30:24;let pch;
     if(MOB){pcards.forEach(c=>c.style.height='auto');pch=Math.max(...pcards.map(c=>c.offsetHeight));pcards.forEach(c=>c.style.height='');pDeckEl.style.setProperty('--pch',pch+'px')}else{pBox.style.bottom=pad+'px';pch=pBox.offsetHeight}
     const slotTop=H-pad-pch-(MOB?36:0), sf=Math.min(W*(MOB?1.42:1.05)/1560,(slotTop-88)/780*1.08), free=Math.max(0,slotTop-12-80-780*sf), off=free*.5;
@@ -1685,13 +1687,13 @@ function pStep(){if(pS===pT||(pS<pT&&pZ<.75)){pTm=0;return}pS+=pS<pT?1:-1;pDeck(
 /* phones: the bubble's entrance plays on a timer once the section pins (scroll only starts it), so iOS scrolling can't make it jump */
 let pSlot=0,pZ=0,pZf=0,pZt=0,pZ0=-1,pZraf=0;const ioc=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 function pApply(){const z=pZ,sc=PG.s0+(PG.sf-PG.s0)*z,top=PG.top0+(PG.topf-PG.top0)*z;pStage.style.transform=`translate(${PG.W/2-900*sc}px,${top}px) scale(${sc})`;
-  const ho=smooth(clamp(z/.55));pHead.style.opacity=1-ho;pHead.style.transform=`translateY(${-ho*50}px)`;pStat.style.opacity=z>.7?1:0}
+  if(!MOB){const ho=smooth(clamp(z/.55));pHead.style.opacity=1-ho;pHead.style.transform=`translateY(${-ho*50}px)`}pStat.style.opacity=z>.7?1:0}
 function pTween(t){if(t===pZt&&pZ0>=0)return;pZf=pZ;pZt=t;pZ0=performance.now();if(!pZraf)pZraf=requestAnimationFrame(pTick)}
 function pTick(now){const e=clamp((now-pZ0)/(RM?1:(pZt?1300:900)));pZ=pZf+(pZt-pZf)*ioc(e);pApply();if(e<1)pZraf=requestAnimationFrame(pTick);else{pZraf=0;if(pT!==pS&&!pTm)pStep()}}
-function updProblem(){if(SMALL)return;const r=prob.getBoundingClientRect();if(r.top<innerHeight*.72)pHead.classList.add('in');else if(r.top>innerHeight)pHead.classList.remove('in');
+function updProblem(){if(SMALL)return;const r=prob.getBoundingClientRect();{const ht=MOB?pHead.getBoundingClientRect().top+96:r.top;if(ht<innerHeight*.88)pHead.classList.add('in');else if(r.top>innerHeight)pHead.classList.remove('in')}
   if(NAR&&MOB&&r.top>innerHeight&&pZ){cancelAnimationFrame(pZraf);pZraf=0;pZ=pZf=pZt=0;pZ0=-1;pApply()}   /* fully below the screen: reset quietly, so the next visit plays from the start */
   if(r.bottom<0||r.top>innerHeight)return;const p=clamp(-r.top/(r.height-innerHeight));
-  if(NAR&&MOB){pTween(r.top<=1?1:0);
+  if(NAR&&MOB){pTween(pPin.getBoundingClientRect().top<=1?1:0);
     const tops=pcards.map(c=>c.getBoundingClientRect().top),sl=pSlot;pcards.forEach((c,i)=>{const nx=tops[i+1];const cov=nx!==undefined&&nx<=sl+12*(i+1)+40;if(c._b!==cov){c._b=cov;c.classList.toggle('back',cov)}});
     const db=pDeckEl.getBoundingClientRect().bottom,pop=db<innerHeight*1.25;   /* the bubble pops while the full deck is still held */
     pStage.classList.toggle('popped',pop);pDeckEl.classList.toggle('popped',pop);$('#product').classList.toggle('after-pop',pop);if(!pZraf)pApply();return}
@@ -2048,11 +2050,11 @@ function layoutScaled(){if(NAR){[[gwSec,gwIn],[roSec,roIn]].forEach(([sec,inn])=
 document.fonts.ready.then(()=>layoutScaled());
 function secP(sec,startAt=.85,len=.95){const r=sec.getBoundingClientRect();return clamp((innerHeight*startAt-r.top)/(r.height*len))}
 let gwQ=0;
-function updGateway(){const r=gwSec.getBoundingClientRect();if(NAR&&r.top>innerHeight&&gwQ>0){gwQ=0;gwRod.style.clipPath='inset(0 0 100% 0)';tcards.forEach(c=>c.classList.remove('in'))}if(r.bottom<0||r.top>innerHeight)return;const p=secP(gwSec);
-  if(NAR){const H=innerHeight,rr=gwRod.getBoundingClientRect();gwQ=Math.max(gwQ,clamp((H*.78-rr.top)/rr.height));gwRod.style.clipPath=`inset(0 0 ${((1-gwQ)*100).toFixed(2)}% 0)`;tcards.forEach(c=>{if(c.getBoundingClientRect().top<H*.84)c.classList.add('in')});return}
+function updGateway(){const r=gwSec.getBoundingClientRect();if(NAR&&r.top>innerHeight&&gwQ>0){gwQ=0;tcards.forEach(c=>c.classList.remove('in'))}if(r.bottom<0||r.top>innerHeight)return;const p=secP(gwSec);
+  if(NAR){const H=innerHeight;gwQ=1;tcards.forEach(c=>{if(c.getBoundingClientRect().top<H*.84)c.classList.add('in')});return}
   gwRib.style.clipPath=`inset(0 0 ${(1-(0.1+0.9*smooth(clamp(p/.85))))*100}% 0)`;tcards.forEach((c,i)=>c.classList.toggle('in',p>.22+i*.2))}
-let roQ=0;function updRollout(){const r=roSec.getBoundingClientRect();if(NAR&&r.top>innerHeight){[...ringsB,...ringsF,...rsteps].forEach(e=>e.classList.remove('in'));if(roQ>0){roQ=0;roRod.style.clipPath='inset(0 0 100% 0)'}}if(r.bottom<0||r.top>innerHeight)return;const p=secP(roSec,.8,.9);
-  if(NAR){const H=innerHeight,rr=roRod.getBoundingClientRect();roQ=Math.max(roQ,clamp((H*.78-rr.top)/rr.height));roRod.style.clipPath=roQ>=.999?'none':`inset(0 0 ${((1-roQ)*100).toFixed(2)}% 0)`;for(let i=0;i<4;i++){if(rsteps[i].getBoundingClientRect().top<H*.86){ringsB[i].classList.add('in');ringsF[i].classList.add('in');rsteps[i].classList.add('in')}}return}
+let roQ=0;function updRollout(){const r=roSec.getBoundingClientRect();if(NAR&&r.top>innerHeight){[...ringsB,...ringsF,...rsteps].forEach(e=>e.classList.remove('in'));}if(r.bottom<0||r.top>innerHeight)return;const p=secP(roSec,.8,.9);
+  if(NAR){const H=innerHeight;for(let i=0;i<4;i++){if(rsteps[i].getBoundingClientRect().top<H*.86){ringsB[i].classList.add('in');ringsF[i].classList.add('in');rsteps[i].classList.add('in')}}return}
   for(let i=0;i<4;i++){const on=p>.12+i*.2;ringsB[i].classList.toggle('in',on);ringsF[i].classList.toggle('in',on);rsteps[i].classList.toggle('in',on)}}
 
 /* ===== chambers ===== */
@@ -2111,7 +2113,7 @@ function updThread(){
 /* ===== responsive mode ===== */
 const pBox=document.createElement('div');pBox.className='pcn';pPin.appendChild(pBox);
 const pDeckEl=document.createElement('div');pDeckEl.className='pdeck';prob.appendChild(pDeckEl);
-function placeCards(){pDeckEl.querySelectorAll('.pgap').forEach(g=>g.remove());clearTimeout(pTm);pTm=0;pS=pT=0;pcards.forEach(c=>{c.classList.remove('up','back','far');(MOB?pDeckEl:NAR?pBox:pStage).appendChild(c);if(MOB){const g=document.createElement('i');g.className='pgap';g.setAttribute('aria-hidden','true');pDeckEl.appendChild(g)}c.style.transform=c.style.zIndex=c.style.visibility=c.style.boxShadow=c.style.height='';c.style.setProperty('--i',pcards.indexOf(c))});if(!NAR)pBox.style.bottom=''}
+function placeCards(){if(MOB){if(pHead.parentNode!==prob)prob.insertBefore(pHead,pPin)}else if(pHead.parentNode!==pPin)pPin.insertBefore(pHead,pPin.firstChild);pHead.style.opacity=pHead.style.transform='';pDeckEl.querySelectorAll('.pgap').forEach(g=>g.remove());clearTimeout(pTm);pTm=0;pS=pT=0;pcards.forEach(c=>{c.classList.remove('up','back','far');(MOB?pDeckEl:NAR?pBox:pStage).appendChild(c);if(MOB){const g=document.createElement('i');g.className='pgap';g.setAttribute('aria-hidden','true');pDeckEl.appendChild(g)}c.style.transform=c.style.zIndex=c.style.visibility=c.style.boxShadow=c.style.height='';c.style.setProperty('--i',pcards.indexOf(c))});if(!NAR)pBox.style.bottom=''}
 function placeDcard(){(NAR?jPin.querySelector('.pin'):jStage).appendChild(dcard);dcard.style.top='';if(!NAR)dcard.classList.remove('nobul')}
 placeCards();placeDcard();
 const onBP=()=>{NAR=MQS.matches;MOB=MQM.matches;placeCards();placeDcard();hxC=-1;layout();rcLines();onScroll()};MQS.addEventListener('change',onBP);MQM.addEventListener('change',onBP);
