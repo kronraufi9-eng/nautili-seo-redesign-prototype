@@ -187,12 +187,10 @@ html.ready #intro{opacity:0;visibility:hidden}
 @media (max-width:700px){.gfoot{padding:16px 16px 28px!important}.gf{grid-template-columns:1fr;gap:12px}.gfoot .ch{padding:24px 22px}.gf-cols{grid-template-columns:1fr 1fr}.dark2{display:flex;flex-direction:column;min-height:150px}.dark2 em{position:static;margin-top:auto;padding-top:24px}}
 
 .ch h5{margin-top:0}
-.shell{position:relative;margin:56px auto 0;width:min(1031px,100%);aspect-ratio:1031/943;perspective:1600px}
-.shell img{width:100%;height:100%;display:block;transform-origin:50% 0;transform:rotateX(38deg) translateY(80px) scale(.92);opacity:0;transition:transform 1.8s var(--ease),opacity 1.4s var(--ease)}
+.gfoot{padding-bottom:0!important;overflow:hidden}
+.shell{position:relative;margin:72px auto 0;width:min(1180px,100%);aspect-ratio:1659/805;pointer-events:none}
+.shell img{width:100%;height:100%;display:block;transform:translateY(38%) scale(.94);transform-origin:50% 100%;opacity:0;transition:transform 2s var(--ease),opacity 1.4s var(--ease);filter:drop-shadow(0 -10px 40px rgba(127,179,214,.25))}
 .gfoot.reveal .shell img{transform:none;opacity:1}
-.shell .glow{position:absolute;inset:0;background:radial-gradient(closest-side,rgba(120,200,185,.28),transparent 70%) 46% 42%/36% 40% no-repeat;opacity:0;animation:gl 4s ease-in-out infinite;pointer-events:none}
-.gfoot.reveal .shell .glow{opacity:1}@keyframes gl{50%{opacity:.35}}
-.shell .lbl{left:74%;top:26%}.gfoot.reveal .shell .lbl{opacity:1}
 /* ===== responsive ===== */
 @media (max-width:980px){#nav,#cap .si,#cap .btn-s{display:none}#mbtn{display:block}#rail{display:none}.menu{display:none}}
 @media (max-width:700px){
@@ -361,8 +359,9 @@ html.ready #intro{opacity:0;visibility:hidden}
     <a class="gf-e ch dark2" href="#"><h5>Get started</h5><span>Point one URL at Nautili.</span><em>Try it free →</em></a>
     <svg class="gf-spiral" viewBox="0 0 1280 560" preserveAspectRatio="none"><path d="M0 560 A560 560 0 0 1 560 0"/></svg>
   </div>
-  <div class="shell" aria-hidden="true"><img src="assets/hiw/nautilus.webp" alt="" loading="lazy"><i class="glow"></i><span class="lbl glass mono" style="font-weight:400;color:var(--steel)">you, back home</span></div>
+  
   <div class="gf-bot"><span>© 2026 Nautili</span><div><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Manage cookies</a></div></div>
+  <div class="shell" aria-hidden="true"><img src="assets/hiw/shell.webp" alt="" loading="lazy" width="1659" height="805"></div>
 </footer>
 
 <script>
@@ -533,12 +532,12 @@ addEventListener('resize',()=>{clearTimeout(onResize._t);onResize._t=setTimeout(
 const scenes=$$('.scene'),foot=$('.gfoot');const sT={};
 function frame(now){const dt=Math.min(64,now-(frame.l||now));frame.l=now;
   cap.classList.toggle('sc',scrollY>40);
-  const jr=journey.getBoundingClientRect();if(jr.bottom>-50&&jr.top<H)journeyFrame(now,dt||16);
+  const jr=journey.getBoundingClientRect();if(jr.bottom>-50&&jr.top<H)journeyFrame(now,dt||16);else rl.slice(0,8).forEach(r=>r.classList.remove('on'));
   scenes.forEach(sEl=>{const i=+sEl.dataset.s,r=sEl.getBoundingClientRect();const cp=$('.copy',sEl);if(r.top<H*.7&&r.bottom>0)cp.classList.add('show');else if(r.top>H)cp.classList.remove('show');
     if(r.bottom<0||r.top>H){if(r.top>H)sT[i]=null;return}if(r.top<=H*.12&&sT[i]==null)sT[i]=now;const t=sT[i]==null?null:(RM?1e5:now-sT[i]);
     if(i===8)zDraw(t);else{if(t!=null&&sbT0==null)sbT0=now;sEl.classList.toggle('in',t!=null);sbDraw(now)}
     rl[i].classList.toggle('on',r.top<=H*.5&&r.bottom>H*.5)});
-  const fr=foot.getBoundingClientRect();if(fr.top<H*.4)foot.classList.add('reveal');else if(fr.top>H)foot.classList.remove('reveal');
+  const fr=foot.getBoundingClientRect();if(fr.bottom<H+H*.15)foot.classList.add('reveal');else if(fr.top>H)foot.classList.remove('reveal');
   requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 })();
