@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>How Nautili works · The life of an AI request through the gateway</title>
+<meta name="description" content="Follow one AI request through Nautili: connect with one URL, get attributed to a person and team, leave secrets behind, pass budgets and guardrails, get routed to the right model, and show up in traces.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Chivo+Mono:wght@400;500&display=swap">
+<link rel="preload" as="image" href="assets/hiw/drop.webp">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nautili","item":"https://nautili.ai/"},{"@type":"ListItem","position":2,"name":"How it works"}]},
+ {"@type":"HowTo","name":"How an AI request moves through the Nautili gateway","description":"The stops every AI request makes inside Nautili, from your editor to the model and back.","step":[
+  {"@type":"HowToStep","position":1,"name":"Connect","text":"Point Cursor, Claude Code or your own app at your Nautili gateway URL. Two lines change: base_url and api_key."},
+  {"@type":"HowToStep","position":2,"name":"Identify","text":"Each request is tied to a person, a team and the tool it came from."},
+  {"@type":"HowToStep","position":3,"name":"Protect data","text":"Emails, keys and customer IDs are masked before the request leaves your network. Prompts aren't stored unless you turn it on."},
+  {"@type":"HowToStep","position":4,"name":"Govern","text":"Budgets, model access and region rules run before the call is made."},
+  {"@type":"HowToStep","position":5,"name":"Route","text":"Nautili picks a model that fits the job and passes your test, in your region."},
+  {"@type":"HowToStep","position":6,"name":"Evaluate","text":"Trials replay real traffic on candidate models and score them against your bar."},
+  {"@type":"HowToStep","position":7,"name":"Answer","text":"The answer streams back through the same OpenAI-compatible API, with tool calls and errors unchanged."},
+  {"@type":"HowToStep","position":8,"name":"Observe","text":"Traces, sessions and spend roll up by person, team and model."}]},
+ {"@type":"FAQPage","mainEntity":[
+  {"@type":"Question","name":"Do I have to change my code to use Nautili?","acceptedAnswer":{"@type":"Answer","text":"No. Change the base URL and the API key. Nautili speaks the OpenAI-compatible API, including streaming and tool calls."}},
+  {"@type":"Question","name":"Does Nautili store my prompts?","acceptedAnswer":{"@type":"Answer","text":"Not by default. Sensitive fields are masked before the request leaves your network, and prompt retention is off unless you turn it on."}},
+  {"@type":"Question","name":"Can Nautili run inside our own cloud?","acceptedAnswer":{"@type":"Answer","text":"Yes. The gateway can run in your VPC with your own provider keys and region rules."}},
+  {"@type":"Question","name":"How does routing decide which model to use?","acceptedAnswer":{"@type":"Answer","text":"You describe the job; Nautili sends it to a model that passes your test on your own traffic, in your region, and falls back if a provider is down."}}]}
+]}
+</script>
+<style>
+:root{--ink:#10202B;--ink-2:#55626B;--ink-3:#8A959C;--steel:#2F5F7E;--ice:#7FB3D6;--sea:#78C8B9;--bg:#F7F9FA;--line:rgba(16,32,43,.08);
+  --mono:"Chivo Mono",ui-monospace,Menlo,monospace;--sans:"Instrument Sans",system-ui,-apple-system,sans-serif;--ease:cubic-bezier(.22,.8,.24,1);
+  --shadow:0 24px 48px -28px rgba(47,95,126,.28),0 2px 6px -2px rgba(47,95,126,.06)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;touch-action:manipulation}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:linear-gradient(180deg,#F7F9FA,#EEF3F6 60%,#F3F6F8);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+.mono{font-family:var(--mono)}
+/* entrance */
+#intro{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;transition:opacity .7s var(--ease),visibility .7s}
+#intro img{width:112px;opacity:.9}#intro i{display:block;width:120px;height:1px;margin:18px auto 0;background:linear-gradient(90deg,transparent,var(--steel),transparent);animation:ln 1.2s var(--ease) infinite}
+@keyframes ln{0%{transform:scaleX(0)}60%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:0}}
+html.ready #intro{opacity:0;visibility:hidden}
+/* header */
+#hdr{position:fixed;left:0;right:0;top:0;z-index:50;height:72px;display:flex;align-items:center;padding:0 max(24px,calc(50vw - 624px));background:rgba(247,249,250,.6);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);border-bottom:1px solid transparent;transition:border-color .4s,background .4s}
+#hdr.sc{border-color:var(--line);background:rgba(247,249,250,.82)}
+#hdr .lg img{height:28px;display:block}
+#hdr nav{display:flex;gap:30px;margin-left:56px;font-size:15px;color:var(--ink-2)}#hdr nav a.on{color:var(--ink);font-weight:500}#hdr nav a:hover{color:var(--ink)}
+#hdr .r{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 18px;border-radius:999px;font-weight:500;font-size:14px;white-space:nowrap;transition:transform .3s var(--ease),box-shadow .3s}
+.btn-p{background:var(--ink);color:#fff}.btn-s{background:rgba(255,255,255,.7);border:1px solid rgba(16,32,43,.1)}
+.btn:active{transform:scale(.97)}
+#hdr .si{color:var(--ink-2);margin-right:6px}
+/* progress rail */
+#rail{position:fixed;left:28px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:12px}
+#rail a{display:block;width:12px;height:2px;border-radius:2px;background:rgba(138,149,156,.4);transition:width .4s var(--ease),background .4s}
+#rail a.on{width:26px;background:var(--steel)}
+#rail a span{position:absolute;left:36px;margin-top:-8px;font:12px var(--mono);color:var(--steel);opacity:0;transform:translateX(-4px);transition:.3s;white-space:nowrap;pointer-events:none}
+#rail a:hover span{opacity:1;transform:none}
+/* scenes */
+.scene{position:relative;height:230vh}
+.scene.s0{height:200vh}
+.stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.world{position:absolute;left:0;top:0;width:1440px;height:900px;transform-origin:0 0;will-change:transform;pointer-events:none}
+.world>img{position:absolute;left:0;top:0;width:1440px;height:900px;user-select:none}
+.drop{position:absolute;left:0;top:0;width:320px;height:320px;margin:-150px 0 0 -160px;will-change:transform,opacity}
+.drop img{width:100%;height:100%;display:block}
+.ov{position:absolute;inset:0;pointer-events:none}
+.ov>*{pointer-events:auto}
+.ui{position:absolute;left:0;top:0;opacity:0;transition:opacity .8s var(--ease),translate .9s var(--ease);translate:0 14px}
+.ui.in{opacity:1;translate:0 0}
+.glass{background:rgba(255,255,255,.66);border:1px solid rgba(255,255,255,.95);border-radius:20px;box-shadow:var(--shadow);-webkit-backdrop-filter:blur(18px) saturate(1.1);backdrop-filter:blur(18px) saturate(1.1)}
+.pill{border-radius:14px;padding:10px 16px;font:13px var(--mono);color:var(--steel);white-space:nowrap}
+.copy{position:absolute;z-index:3;left:max(96px,calc(50vw - 624px));top:clamp(104px,15vh,160px);width:min(820px,calc(100vw - 48px))}
+.h1{font-weight:400;font-size:clamp(40px,5.2vw,68px);line-height:1.04;letter-spacing:-.025em;margin:0}
+.h2{font-weight:400;font-size:clamp(30px,3.4vw,52px);line-height:1.06;letter-spacing:-.02em;margin:0}
+.h1 span,.h2 span{color:var(--ink-3)}
+.lead{font-size:18px;line-height:1.55;color:var(--ink-2);max-width:460px;margin:20px 0 0}
+.w{display:inline-block;font-style:normal;opacity:0;transform:translate3d(0,.5em,0);transition:opacity .9s var(--ease),transform 1.1s var(--ease);transition-delay:calc(var(--k)*45ms)}
+.show .w{opacity:1;transform:none}
+.lead.rv,.rv{opacity:0;transform:translateY(10px);transition:opacity 1s var(--ease) .5s,transform 1.1s var(--ease) .5s}
+.show .rv{opacity:1;transform:none}
+/* s0 */
+.s0 .copy{left:50%;transform:translateX(-50%);text-align:center;width:min(1000px,calc(100vw - 40px));top:clamp(110px,15vh,150px)}
+.s0 .lead{margin-left:auto;margin-right:auto;max-width:600px}
+.composer{width:min(640px,calc(100vw - 32px));padding:22px 24px 18px}
+.composer .q{font-size:17px;min-height:24px}.composer .q b{display:inline-block;width:2px;height:20px;background:var(--steel);vertical-align:-4px;margin-left:2px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.composer .meta{display:flex;align-items:center;justify-content:space-between;margin-top:22px;font:12px var(--mono);color:var(--ink-3)}
+.composer .send{width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:17px;transition:transform .25s var(--ease)}
+.composer .send.press{transform:scale(.86)}
+.you{font:13px var(--mono);color:var(--steel)}
+.hint{position:absolute;right:max(24px,calc(50vw - 624px));bottom:28px;font:12px var(--mono);color:var(--ink-3);display:flex;flex-direction:column;align-items:center;gap:8px;transition:opacity .6s}
+.hint i{width:1px;height:28px;background:linear-gradient(var(--ink-3),transparent);animation:hn 1.8s var(--ease) infinite}
+@keyframes hn{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+/* code */
+.code{margin-top:36px;padding:26px 26px;font:14px/2.1 var(--mono);width:min(520px,100%);position:relative}
+.code .ln{display:block;white-space:pre;overflow:hidden;min-height:29px}
+.code .k{color:var(--steel)}
+.copybtn{position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.8);display:grid;place-items:center;cursor:pointer;color:var(--ink-2)}
+.copybtn svg{width:16px;height:16px}.copybtn .ck{display:none}.copybtn.ok .cp{display:none}.copybtn.ok .ck{display:block;color:var(--steel)}
+.rip{position:absolute;left:0;top:0;width:500px;height:100px;margin:-50px 0 0 -250px;border-radius:50%;border:2px solid rgba(255,255,255,.95);box-shadow:0 0 0 1px rgba(127,179,214,.35);opacity:0}
+.rip.go{animation:rp 1.6s var(--ease) forwards}.rip.go+.rip.go{animation-delay:.18s}
+@keyframes rp{0%{opacity:.9;transform:scale(.5)}100%{opacity:0;transform:scale(1.5)}}
+/* cards */
+.tag{padding:16px 20px;width:270px}.tag b{display:block;font-weight:500;font-size:17px}.tag span{display:block;font-size:14px;color:var(--ink-2);margin-top:4px}.tag em{display:block;font:12px var(--mono);color:var(--ink-3);font-style:normal;margin-top:14px}
+.tagline{position:absolute;left:0;top:0;width:1px;background:rgba(47,95,126,.5);transform-origin:top;transform:scaleY(0);transition:transform .6s var(--ease) .2s}
+.tagline.in{transform:scaleY(1)}
+.chip{position:absolute;left:0;top:0;white-space:nowrap;padding:10px 14px;font:13px var(--mono);color:var(--ink-2);border-radius:12px;opacity:0;transition:opacity .6s,transform 2.6s cubic-bezier(.3,.1,.3,1)}
+.chip s{text-decoration:none;background:linear-gradient(var(--ink-2),var(--ink-2)) 0 55%/0 1px no-repeat;transition:background-size .7s var(--ease) .4s}
+.chip.in{opacity:.8}.chip.in s{background-size:100% 1px}.chip.gone{opacity:0}
+.tick{font:13px var(--mono);color:var(--ink-3);transition:color .4s}.tick i{font-style:normal;opacity:0;transition:opacity .4s}.tick.on{color:var(--steel)}.tick.on i{opacity:1}
+.toast{padding:16px 20px;width:300px}.toast b{display:block;font-weight:500;font-size:15px}.toast span{display:block;font-size:13px;color:var(--ink-2);margin-top:4px}
+.model{display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:16px;width:220px;transition:box-shadow .6s,border-color .6s,transform .6s var(--ease)}
+.model img{width:20px;height:20px}.model b{font-weight:500;font-size:14px;display:block}.model em{font:11px var(--mono);font-style:normal;color:var(--steel);display:block;opacity:0;transition:opacity .5s}
+.model.on{border-color:rgba(47,95,126,.4);box-shadow:0 0 0 1px rgba(47,95,126,.18),0 0 30px rgba(127,179,214,.55)}.model.on em{opacity:1}
+.score{padding:18px 20px;width:330px}.score .t{font:13px var(--mono);color:var(--ink-3)}.score b{display:block;font-weight:500;font-size:16px;margin:8px 0 16px}
+.bar{height:6px;border-radius:3px;background:rgba(16,32,43,.08);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--steel);border-radius:3px}
+.editor{width:min(560px,calc(100vw - 32px));padding:16px 22px 22px}
+.editor .top{display:flex;align-items:center;gap:6px;margin-bottom:14px}.editor .top i{width:10px;height:10px;border-radius:50%;background:rgba(16,32,43,.12)}.editor .top span{margin-left:auto;margin-right:auto;font:12px var(--mono);color:var(--ink-3);transform:translateX(-18px)}
+.editor .ans{font-size:16px;line-height:1.55;min-height:100px}.editor .ans b{display:inline-block;width:8px;height:17px;background:var(--steel);vertical-align:-3px;margin-left:3px;animation:bl 1s steps(1) infinite}
+.trace{width:400px;padding:16px 20px 18px}.trace .t{font:13px var(--mono);color:var(--ink-3);margin-bottom:10px}
+.trace .r{display:grid;grid-template-columns:130px 1fr;align-items:center;height:26px;font-size:12.5px;color:var(--ink-2)}
+.trace .r i{display:block;height:8px;border-radius:4px;background:var(--ice);transform-origin:left;transform:scaleX(0);transition:transform .7s var(--ease)}
+.trace.in .r i{transform:scaleX(1)}.trace .r:last-child i{background:var(--steel)}
+/* zoom-out canvas + sandbox */
+.cv{position:absolute;inset:0;width:100%;height:100%}
+#sbx{touch-action:pan-y;cursor:grab}#sbx.drag{cursor:grabbing}
+.lbl{position:absolute;left:0;top:0;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:500;white-space:nowrap;transform:translate(-50%,-130%);opacity:0;transition:opacity .6s}
+.in .lbl,.lbl.in{opacity:1}
+.sbhint{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);padding:10px 18px;border-radius:999px;font:12px var(--mono);color:var(--ink-2);white-space:nowrap}
+.s9 .copy{left:auto;right:max(24px,calc(50vw - 624px));width:min(460px,calc(100vw - 48px));top:clamp(100px,13vh,130px)}
+.s9 .h2{font-size:clamp(30px,3vw,44px)}
+/* faq */
+#faq{position:relative;padding:120px 24px 80px;max-width:880px;margin:0 auto}
+#faq h2{text-align:center;margin-bottom:40px}
+#faq details{margin-bottom:12px;padding:0 24px;border-radius:18px}
+#faq summary{list-style:none;cursor:pointer;padding:22px 0;font-size:18px;font-weight:500;display:flex;justify-content:space-between;gap:20px}
+#faq summary::-webkit-details-marker{display:none}#faq summary::after{content:"+";font-weight:400;color:var(--ink-3);transition:transform .3s}
+#faq details[open] summary::after{transform:rotate(45deg)}
+#faq details p{margin:0 0 22px;color:var(--ink-2);line-height:1.6}
+/* footer = homepage golden footer */
+/* ---------- golden footer (F1 chamber map) ---------- */
+.gfoot{border:0!important;background:transparent!important;padding:40px 32px 40px!important}
+.gf{position:relative;max-width:1280px;height:560px;margin:0 auto;display:grid;grid-template-columns:38.2fr 37.46fr 24.34fr;grid-template-rows:61.8fr 38.2fr;gap:12px}
+.ch{position:relative;border-radius:30px;padding:30px 34px;border:1px solid #fff;overflow:hidden;box-shadow:0 30px 60px -34px rgba(47,95,126,.4)}
+.ch h5{font-size:14px;font-weight:500;color:var(--steel);margin-bottom:12px}
+.ch a{display:block;font-size:15px;color:var(--ink-2);padding:4px 0}.ch a:hover{color:var(--ink)}
+.gf-a{grid-row:1/3;display:flex;flex-direction:column}.gf-tag{margin-top:auto;font-size:22px;line-height:1.3;color:#fff;max-width:380px}.gf-small{margin-top:40px;font-size:13px;color:rgba(255,255,255,.65)}
+.dark1{background:linear-gradient(150deg,#80A8C9,#4A7394 50%,#2B4A61)}
+.pearl{background:linear-gradient(150deg,#F7FAFC,#D6E8F5)}.lilac{background:linear-gradient(150deg,#F2F0FC,#D1C9F0)}.mint{background:linear-gradient(150deg,#EDFAF5,#BDE3D4)}
+.dark2{background:linear-gradient(150deg,#4D667D,#1A2633);color:#fff;transition:transform .6s var(--ease)}.dark2:hover{transform:translateY(-3px)}
+.dark2 h5{color:rgba(255,255,255,.7)}.dark2 span{display:block;font-size:22px;line-height:1.25}.dark2 em{position:absolute;left:34px;bottom:28px;font-style:normal;font-size:14px;color:rgba(255,255,255,.8)}
+.gf-d{grid-column:2/3}.gf-cols{display:grid;grid-template-columns:repeat(3,1fr);column-gap:16px}
+.gf-spiral{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}.gf-spiral path{fill:none;stroke:rgba(255,255,255,.7);stroke-width:1.2}
+.gf-bot{max-width:1280px;margin:22px auto 0;display:flex;justify-content:space-between;font-size:13px;color:var(--ink-3)}.gf-bot div{display:flex;gap:20px}.gf-bot a:hover{color:var(--ink)}
+@media (max-width:1000px){.gf{grid-template-columns:1fr;grid-template-rows:none;height:auto}.gf-a{grid-row:auto;min-height:280px}.gf-d{grid-column:auto}.gf-spiral{display:none}}
+.ch h5{margin-top:0}.ch>*{position:relative}
+.shell{position:relative;margin:56px auto 0;width:min(1031px,100%);aspect-ratio:1031/943;perspective:1600px}
+.shell img{width:100%;height:100%;display:block;transform-origin:50% 0;transform:rotateX(38deg) translateY(80px) scale(.92);opacity:0;transition:transform 1.8s var(--ease),opacity 1.4s var(--ease)}
+#foot.reveal .shell img{transform:none;opacity:1}
+.shell .glow{position:absolute;inset:0;background:radial-gradient(closest-side,rgba(120,200,185,.28),transparent 70%) 46% 42%/36% 40% no-repeat;opacity:0;animation:gl 4s ease-in-out infinite;pointer-events:none}
+#foot.reveal .shell .glow{opacity:1}
+@keyframes gl{50%{opacity:.35}}
+.shell .lbl{left:84%;top:30%}
+/* tablet / phone */
+@media (max-width:1099px){#rail{display:none}#hdr nav{display:none}.lead{font-size:17px}}
+@media (max-width:700px){
+  #hdr{height:60px;padding:0 16px}#hdr .r .si,#hdr .r .btn-s{display:none}#hdr .lg img{height:24px}
+  .copy{left:20px;width:calc(100vw - 40px);top:84px}
+  .s0 .copy{top:86px}.h1{font-size:38px}.h2{font-size:30px}.lead{font-size:15.5px;margin-top:12px}
+  .code{margin-top:18px;padding:16px 18px;font-size:12px}.code .ln{min-height:24px}
+  .s9 .copy{left:20px;right:auto}
+  .tag{width:230px}.toast{width:250px}.model{width:auto;padding:10px 14px}.score{width:280px}.trace{width:min(340px,calc(100vw - 32px))}.trace .r{grid-template-columns:110px 1fr}
+  .gfoot{padding:16px 16px 28px!important}.gf{grid-template-columns:1fr;gap:12px}.gfoot .ch{padding:24px 22px}.gf-cols{grid-template-columns:1fr 1fr}.dark2{display:flex;flex-direction:column;min-height:150px}.dark2 em{position:static;margin-top:auto;padding-top:24px}
+  #faq summary{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){.w,.rv,.ui,.chip,.shell img{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="intro" aria-hidden="true"><div><img src="assets/nautili.svg" alt=""><i></i></div></div>
+<header id="hdr">
+  <a class="lg" href="index.html" aria-label="Nautili home"><img src="assets/nautili.svg" alt="nautili" width="93" height="28"></a>
+  <nav aria-label="Main"><a href="index.html">Product</a><a class="on" href="how-it-works.html" aria-current="page">How it works</a><a href="index.html#pricing">Pricing</a><a href="#">Docs</a></nav>
+  <div class="r"><a class="si" href="#">Sign in</a><a class="btn btn-s" href="#">Book a demo</a><a class="btn btn-p" href="#">Try it free</a></div>
+</header>
+<nav id="rail" aria-label="Stops"></nav>
+
+<main>
+<!-- 00 ENTER -->
+<section class="scene s0" data-s="0" data-name="Enter" aria-label="Introduction">
+ <div class="stick">
+  <div class="world"><img src="assets/hiw/l00.webp" alt="" class="l"><div class="drop" id="d0"><img src="assets/hiw/drop.webp" alt=""></div></div>
+  <div class="copy"><h1 class="h1 split">How Nautili works,<br><span>from inside the request.</span></h1><p class="lead rv">Scroll to travel with one prompt from your editor, through the gateway, to the model and back. Every stop is something Nautili does for you.</p></div>
+  <div class="ov">
+   <div class="ui glass composer" data-x="720" data-y="512" data-ax=".5" data-ay=".5"><div class="q" id="q0"><b></b></div><div class="meta"><span>Cursor · claude-sonnet-4.5</span><span class="send" id="send0">↑</span></div></div>
+   <div class="ui you" data-x="790" data-y="668" data-ax="0" data-ay=".5" id="you0">you</div>
+  </div>
+  <div class="hint" id="hint0">scroll<i></i></div>
+ </div>
+</section>
+
+<!-- 01 CONNECT -->
+<section class="scene" data-s="1" data-name="Connect" id="connect">
+ <div class="stick">
+  <div class="world"><img src="assets/hiw/l01b.webp" alt="" class="l"><div class="drop" id="d1"><img src="assets/hiw/drop.webp" alt=""></div><img src="assets/hiw/l01f.webp" alt="" class="l"><i class="rip" id="r1a" style="left:1010px;top:470px"></i><i class="rip" id="r1b" style="left:1010px;top:470px"></i></div>
+  <div class="copy"><h2 class="h2 split">You leave the editor.<br><span>One URL sends you to Nautili.</span></h2><p class="lead rv">Cursor, Claude Code or your own app points at your Nautili gateway instead of the provider. Two lines change. Nothing else does.</p>
+   <div class="code glass rv"><button class="copybtn" type="button" aria-label="Copy the two lines" data-copy='base_url = "https://your-nautili-gateway/v1"&#10;api_key  = NAUTILI_API_KEY'><svg class="cp" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="5" y="5" width="8.5" height="8.5" rx="2"/><path d="M10.5 5V3.5a1.5 1.5 0 0 0-1.5-1.5H3.5A1.5 1.5 0 0 0 2 3.5V9a1.5 1.5 0 0 0 1.5 1.5H5"/></svg><svg class="ck" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg></button><span class="ln" id="c1a"></span><span class="ln" id="c1b"></span></div></div>
+ </div>
+</section>
+
+<!-- 02 NAME -->
+<section class="scene" data-s="2" data-name="Get a name" id="identity">
+ <div class="stick">
+  <div class="world"><img src="assets/hiw/l02b.webp" alt="" class="l"><div class="drop" id="d2"><img src="assets/hiw/drop.webp" alt=""></div><img src="assets/hiw/l02f.webp" alt="" class="l" id="ring2"></div>
+  <div class="copy"><h2 class="h2 split">You get a name.<br><span>Every request knows who sent it.</span></h2><p class="lead rv">Nautili ties you to a person, a team and the tool you came from, so every token has an owner.</p></div>
+  <div class="ov"><i class="tagline" id="tl2" data-x="1030" data-y="478" data-ax="0" data-ay="0" style="height:70px"></i>
+   <div class="ui glass tag" data-x="1030" data-y="472" data-ax=".5" data-ay="1"><b>Kron</b><span>Platform team · Cursor</span><em>budget  $1,240 of $2,000 left</em></div></div>
+ </div>
+</section>
+
+<!-- 03 SECRETS -->
+<section class="scene" data-s="3" data-name="Leave secrets" id="data-protection">
+ <div class="stick">
+  <div class="world"><img src="assets/hiw/l03b.webp" alt="" class="l"><div class="drop" id="d3"><img src="assets/hiw/drop.webp" alt=""></div><img src="assets/hiw/l03f.webp" alt="" class="l"></div>
+  <div class="copy"><h2 class="h2 split">You leave the secrets behind.<br><span>The model never sees them.</span></h2><p class="lead rv">Emails, keys and customer IDs are masked before you leave your network. Prompts aren’t stored unless you turn it on.</p></div>
+  <div class="ov">
+   <div class="chip glass" data-x="740" data-y="500" data-ax=".5" data-ay=".5"><s>kron@devzero.io</s></div>
+   <div class="chip glass" data-x="770" data-y="720" data-ax=".5" data-ay=".5"><s>sk-live-••••4f2a</s></div>
+   <div class="chip glass" data-x="700" data-y="610" data-ax=".5" data-ay=".5"><s>cus_83JQ1</s></div>
+   <div class="ui glass pill" data-x="1090" data-y="790" data-ax=".5" data-ay=".5">3 fields masked · 0 stored</div></div>
+ </div>
+</section>
+
+<!-- 04 CHECKED -->
+<section class="scene" data-s="4" data-name="Get checked" id="governance">
+ <div class="stick">
+  <div class="world"><img src="assets/hiw/l04b.webp" alt="" class="l"><div class="drop" id="d4g"><img src="assets/hiw/drop_grey.webp" alt=""></div><div class="drop" id="d4"><img src="assets/hiw/drop.webp" alt=""></div><img src="assets/hiw/l04f.webp" alt="" class="l"></div>
+  <div class="copy"><h2 class="h2 split">You get checked.<br><span>Before anything is spent.</span></h2><p class="lead rv">Budgets, model access and region rules run on the way in. A request that breaks one stops here, not on next month’s invoice.</p></div>
+  <div class="ov">
+   <div class="tick ui" data-x="700" data-y="760" data-ax=".5" data-ay=".5">Budget <i>✓</i></div>
+   <div class="tick ui" data-x="900" data-y="760" data-ax=".5" data-ay=".5">Model access <i>✓</i></div>
+   <div class="tick ui" data-x="1100" data-y="760" data-ax=".5" data-ay=".5">Region · US <i>✓</i></div>
+   <div class="ui glass toast" id="toast4" data-x="470" data-y="500" data-ax=".5" data-ay="1"><b>Stopped at Budget</b><span>Design team reached its monthly limit.</span></div></div>
+ </div>
+</section>
+
+<!-- 05 ROUTED -->
+<section class="scene" data-s="5" data-name="Get routed" id="routing">
+ <div class="stick">
+  <div class="world"><img src="assets/hiw/l05b.webp" alt="" class="l"><div class="drop" id="d5"><img src="assets/hiw/drop.webp" alt=""></div><img src="assets/hiw/l05f.webp" alt="" class="l"></div>
+  <div class="copy"><h2 class="h2 split">You get routed.<br><span>To the model that fits the job.</span></h2><p class="lead rv">Say what the job is. Nautili picks a model that passes your test, in your region, and sends you there.</p></div>
+  <div class="ov">
+   <div class="ui glass model" data-x="1230" data-y="230" data-ax="0" data-ay=".5"><img src="assets/providers/anthropic.svg" alt=""><div><b>Claude Sonnet 4.5</b><em>picked</em></div></div>
+   <div class="ui glass model" data-x="1230" data-y="470" data-ax="0" data-ay=".5"><img src="assets/providers/openai.svg" alt=""><div><b>GPT-5 mini</b><em>picked</em></div></div>
+   <div class="ui glass model" id="m5" data-x="1230" data-y="710" data-ax="0" data-ay=".5"><img src="assets/providers/gemini.svg" alt=""><div><b>Gemini 2.5 Flash</b><em>picked · long read, fast</em></div></div>
+   <div class="ui glass pill" id="job5" data-x="740" data-y="612" data-ax=".5" data-ay="0">job: summarize · region: US</div></div>
+ </div>
+</section>
+
+<!-- 06 TESTED -->
+<section class="scene" data-s="6" data-name="Get tested" id="evaluation">
+ <div class="stick">
+  <div class="world"><img src="assets/hiw/l06.webp" alt="" class="l"><div class="drop" id="d6g"><img src="assets/hiw/drop_ghost.webp" alt=""></div><div class="drop" id="d6"><img src="assets/hiw/drop.webp" alt=""></div></div>
+  <div class="copy"><h2 class="h2 split">A copy of you gets tested.<br><span>Nothing changes until it passes.</span></h2><p class="lead rv">Trials replay real traffic on a candidate model and score it against your bar. When one passes, routing can switch. You never notice.</p></div>
+  <div class="ov"><div class="ui glass score" data-x="1200" data-y="630" data-ax=".5" data-ay=".5"><div class="t">Trial · candidate B</div><b>Passes on <span id="n6">0</span> of 100 test prompts</b><div class="bar"><i id="b6"></i></div></div></div>
+ </div>
+</section>
+
+<!-- 07 ANSWER -->
+<section class="scene" data-s="7" data-name="Answer" id="compatibility">
+ <div class="stick">
+  <div class="world"><img src="assets/hiw/l07.webp" alt="" class="l"><div class="drop" id="d7"><img src="assets/hiw/drop_sea.webp" alt=""></div></div>
+  <div class="copy" style="top:auto;bottom:clamp(60px,14vh,150px)"><h2 class="h2 split">You come back with an answer.<br><span>In the same tool, the same way.</span></h2><p class="lead rv">Streaming, tool calls and errors look exactly like the provider’s. Your editor never knows Nautili was there.</p></div>
+  <div class="ov"><div class="ui glass editor" data-x="800" data-y="110" data-ax=".5" data-ay="0"><div class="top"><i></i><i></i><i></i><span>Cursor</span></div><div class="ans" id="ans7"><b></b></div></div></div>
+ </div>
+</section>
+
+<!-- 08 ZOOM OUT -->
+<section class="scene" data-s="8" data-name="Zoom out" id="observability">
+ <div class="stick">
+  <canvas class="cv" id="zc" aria-hidden="true"></canvas>
+  <div class="copy" style="background:radial-gradient(closest-side,rgba(247,249,250,.92),rgba(247,249,250,.6) 70%,transparent);padding:20px;margin:-20px"><h2 class="h2 split">Zoom out. You’re one of thousands.<br><span>Every one is on the record.</span></h2><p class="lead rv">Traces, sessions and spend roll up by person, team and model. Click any dot to see its whole trip.</p></div>
+  <div class="ov">
+   <div class="ui you" id="you8">you</div>
+   <div class="ui glass trace" id="tr8"><div class="t">Trace · you · 840 ms</div>
+    <div class="r">Gateway<i style="width:3%;margin-left:0"></i></div><div class="r">Identity<i style="width:2%;margin-left:1%"></i></div><div class="r">Masking<i style="width:3%;margin-left:2%"></i></div><div class="r">Guardrails<i style="width:2%;margin-left:4%"></i></div><div class="r">Routing<i style="width:2%;margin-left:5%"></i></div><div class="r">Gemini 2.5 Flash<i style="width:92%;margin-left:7%"></i></div></div></div>
+ </div>
+</section>
+
+<!-- 09 SANDBOX -->
+<section class="scene s9" data-s="9" data-name="Sandbox" id="architecture">
+ <div class="stick">
+  <canvas class="cv" id="sbx" aria-label="3D model of the Nautili gateway inside your network. Drag to look around."></canvas>
+  <div class="copy"><h2 class="h2 split">Now see all of it at once.<br><span>Drag to look around.</span></h2><p class="lead rv">Every stop you just passed through, working together on one gateway inside your network: your tools, the gateway with its checks, trials, traces and the models.</p></div>
+  <div class="ov" id="sbl"></div>
+  <div class="sbhint glass">drag to turn · tap a part</div>
+ </div>
+</section>
+
+<section id="faq" aria-labelledby="faqh">
+ <h2 class="h2" id="faqh">Questions teams ask<br><span>before they connect.</span></h2>
+ <details class="glass" open><summary>Do I have to change my code to use Nautili?</summary><p>No. Change the base URL and the API key. Nautili speaks the OpenAI-compatible API, including streaming and tool calls.</p></details>
+ <details class="glass"><summary>Does Nautili store my prompts?</summary><p>Not by default. Sensitive fields are masked before the request leaves your network, and prompt retention is off unless you turn it on.</p></details>
+ <details class="glass"><summary>Can Nautili run inside our own cloud?</summary><p>Yes. The gateway can run in your VPC with your own provider keys and region rules.</p></details>
+ <details class="glass"><summary>How does routing decide which model to use?</summary><p>You describe the job; Nautili sends it to a model that passes your test on your own traffic, in your region, and falls back if a provider is down.</p></details>
+</section>
+</main>
+
+<footer class="gfoot" id="foot">
+  <div class="gf">
+    <div class="gf-a ch dark1"><img fetchpriority="low" decoding="async" src="assets/nautili.svg" alt="nautili" width="93" height="28" style="filter:brightness(0) invert(1)"><p class="gf-tag">The AI gateway for knowing, controlling and cutting AI spend.</p><p class="gf-small">Built by DevZero · © 2026 Nautili</p></div>
+    <div class="gf-b ch pearl"><h5>Product</h5><a href="how-it-works.html">How it works</a><a href="#">Spend attribution</a><a href="#">Budgets and access</a><a href="#">Trials and routing</a><a href="#">Nautili Harness</a><a href="#">Security</a><a href="index.html#pricing">Pricing</a></div>
+    <div class="gf-c ch lilac"><h5>Solutions</h5><a href="#">Engineering leaders</a><a href="#">Platform teams</a><a href="#">AI product teams</a><a href="#">Claude Code for teams</a><a href="#">Cursor for teams</a><a href="#">Codex for teams</a></div>
+    <div class="gf-d ch mint"><h5>Resources</h5><div class="gf-cols"><a href="#">Docs</a><a href="#">Guides</a><a href="#">Blog</a><a href="#">Compare gateways</a><a href="#">Models</a><a href="#">About</a><a href="#">Careers</a></div></div>
+    <a class="gf-e ch dark2" href="#"><h5>Get started</h5><span>Point one URL at Nautili.</span><em>Try it free →</em></a>
+    <svg class="gf-spiral" viewBox="0 0 1280 560" preserveAspectRatio="none"><path d="M0 560 A560 560 0 0 1 560 0"/></svg>
+  </div>
+  <div class="shell" aria-hidden="true"><img src="assets/hiw/nautilus.webp" alt="" loading="lazy"><i class="glow"></i><span class="lbl glass mono" style="font-weight:400;color:var(--steel)">you, back home</span></div>
+  <div class="gf-bot"><span>© 2026 Nautili</span><div><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Manage cookies</a></div></div>
+</footer>
+
+<script>
+(()=>{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lerp=(a,b,t)=>a+(b-a)*t;
+const eo=t=>1-Math.pow(1-clamp(t),3),ei=t=>Math.pow(clamp(t),2.2),eio=t=>{t=clamp(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let W=innerWidth,H=innerHeight,PH=W<=700;
+/* entrance */
+const ready=()=>document.documentElement.classList.add('ready');
+Promise.race([Promise.all([document.fonts.ready,new Promise(r=>setTimeout(r,700))]),new Promise(r=>setTimeout(r,3500))]).then(ready);
+/* word split */
+let K=0;$$('.split').forEach(h=>{let k=0;h.innerHTML=h.innerHTML.split(/(<br>|<span>|<\/span>)/).map(p=>/^<\/?(br|span)>$/.test(p)?p:p.split(/(\s+)/).map(t=>/^\s+$/.test(t)||!t?t:`<i class="w" style="--k:${k++}">${t}</i>`).join('')).join('')});
+/* header */
+const hdr=$('#hdr');
+/* rail */
+const scenes=$$('.scene');const rail=$('#rail');scenes.forEach((s,i)=>{const a=document.createElement('a');a.href='#';a.innerHTML=`<span>${s.dataset.name}</span>`;a.onclick=e=>{e.preventDefault();scrollTo({top:s.offsetTop+(i?innerHeight*.05:0),behavior:'smooth'})};rail.appendChild(a)});const rl=$$('a',rail);
+/* copy buttons */
+$$('.copybtn').forEach(b=>b.onclick=async()=>{const t=b.dataset.copy;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}b.classList.add('ok');clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove('ok'),2000)});
+
+/* ---------- per-scene camera (art coords 1440×900 → screen) ---------- */
+const FOC={0:[720,420],1:[1010,150],2:[900,250],3:[900,280],4:[950,280],5:[960,130],6:[900,330],7:[900,80]};
+const S={};scenes.forEach(s=>{const i=+s.dataset.s;S[i]={el:s,st:$('.stick',s),world:$('.world',s),copy:$('.copy',s),uis:$$('[data-x]',s),t0:null,fx:FOC[i]?FOC[i][0]:720,cam:null}});
+function cam(i,fx){const sc=S[i];if(!sc.world)return null;let s,tx,ty;
+  if(!PH){s=Math.max(W/1440,H/900);tx=(W-1440*s)/2;ty=(H-900*s)/2}
+  else{const cb=sc.copy.getBoundingClientRect(),top=Math.min(H*.55,cb.bottom-sc.st.getBoundingClientRect().top+(i===7?0:8)),y0=FOC[i][1];
+    if(i===7){s=(H*.62)/900*1.08;ty=0}else{s=(H-top)/(900-y0);ty=top-y0*s}
+    tx=clamp(W/2-fx*s,W-1440*s,0)}
+  return {s,tx,ty}}
+function place(i,c){const sc=S[i];sc.world&&(sc.world.style.transform=`translate(${c.tx}px,${c.ty}px) scale(${c.s})`);
+  sc.uis.forEach(el=>{const x=c.tx+ +el.dataset.x*c.s,y=c.ty+ +el.dataset.y*c.s,w=el.offsetWidth,h=el.offsetHeight;let L=x-(+el.dataset.ax||0)*w,T=y-(+el.dataset.ay||0)*h;
+    if(el.classList.contains('tagline')){el.style.height=(70*c.s)+'px'}
+    L=clamp(L,12,Math.max(12,W-w-12));T=Math.max(T,(PH?64:80));el.style.transform=`translate(${L}px,${T}px)`;el.style.left='0';el.style.top='0'})}
+const D=(id)=>$('#'+id);
+function drop(el,x,y,{sc=1,op=1,sx=1,sy=1}={}){el.style.transform=`translate(${x}px,${y}px) scale(${sc*sx},${sc*sy})`;el.style.opacity=op}
+function pathPt(P,t){const n=P.length-1,f=clamp(t)*n,i=Math.min(n-1,Math.floor(f)),u=f-i;return [lerp(P[i][0],P[i+1][0],u),lerp(P[i][1],P[i+1][1],u)]}
+function bez(p0,p1,p2,p3,n=40){const o=[];for(let k=0;k<=n;k++){const t=k/n,m=1-t;o.push([m*m*m*p0[0]+3*m*m*t*p1[0]+3*m*t*t*p2[0]+t*t*t*p3[0],m*m*m*p0[1]+3*m*m*t*p1[1]+3*m*t*t*p2[1]+t*t*t*p3[1]])}return o}
+const P5=[[-120,470],[760,470],...bez([760,470],[900,470],[980,710],[1150,710]).slice(1)];
+const P7=[...bez([1500,760],[1200,760],[1000,740],[880,560]),...bez([880,560],[820,470],[800,420],[800,330]).slice(1)];
+const Q0='Summarize last quarter’s churn for the board deck';
+const ANS='Churn fell to 3.1% in Q3. Three accounts drove most of it, all on the legacy plan. Suggested slide: one chart of monthly churn with those three called out.';
+const C1=['base_url = "https://your-nautili-gateway/v1"','api_key  = NAUTILI_API_KEY'];
+
+/* ---------- scene timelines (time-based; scroll only starts them) ---------- */
+const U={
+ 0(t,sc){const q=$('#q0');const n=Math.round(clamp((t-500)/1500)*Q0.length);if(q._n!==n){q._n=n;q.innerHTML=Q0.slice(0,n)+(t<2300?'<b></b>':'')}
+   $('#send0').classList.toggle('press',t>2150&&t<2450);
+   const comp=$('.composer',sc.el);comp.style.opacity=t<2300?'':String(1-seg(t,2300,2900)*.35);
+   const g=eo(seg(t,2350,3200));drop(D('d0'),720,668,{sc:.25+.75*g,op:g});$('#you0').classList.toggle('in',t>3100);$('#hint0').style.opacity=t>3400?1:0;
+   if(t>2400&&q._n===Q0.length){q.style.transition='opacity .6s,transform .8s';q.style.opacity=.35}else q.style.opacity=''},
+ 1(t){const f=ei(seg(t,300,1100)),y=f<1?lerp(150,470,f):lerp(470,720,eo(seg(t,1100,2000)));const st=f<1?1+.12*f:1;drop(D('d1'),1010,y,{sx:1/Math.sqrt(st),sy:st,op:t<1100?1:1-.55*seg(t,1100,2000)});
+   if(t>1100&&!D('r1a').classList.contains('go')){D('r1a').classList.add('go');D('r1b').classList.add('go')}
+   C1.forEach((l,k)=>{const n=Math.round(clamp((t-400-k*900)/800)*l.length),el=D('c1'+'ab'[k]);if(el._n!==n){el._n=n;el.innerHTML=l.slice(0,n).replace(/^(base_url|api_key)/,'<span class="k">$1</span>')}})},
+ 2(t,sc){const x=lerp(-120,1030,eo(seg(t,200,1900)));drop(D('d2'),x,610);sc.fx=x;D('ring2').style.filter=Math.abs(x-880)<60?'brightness(1.08) drop-shadow(0 0 14px rgba(127,179,214,.8))':'';
+   sc.uis.forEach(u=>u.classList.toggle('in',t>1900));D('tl2').classList.toggle('in',t>1900)},
+ 3(t,sc){const x=lerp(-120,1090,eo(seg(t,200,2100)));drop(D('d3'),x,610);sc.fx=x;const cross=t>900;
+   $$('.chip',sc.el).forEach((c,k)=>{c.classList.toggle('in',cross&&t<4200);c.classList.toggle('gone',t>4200);c.style.translate=cross?`${-40-k*20}px ${60+k*20}px`:'0 0'});
+   $('.pill',sc.el).classList.toggle('in',t>2300)},
+ 4(t,sc){const x=lerp(-120,1270,eo(seg(t,200,2400)));drop(D('d4'),x,610);sc.fx=Math.min(x,1100);
+   $$('.tick',sc.el).forEach((e,k)=>{e.classList.add('in');e.classList.toggle('on',x>[700,900,1100][k]+30)});
+   const g1=seg(t,1300,2300),bx=t<2300?lerp(-120,560,eo(g1)):lerp(560,500,eo(seg(t,2300,2900))),by=t<2300?610:610-30*Math.sin(Math.PI*seg(t,2300,2900))-10*seg(t,2300,2900);
+   drop(D('d4g'),bx,by,{sc:.62,op:t<1300?0:1});D('toast4').classList.toggle('in',t>2600)},
+ 5(t,sc){const p=eio(seg(t,300,2600)),[x,y]=pathPt(P5,p);drop(D('d5'),x,y,{sc:x>780?.68:1});sc.fx=x;
+   $$('.model',sc.el).forEach(m=>m.classList.toggle('in',t>200));D('job5').classList.toggle('in',t>700);D('m5').classList.toggle('on',p>.97)},
+ 6(t,sc){const x=lerp(-120,1000,eo(seg(t,200,1700)));drop(D('d6'),x,480);sc.fx=900;
+   let gx=640,gy=545,go=0;if(t>900){go=1;if(t<1500)gy=lerp(545,780,eo(seg(t,900,1500)));else{gy=780;gx=lerp(640,940,eo(seg(t,1500,2400)))}}
+   drop(D('d6g'),gx,gy,{sc:.72,op:go*(t<1000?seg(t,900,1000):1)});$('.score',sc.el).classList.toggle('in',t>1200);
+   const v=Math.round(97*eo(seg(t,1600,2800)));D('n6').textContent=v;D('b6').style.width=v+'%'},
+ 7(t,sc){const p=eio(seg(t,200,2100)),[x,y]=pathPt(P7,p);drop(D('d7'),x,y,{op:1-seg(p,.9,1)});sc.fx=Math.max(x,800);
+   $('.editor',sc.el).classList.add('in');const n=Math.round(clamp((t-2200)/3600)*ANS.length),a=D('ans7');if(a._n!==n){a._n=n;a.innerHTML=ANS.slice(0,n)+'<b></b>'}}
+};
+/* text reveal: visible word-by-word once the copy is clearly on screen */
+function reveal(sc){const r=sc.copy.getBoundingClientRect();if(r.top<H*.72&&r.bottom>0)sc.copy.classList.add('show');else if(r.top>H)sc.copy.classList.remove('show')}
+const faqH=$('#faqh');
+/* ---------- zoom-out canvas ---------- */
+const zc=$('#zc'),zx=zc.getContext('2d');let ZL=[],zDpr=1;
+function zBuild(){zDpr=Math.min(2,devicePixelRatio||1);zc.width=W*zDpr;zc.height=H*zDpr;const gx=PH?W*.5:W*.66,gy=PH?H*.6:H*.5;let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;ZL=[];
+  for(let i=0;i<220;i++){const a=rnd()*Math.PI*2,R=Math.max(W,H)*(.7+rnd()*.5),sx=gx+Math.cos(a)*R,sy=gy+Math.sin(a)*R*.6,mx=gx+Math.cos(a+.5)*R*.42,my=gy+Math.sin(a+.5)*R*.3;ZL.push({p:bez([sx,sy],[mx,my],[(mx+gx)/2,(my+gy)/2],[gx,gy],50),o:.05+rnd()*.12,v:.03+rnd()*.05,ph:rnd()})}
+  ZL.gx=gx;ZL.gy=gy;ZL.you=ZL[17]}
+function zDraw(t,sc){const c=zx;c.setTransform(zDpr,0,0,zDpr,0,0);c.clearRect(0,0,W,H);const you=ZL.you,yp=pathPt(you.p,.72);
+  const z=t==null?4:lerp(4,1,eio(seg(t,0,1500)));c.translate(yp[0],yp[1]);c.scale(z,z);c.translate(-yp[0],-yp[1]);
+  c.lineWidth=1/z;ZL.forEach(L=>{c.strokeStyle=`rgba(47,95,126,${L===you?.5:L.o})`;c.beginPath();L.p.forEach((q,k)=>k?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.stroke()});
+  const now=performance.now()/1000;c.fillStyle='rgba(127,179,214,.9)';ZL.forEach((L,k)=>{if(L===you)return;for(let j=0;j<2;j++){const u=(now*L.v+L.ph+j*.5)%1,q=pathPt(L.p,u);c.beginPath();c.arc(q[0],q[1],2.2/Math.sqrt(z),0,7);c.fill()}});
+  // gateway
+  let g=c.createRadialGradient(ZL.gx,ZL.gy,4,ZL.gx,ZL.gy,46);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(1,'rgba(214,232,244,.15)');c.fillStyle=g;c.beginPath();c.arc(ZL.gx,ZL.gy,42,0,7);c.fill();c.strokeStyle='rgba(47,95,126,.35)';c.lineWidth=1.2/z;c.stroke();
+  // you
+  g=c.createRadialGradient(yp[0],yp[1],0,yp[0],yp[1],22);g.addColorStop(0,'rgba(127,179,214,.7)');g.addColorStop(1,'rgba(127,179,214,0)');c.fillStyle=g;c.beginPath();c.arc(yp[0],yp[1],22,0,7);c.fill();
+  c.fillStyle='#fff';c.strokeStyle='#2F5F7E';c.lineWidth=1.6/z;c.beginPath();c.arc(yp[0],yp[1],7,0,7);c.fill();c.stroke();
+  const m=c.getTransform(),sx=(m.a*yp[0]+m.e)/zDpr,sy=(m.d*yp[1]+m.f)/zDpr;const yl=$('#you8');yl.style.transform=`translate(${sx+14}px,${sy-8}px)`;yl.classList.toggle('in',t!=null);
+  const tr=$('#tr8');const tw=tr.offsetWidth;let tx=PH?(W-tw)/2:Math.min(W-tw-32,sx+40),ty=PH?H-tr.offsetHeight-20:Math.min(H-tr.offsetHeight-32,sy+30);tr.style.transform=`translate(${tx}px,${ty}px)`;tr.classList.toggle('in',t!=null&&t>1400)}
+/* ---------- 3D sandbox (real geometry, painter's algorithm) ---------- */
+const sb=$('#sbx'),sx=sb.getContext('2d');let sbDpr=1,yaw=-.62,yawV=0,yawBase=-.62,drag=null,sbT0=null;
+const PE='#F2F5F7',PE2='#E6ECF0',IC='#9FC6E0',ICL='#CFE3F0',ST='#3F6F8C',STD='#2A4A5E',SEA='#8FD8C8';
+const OB=[];const box=(a,b,c,d,e,f,col,o={})=>OB.push({k:'b',a:[a-48,b-32,c],b:[d-48,e-32,f],col,...o});const prism=(x,y,r,z0,z1,col,o={})=>OB.push({k:'p',c:[x-48,y-32],r,z0,z1,col,...o});
+box(0,0,-1.2,96,64,0,PE2,{fl:1,grid:4});box(2,2,0,34,62,.6,ICL,{fl:2,grid:4});
+[8,24,40].forEach((y,i)=>{box(8,y,.6,14,y+8,1.4,PE);box(10,y+1,1.4,11,y+7,9,STD,{scr:1})});
+const pipes=[[[14,12],[30,12],[30,29],[44,29]],[[14,28],[44,28]],[[14,44],[30,44],[30,31],[44,31]],[[56,30],[66,30],[66,14],[80,14]],[[56,30],[80,30]],[[56,31],[66,31],[66,50],[80,50]],[[42,53],[60,53]],[[42,57],[60,57]]];
+pipes.forEach(P=>{for(let k=0;k<P.length-1;k++){const [a,b]=P[k],[c,d]=P[k+1];box(Math.min(a,c),Math.min(b,d),2,Math.max(a,c)+1,Math.max(b,d)+1,3,IC,{al:.55})}});
+prism(50,30,6,.6,21,PE,{n:18});[6,11,16].forEach(z=>prism(50,30,7.2,z,z+1.1,ST,{n:18}));prism(50,30,2.4,21,21.8,SEA,{n:12,glow:1});
+[[84,10,16,ST],[84,30,12,IC],[84,50,9,'#7DB3A8']].forEach(([x,y,h,c])=>{box(x-4,y-4,.6,x+4,y+4,h,PE);box(x-4,y-4,h,x+4,y+4,h+1.2,c)});
+box(40,50,.6,62,60,1.3,ICL);box(60,2,.6,80,4,14,PE);[4,7,5,9,6,10,8].forEach((h,i)=>box(62+i*2+1,4,3,62+i*2+2,4.7,3+h,i===5?SEA:IC));
+const LB=[['Your tools',[11,24,11]],['Gateway',[50,30,24]],['Models',[84,30,16]],['Trials',[51,55,3]],['Traces',[70,3,16]],['Your network',[18,58,2]]].map(([n,p])=>{const e=document.createElement('div');e.className='lbl glass';e.textContent=n;$('#sbl').appendChild(e);return {e,p:[p[0]-48,p[1]-32,p[2]]}});
+const DOTS=pipes.map((P,i)=>({P:P.map(([x,y])=>[x+.5-48,y+.5-32]),v:.12+.04*(i%3),ph:i*.37}));
+let SC=8,CX=0,CY=0;const PIT=.58,cP=Math.cos(PIT),sP=Math.sin(PIT);
+function sbSize(){sbDpr=Math.min(2,devicePixelRatio||1);sb.width=W*sbDpr;sb.height=H*sbDpr;SC=PH?Math.min(W/112,H/110):Math.min(W/150,H/92);CX=PH?W*.5:W*.44;CY=PH?H*.66:H*.6}
+function pr(x,y,z){const c=Math.cos(yaw),s=Math.sin(yaw),xr=x*c-y*s,yr=x*s+y*c;return [CX+xr*SC,CY+yr*SC*sP-z*SC*cP,yr*cP+z*sP]}
+function shadeCol(hex,k){const n=parseInt(hex.slice(1),16),r=(n>>16)&255,g=(n>>8)&255,b=n&255;return `rgb(${Math.round(r*k)},${Math.round(g*k)},${Math.round(b*k)})`}
+function vis(nx,ny,nz){const c=Math.cos(yaw),s=Math.sin(yaw),yr=nx*s+ny*c,xr=nx*c-ny*s;return [yr*cP+nz*sP,xr]}
+function face(c,pts,col,k,al,grid,o){c.globalAlpha=al;c.fillStyle=shadeCol(col,k);c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.fill();c.strokeStyle=shadeCol(col,k*.9);c.lineWidth=.8;c.stroke();c.globalAlpha=1}
+function sbDraw(now){const c=sx;c.setTransform(sbDpr,0,0,sbDpr,0,0);c.clearRect(0,0,W,H);
+  if(!drag){yawBase+=yawV;yawV*=.94;yaw=yawBase+(sbT0!=null?.18*Math.sin((now-sbT0)/5200):0)}
+  const L=OB.map(o=>{let cx,cy,cz;if(o.k==='b'){cx=(o.a[0]+o.b[0])/2;cy=(o.a[1]+o.b[1])/2;cz=(o.a[2]+o.b[2])/2}else{cx=o.c[0];cy=o.c[1];cz=(o.z0+o.z1)/2}return {o,d:o.fl?-1e6+o.fl:pr(cx,cy,cz)[2]}}).sort((a,b)=>a.d-b.d);
+  for(const {o} of L){const al=o.al||1;
+   if(o.k==='b'){const [x0,y0,z0]=o.a,[x1,y1,z1]=o.b;const F=[[[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1],0,0,1],[[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[x1,y0,z1],1,0,0],[[x0,y0,z0],[x0,y1,z0],[x0,y1,z1],[x0,y0,z1],-1,0,0],[[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1],0,1,0],[[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1],0,-1,0]];
+     for(const f of F){const [v,xr]=vis(f[4],f[5],f[6]);if(v<=0)continue;const k=f[6]?1:.78+.14*xr;face(c,f.slice(0,4).map(p=>pr(...p)),o.col,k,al);
+       if(o.grid&&f[6]){c.strokeStyle='rgba(16,32,43,.05)';c.lineWidth=.8;c.beginPath();for(let gx=x0;gx<=x1;gx+=o.grid){const a=pr(gx,y0,z1),b=pr(gx,y1,z1);c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1])}for(let gy=y0;gy<=y1;gy+=o.grid){const a=pr(x0,gy,z1),b=pr(x1,gy,z1);c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1])}c.stroke()}
+       if(o.scr&&Math.abs(f[4])===1){const sgn=f[4],xx=sgn>0?x1:x0;[[5,.45],[3,.3],[4,.55],[2,.35]].forEach(([len,w],r)=>{const zz=z1-1.6-r*1.5,yy0=y0+1+(r%2),pts=[[xx,yy0,zz],[xx,yy0+len,zz],[xx,yy0+len,zz-w],[xx,yy0,zz-w]];face(c,pts.map(p=>pr(...p)),r===2?SEA:'#8DB4CC',1,1)})}}}
+   else{const n=o.n||16,P=[];for(let i=0;i<n;i++){const a=i/n*Math.PI*2;P.push([o.c[0]+Math.cos(a)*o.r,o.c[1]+Math.sin(a)*o.r])}
+     const sides=[];for(let i=0;i<n;i++){const a=(i+.5)/n*Math.PI*2,nx=Math.cos(a),ny=Math.sin(a),[v,xr]=vis(nx,ny,0);if(v>0)sides.push([i,xr,v])}
+     sides.sort((a,b)=>a[2]-b[2]).forEach(([i,xr])=>{const p=P[i],q=P[(i+1)%n];face(c,[pr(p[0],p[1],o.z0),pr(q[0],q[1],o.z0),pr(q[0],q[1],o.z1),pr(p[0],p[1],o.z1)],o.col,.8+.15*xr,al)});
+     face(c,P.map(p=>pr(p[0],p[1],o.z1)),o.col,1,al);
+     if(o.glow){const t=pr(o.c[0],o.c[1],o.z1),g=c.createRadialGradient(t[0],t[1],0,t[0],t[1],SC*6);g.addColorStop(0,'rgba(143,216,200,.55)');g.addColorStop(1,'rgba(143,216,200,0)');c.fillStyle=g;c.beginPath();c.arc(t[0],t[1],SC*6,0,7);c.fill()}}}
+  // requests flowing
+  const tt=now/1000;DOTS.forEach(D=>{for(let j=0;j<2;j++){const u=(tt*D.v+D.ph+j*.5)%1,q=pathPt(D.P,u),p=pr(q[0],q[1],3.4);const g=c.createRadialGradient(p[0],p[1],0,p[0],p[1],SC*1.6);g.addColorStop(0,'rgba(143,216,200,.95)');g.addColorStop(1,'rgba(143,216,200,0)');c.fillStyle=g;c.beginPath();c.arc(p[0],p[1],SC*1.6,0,7);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(p[0],p[1],SC*.35,0,7);c.fill()}});
+  LB.forEach(l=>{const p=pr(...l.p);l.e.style.transform=`translate(${p[0]}px,${p[1]}px) translate(-50%,-130%)`})}
+sb.addEventListener('pointerdown',e=>{drag={x:e.clientX,y0:yaw,id:e.pointerId,moved:false};sb.classList.add('drag')});
+addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x;if(Math.abs(dx)>4)drag.moved=true;const ny=drag.y0+dx*.006;yawV=ny-yaw;yaw=ny;yawBase=ny});
+addEventListener('pointerup',e=>{if(!drag)return;drag=null;sb.classList.remove('drag')});
+/* ---------- resize ---------- */
+function onResize(){W=innerWidth;H=innerHeight;PH=W<=700;zBuild();sbSize()}addEventListener('resize',()=>{clearTimeout(onResize._t);onResize._t=setTimeout(onResize,120)});onResize();
+/* ---------- main loop ---------- */
+const foot=$('#foot');
+function frame(now){hdr.classList.toggle('sc',scrollY>20);
+  let act=-1;
+  scenes.forEach(sEl=>{const i=+sEl.dataset.s,sc=S[i],r=sEl.getBoundingClientRect();reveal(sc);
+    if(r.top<=H*.5&&r.bottom>H*.5)act=i;
+    if(r.bottom<0||r.top>H){if(r.top>H&&sc.t0!=null){sc.t0=null;sc.done=false;$$('.in',sEl).forEach(e=>e.classList.remove('in'));$$('.go',sEl).forEach(e=>e.classList.remove('go'));sEl.classList.remove('in')}return}
+    const pinned=i===0?true:r.top<=H*.12;if(pinned&&sc.t0==null)sc.t0=now;
+    const t=sc.t0==null?null:(RM?1e5:now-sc.t0);
+    if(i<=7){if(t!=null)U[i](t,sc);else if(i>0)U[i](0,sc);const c=cam(i,PH?(sc.fx??FOC[i][0]):720);if(c)place(i,c)}
+    else if(i===8)zDraw(t,sc);
+    else if(i===9){if(t!=null&&sbT0==null)sbT0=now;sEl.classList.toggle('in',t!=null);sbDraw(now)}});
+  rl.forEach((a,k)=>a.classList.toggle('on',k===act));
+  const fr=foot.getBoundingClientRect();if(fr.top<H*.55)foot.classList.add('reveal');else if(fr.top>H)foot.classList.remove('reveal');
+  const fq=$('#faq').getBoundingClientRect();
+  requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
