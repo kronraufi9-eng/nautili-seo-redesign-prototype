@@ -1695,7 +1695,8 @@ let PG={};
 function layoutProblem(){const W=vw(),H=MOB?pPin.clientHeight:innerHeight;const headB=MOB?H*.2:pHead.offsetTop+pHead.offsetHeight;   /* phones: the heading sits above the pin, so the bubble starts low in the pin */
   if(NAR){const pad=MOB?30:24;let pch;
     if(MOB){pcards.forEach(c=>c.style.height='auto');pch=Math.max(...pcards.map(c=>c.offsetHeight));pcards.forEach(c=>c.style.height='');pDeckEl.style.setProperty('--pch',pch+'px')}else{pBox.style.bottom=pad+'px';pch=pBox.offsetHeight}
-    const slotTop=H-pad-pch-(MOB?36:0), sf=Math.min(W*(MOB?1.42:1.05)/1560,(slotTop-88)/780*1.08), free=Math.max(0,slotTop-12-80-780*sf), off=free*.5;
+    const slotTop=H-pad-pch-(MOB?36:0), sf=Math.max(Math.min(W*(MOB?1.42:1.05)/1560,(slotTop-88)/780*1.08),MOB?0:Math.min(W*.92/1560,(H-120)/780*.78,(H-pad-pch-110)/230)),   /* tablets: the bubble never shrinks to a sliver when the cards are tall; they overlap its lower half */
+       free=Math.max(0,slotTop-12-80-780*sf), off=free*.5;
     pBox.style.bottom=(pad+off)+'px';if(MOB){const slot=Math.round(slotTop-off);pDeckEl.style.setProperty('--slot',slot+'px');pDeckEl.style.setProperty('--gap',Math.round(H*.5)+'px');pDeckEl.style.setProperty('--hold',Math.round(H*1.05)+'px');pSlot=slot}
     const s0=Math.min(sf*.78,(H-headB-30)/700);
     PG={W,H,sf,s0,top0:headB+34-120*s0,topf:80+off-120*sf};pStage.style.setProperty('--sk',Math.max(1,(MOB?.88:.6)/sf).toFixed(3));pStage.style.setProperty('--sy',(MOB?30/sf:0).toFixed(1)+'px');return}
