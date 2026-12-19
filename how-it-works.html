@@ -439,7 +439,7 @@ const rail=$('#rail');NAMES.concat(['What happened','Zoom out','Sandbox']).forEa
 const pc=$('#pcopy');$$('#world .cp').forEach(c=>{const d=c.cloneNode(true);d.removeAttribute('style');d.removeAttribute('id');pc.appendChild(d)});const pcs=$$('.cp',pc),wcs=$$('#world .cp');
 const CROWD=[];(()=>{const cr=$('#crowd');for(let i=0;i<46;i++){const im=document.createElement('img');im.src=i%7===3?'assets/hiw/drop_sea.webp':'assets/hiw/drop.webp';im.alt='';cr.appendChild(im);CROWD.push(im)}})();
 // state
-let sDisp=0,prev=at(0),tReach=new Array(8).fill(null),formed=false,lastT=performance.now();
+let TRIALP=null,sDisp=0,prev=at(0),tReach=new Array(8).fill(null),formed=false,lastT=performance.now();
 const Q0='Summarize last quarter’s churn for the board deck',ANS='Churn fell to 3.1% in Q3. Three accounts drove most of it, all on the legacy plan. Suggested slide: one chart of monthly churn with those three called out.';
 const C1=['base_url = "https://your-nautili-gateway/v1"','api_key  = NAUTILI_API_KEY'];
 const q0=$('#q0'),send=$('#send0');
@@ -489,7 +489,7 @@ function journeyFrame(now,dt){
   // 05 picked model glows when you take its branch
   $('#m5').classList.toggle('on',s>SS[5]-60);
   // 06 a copy drips down the rod and runs the trial
-  const t6=T(6),gh=$('#ghost');if(t6>=0){let gx=3280,gy=4180;if(t6<700)gy=lerp(4180,4400,eo(t6/700));else{gy=4400;gx=lerp(3280,3640,eo(seg(t6,700,1700)))}gh.style.transform=`translate(${gx}px,${gy}px) scale(.7)`;gh.style.opacity=t6<1800?1:Math.max(0,1-(t6-1800)/600)}else gh.style.opacity=0;
+  const t6=T(6),gh=$('#ghost');if(t6>=0){const TP=TRIALP||(TRIALP=[...bez([3330,4120],[3450,4140],[3450,4280],[3450,4300]),...bez([3450,4300],[3450,4400],[3480,4420],[3570,4420]).slice(1),...bez([3570,4420],[3650,4420],[3700,4420],[3760,4420]).slice(1)]);const [gx,gy]=pathPt(TP,eo(seg(t6,0,1700)));gh.style.transform=`translate(${gx}px,${gy}px) scale(.7)`;gh.style.opacity=t6<1900?Math.min(1,t6/250):Math.max(0,1-(t6-1900)/600)}else gh.style.opacity=0;
   const v6=Math.round(97*eo(seg(t6,900,2100)));$('#n6').textContent=t6<0?0:v6;$('#b6').style.width=(t6<0?0:v6)+'%';
   // 07 the answer streams in when you reach the editor
   const t7=T(7),a7=$('#ans7');typeTo(a7,ANS,t7<0?0:Math.round(clamp((t7-300)/3600)*ANS.length),x=>x+'<b></b>');
