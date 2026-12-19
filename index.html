@@ -835,7 +835,12 @@ footer{border-top:1px solid var(--line);padding:72px 0 40px;background:rgba(255,
   .rc-grid{grid-template-columns:1fr;max-width:560px;margin:48px auto 0;gap:0}
   .rc-chat{height:420px;position:relative;z-index:2}
   .rc-mid{height:260px}
-  .rc-models{width:auto;justify-self:stretch;gap:12px}
+  .rc-grid{max-width:760px}
+  .rc-models{width:auto;justify-self:stretch;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+  .rcm{flex-direction:column;align-items:center;text-align:center;gap:8px;padding:14px 8px 12px;border-radius:16px;background:#fff;position:relative;z-index:1}
+  .rcm b{font-size:13.5px;line-height:1.25}.rcm span{display:none}
+  .rcm.on{transform:translateY(-4px)}
+  @media (max-width:860px){.rc-models{grid-template-columns:repeat(4,1fr)}.rcm:nth-child(n+5){display:none}}
   .rc-mid p{top:50%;left:calc(50% + 84px);right:auto;margin-top:-10px;text-align:left}
   /* WORLD · same pinned globe; panels dock at the bottom */
   #wCv{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 13%,#000 92%,transparent);mask-image:linear-gradient(180deg,transparent 0,#000 13%,#000 92%,transparent)}
@@ -1042,7 +1047,7 @@ footer{border-top:1px solid var(--line);padding:72px 0 40px;background:rgba(255,
   .rc-chat{height:290px}
   .rc-head{display:flex;align-items:baseline;gap:8px;padding:12px 16px}.rc-head b{display:inline;font-size:14px}.rc-head span{font-size:12px}
   .rc-mid{height:190px}
-  .rc-models{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .rc-models{grid-template-columns:repeat(3,1fr)}
   .rcm:nth-child(n+4){display:none}
   .rcm{flex-direction:column;align-items:center;text-align:center;gap:8px;padding:14px 8px 12px;border-radius:16px;background:#fff;position:relative;z-index:1}
   .rcm b{font-size:13.5px;line-height:1.25}.rcm span{display:none}
@@ -1837,13 +1842,9 @@ function hxStory(p){const G=HX.G;
 const rcMsgs=$('#rcMsgs'),rcType=$('#rcType'),rcM=$$('.rcm'),rcSvg=$('#rcSvg'),rcOrb=$('.rc-orb');
 function rcLines(){const mid=$('.rc-mid'),W=mid.clientWidth,H=mid.clientHeight,cx=W/2,cy=H/2,R=71;rcSvg.setAttribute('viewBox',`0 0 ${W} ${H}`);
   const mods=$$('.rcm'),mb=mid.getBoundingClientRect();let d=`<path d="M0 ${cy} L${cx-R} ${cy}" stroke-opacity=".5" stroke-width="1.4"/>`;
-  if(MOB){   /* phones: three models side by side under the gateway; lines fan down into the top of each */
+  if(NAR){   /* tablet + phones: models side by side (5 / 4 / 3 as the screen shrinks) under the gateway; lines fan down into the top of each */
     d=`<path d="M${cx} 0 L${cx} ${cy-R}" stroke-opacity=".5" stroke-width="1.4"/>`;const y0=cy+R;
     mods.forEach((m,k)=>{const b=m.getBoundingClientRect();if(!b.width)return;const x=b.left+b.width/2-mb.left,y=b.top-mb.top;d+=`<path data-k="${k}" d="M${cx} ${y0} C ${cx} ${y0+(y-y0)*.55} ${x} ${y-(y-y0)*.5} ${x} ${y}" stroke-opacity=".18" stroke-width="1.2"/>`});
-    const on=$$('path[data-k]',rcSvg).findIndex(p=>parseFloat(p.getAttribute('stroke-opacity'))>.9);rcSvg.innerHTML=d;if(on>=0)rcPick(on);return}
-  if(NAR){   /* one column: chat above the gateway, models below; lines run down the left gutter into each model */
-    d=`<path d="M${cx} 0 L${cx} ${cy-R}" stroke-opacity=".5" stroke-width="1.4"/>`;const G=-7,y0=cy+R;
-    mods.forEach((m,k)=>{const b=m.getBoundingClientRect(),y=b.top+b.height/2-mb.top,EX=b.left-mb.left;d+=`<path data-k="${k}" d="M${cx} ${y0} C ${cx} ${y0+46} ${G} ${y0+14} ${G} ${y0+70} L${G} ${y-22} Q ${G} ${y} ${EX} ${y}" stroke-opacity=".18" stroke-width="1.2"/>`});
     const on=$$('path[data-k]',rcSvg).findIndex(p=>parseFloat(p.getAttribute('stroke-opacity'))>.9);rcSvg.innerHTML=d;if(on>=0)rcPick(on);return}
   mods.forEach((m,k)=>{const b=m.getBoundingClientRect();const y=b.top+b.height/2-mb.top;const sx=cx+R*Math.cos(Math.atan2(y-cy,W-cx)*.5),sy=cy+R*Math.sin(Math.atan2(y-cy,W-cx)*.5);const EX=b.left-mb.left;d+=`<path data-k="${k}" d="M${sx} ${sy} C ${cx+R+70} ${sy} ${EX-80} ${y} ${EX} ${y}" stroke-opacity=".18" stroke-width="1.2"/>`});
   const on=$$('path[data-k]',rcSvg).findIndex(p=>parseFloat(p.getAttribute('stroke-opacity'))>.9);rcSvg.innerHTML=d;if(on>=0)rcPick(on)}
@@ -1851,7 +1852,7 @@ document.fonts.ready.then(rcLines);addEventListener('resize',rcLines);
 const RC=[['Design the refund service for our checkout',0,'Using Claude Sonnet','Coding and reasoning, quality matters most.'],['Summarise 200 support tickets from this week',1,'Using Gemini Flash','A lot to read, fast and cheap.'],['Sort these 40 bug reports by area',2,'Using GPT mini','Small, quick edits.'],['Draft a reply for our Berlin customer, keep it in the EU',3,'Using Mistral Medium','EU residency required.'],['Classify our private contracts',4,'Using your fine-tune','Stays on your own GPUs.']];
 let rcI=0,rcRun=false;const rcWait=ms=>new Promise(r=>setTimeout(r,ms));
 function rcPick(k){rcM.forEach((m,i)=>m.classList.toggle('on',i===k));$$('path[data-k]',rcSvg).forEach(p=>{const on=+p.dataset.k===k;p.setAttribute('stroke-opacity',on?.95:.18);p.setAttribute('stroke-width',on?2.2:1.2)})}
-async function rcLoop(){if(rcRun)return;rcRun=true;while(true){const L=MOB?RC.filter(x=>x[1]<3):RC;const [q,k,h,a]=L[rcI%L.length];rcI++;
+async function rcLoop(){if(rcRun)return;rcRun=true;while(true){const L=RC.filter(x=>rcM[x[1]]&&rcM[x[1]].offsetParent!==null);const [q,k,h,a]=L[rcI%L.length];rcI++;
   for(let n=0;n<=q.length;n+=2){rcType.textContent=q.slice(0,n)||' ';rcType.style.color='var(--ink)';await rcWait(28)}await rcWait(350);
   rcType.textContent='Describe a job, e.g. summarise 300 reviews';rcType.style.color='';
   const u=document.createElement('div');u.className='u';u.textContent=q;rcMsgs.appendChild(u);await rcWait(500);
@@ -1879,8 +1880,8 @@ function rcScene(){const r=rcGrid.getBoundingClientRect();
       rcOrb.style.clipPath=`path(evenodd,"M-5000 -5000H5000V5000H-5000Z M${(ex-rx).toFixed(1)} ${ey.toFixed(1)} a${rx.toFixed(1)} ${ry.toFixed(1)} 0 1 0 ${(2*rx).toFixed(1)} 0 a${rx.toFixed(1)} ${ry.toFixed(1)} 0 1 0 ${(-2*rx).toFixed(1)} 0 Z")`}else rcOrb.style.clipPath='';
     rcRips.forEach((e,i)=>{const q=sm(.02+i*.1,.62+i*.1,A);e.style.transform=`scale(${1+q*(3.2+i*.8)})`;e.style.opacity=q>0&&q<1?(1-q)*.7:0});
     rcLbl.style.opacity=sm(.15,.4,A);
-    const cI=sm(.12,.55,A);rcChat.style.transform=cI>.999?'':(MOB?`translateY(${(1-cI)*24}px)`:`translateX(${(1-cI)*-140}px)`);rcChat.style.opacity=cI;
-    rcM.forEach((m,i)=>{const q=sm(.18+i*.06,.58+i*.06,A);m.style.transform=q>.999?'':(MOB?`translateY(${(1-q)*60}px)`:`translateX(${(1-q)*160}px)`);m.style.opacity=q});
+    const cI=sm(.12,.55,A);rcChat.style.transform=cI>.999?'':(NAR?`translateY(${(1-cI)*24}px)`:`translateX(${(1-cI)*-140}px)`);rcChat.style.opacity=cI;
+    rcM.forEach((m,i)=>{const q=sm(.18+i*.06,.58+i*.06,A);m.style.transform=q>.999?'':(NAR?`translateY(${(1-q)*60}px)`:`translateX(${(1-q)*160}px)`);m.style.opacity=q});
     const g=sm(.45,.95,A);$$('path',rcSvg).forEach(pa=>{const L=pa.getTotalLength();pa.style.strokeDasharray=L;pa.style.strokeDashoffset=L*(1-(pa.dataset.k===undefined?sm(.35,.6,A):g))});
     if(A>.96&&!rcRun)rcLoop();
   }
@@ -2007,7 +2008,7 @@ function wSize(){wDpr=Math.min(2,devicePixelRatio||1);wW=wCv.clientWidth;wH=wCv.
 function project(la,lo,R,cx,cy){const r=Math.PI/180,l=la*r,o=(lo-cam.lon)*r,p0=cam.lat*r;const x=Math.cos(l)*Math.sin(o),y=Math.cos(p0)*Math.sin(l)-Math.sin(p0)*Math.cos(l)*Math.cos(o),z=Math.sin(p0)*Math.sin(l)+Math.cos(p0)*Math.cos(l)*Math.cos(o);return [cx+R*x,cy-R*y,z]}
 function unproject(px,py,R,cx,cy){const x=(px-cx)/R,y=-(py-cy)/R;const z2=1-x*x-y*y;if(z2<0)return null;const z=Math.sqrt(z2),p0=cam.lat*Math.PI/180;const la=Math.asin(y*Math.cos(p0)+z*Math.sin(p0));const lo=cam.lon*Math.PI/180+Math.atan2(x,z*Math.cos(p0)-y*Math.sin(p0));return [la*180/Math.PI,((lo*180/Math.PI+540)%360)-180]}
 let WPH=0;
-function geom(){if(NAR){const top=MOB?92:124,R0=Math.max(90,Math.min(wW*(MOB?.47:.42),(wH-(MOB?16:24)-WPH+Math.min(WPH*.4,150)-top)/2)),R=R0*cam.zoom;return {R,cx:wW/2,cy:top+R0+(cam.zoom-1)*R*.18}}if(SMALL){const m=MQM.matches,base=m?Math.min(wW*.62,wH*.6):Math.min(wW*.52,wH*.56),R=base*cam.zoom;return {R,cx:wW*(m?.5:.64),cy:wH*(m?.58:.54)+(cam.zoom-1)*R*.18}}const base=Math.min(wW*.36,wH*.52);const R=base*cam.zoom;return {R,cx:wW*.62,cy:wH*.56+(cam.zoom-1)*R*.18}}
+function geom(){if(NAR&&!MOB){const top=104,R0=Math.max(120,Math.min(wW*.4,(wH-top-36)/2)),R=R0*cam.zoom;return {R,cx:Math.max(wW/2,wW-R0-96),cy:top+R0+(cam.zoom-1)*R*.18}}if(NAR){const top=MOB?92:124,R0=Math.max(90,Math.min(wW*(MOB?.47:.42),(wH-(MOB?16:24)-WPH+Math.min(WPH*.4,150)-top)/2)),R=R0*cam.zoom;return {R,cx:wW/2,cy:top+R0+(cam.zoom-1)*R*.18}}if(SMALL){const m=MQM.matches,base=m?Math.min(wW*.62,wH*.6):Math.min(wW*.52,wH*.56),R=base*cam.zoom;return {R,cx:wW*(m?.5:.64),cy:wH*(m?.58:.54)+(cam.zoom-1)*R*.18}}const base=Math.min(wW*.36,wH*.52);const R=base*cam.zoom;return {R,cx:wW*.62,cy:wH*.56+(cam.zoom-1)*R*.18}}
 function regionAt(la,lo){for(let i=0;i<REG.length;i++){const g=REG[i];if(la>=g[2]&&la<=g[3]&&lo>=g[4]&&lo<=g[5])return i}return -1}
 function wDraw(now){if(wCv.clientWidth!==wW||wCv.clientHeight!==wH)wSize();const {R,cx,cy}=geom();const c=wCx;c.setTransform(wDpr,0,0,wDpr,0,0);c.clearRect(0,0,wW,wH);
   // halo + pearl body
