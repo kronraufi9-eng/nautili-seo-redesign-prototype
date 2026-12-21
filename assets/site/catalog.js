@@ -7,8 +7,8 @@ $$('.dots').forEach(d=>{const n=+d.dataset.n||120;let h='';for(let i=0;i<n;i++){
   h+=`<span class="bead" style="left:${d.dataset.pos}%;top:${16}px" role="img" aria-label="${d.dataset.label||'This model'}"></span>`;d.innerHTML=h});
 // model map (provider page): price against context
 $$('.plot').forEach(p=>{const pts=JSON.parse(p.dataset.pts),hi=JSON.parse(p.dataset.hi);let h='';
-  ['$75','$25','$10','$3','$0'].forEach((t,i)=>{const y=10+i*65;h+=`<span class="g${i===4?' b':''}" style="top:${y}px"></span><span class="yl" style="top:${y}px">${t}</span>`});
-  [['200K',12],['500K',50],['1M',93]].forEach(([t,x])=>h+=`<span class="xl" style="left:calc(40px + (100% - 40px)*${x/100})">${t}</span>`);
+  (p.dataset.yl?JSON.parse(p.dataset.yl):['$75','$25','$10','$3','$0']).forEach((t,i)=>{const y=10+i*65;h+=`<span class="g${i===4?' b':''}" style="top:${y}px"></span><span class="yl" style="top:${y}px">${t}</span>`});
+  (p.dataset.xl?JSON.parse(p.dataset.xl):[['200K',12],['500K',50],['1M',93]]).forEach(([t,x])=>h+=`<span class="xl" style="left:calc(40px + (100% - 40px)*${x/100})">${t}</span>`);
   pts.forEach(([x,y])=>h+=`<i style="left:calc(40px + (100% - 40px)*${x});top:${10+y*260}px"></i>`);
   hi.forEach(([n,x,y])=>{const L=`calc(40px + (100% - 40px)*${x})`;h+=`<span class="bead" style="left:${L};top:${10+y*260}px"></span><span class="pl" style="left:${L};top:${10+y*260}px">${n}</span>`});p.innerHTML=h});
 // copy (clipboard API with a fallback) + a visible "Copied" confirmation
