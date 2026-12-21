@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Anthropic models on Nautili: Claude API pricing per 1M tokens | Nautili</title>
+<meta name="description" content="Use all 14 Anthropic Claude models through one Nautili endpoint. Compare prices per 1M tokens and context windows, and see which other providers serve them.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Chivo+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site/nav.css?r=2">
+<link rel="stylesheet" href="assets/site/catalog.css?r=4">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Providers","item":"https://nautili.ai/providers"},{"@type":"ListItem","position":2,"name":"Anthropic"}]},
+ {"@type":"FAQPage","mainEntity":[
+  {"@type":"Question","name":"How many Anthropic models can I use through Nautili?","acceptedAnswer":{"@type":"Answer","text":"14 models, listed under Models above. Each has its own page with prices per 1M tokens and context window."}},
+  {"@type":"Question","name":"What is the cheapest Anthropic model?","acceptedAnswer":{"@type":"Answer","text":"Claude Haiku 5.5, at $0.80 per 1M input tokens and $4.00 per 1M output tokens."}},
+  {"@type":"Question","name":"Which Anthropic model has the largest context window?","acceptedAnswer":{"@type":"Answer","text":"Claude Opus 5.5 and Claude Sonnet 5.5 both have a 1M-token context window."}},
+  {"@type":"Question","name":"How do I use Anthropic models through Nautili?","acceptedAnswer":{"@type":"Answer","text":"Point your existing SDK or tool at your Nautili endpoint and key. Use Nautili-issued credentials, or register your own Anthropic key."}}]}
+]}
+</script>
+</head>
+<body>
+<script src="assets/site/nav.js?r=2" data-nav="resources"></script>
+<main>
+
+<!-- hero -->
+<section class="wrap hero">
+ <div>
+  <nav class="crumb" aria-label="Breadcrumb"><a href="#">Providers</a><span>/</span><span>Anthropic</span></nav>
+  <div class="glass tile"><img class="logo" src="assets/providers/anthropic-m.svg" alt=""></div>
+  <h1 class="h1">Anthropic</h1>
+  <p class="lead">Maker of the Claude models, served from Anthropic's own API. Use all 14 through one Nautili endpoint, with the same routing, budgets and logs as every other request.</p>
+  <div class="links"><a class="lnk ext" href="#">anthropic.com</a><a class="lnk ext" href="#">Status page</a></div>
+  <div class="ctas" style="margin-top:28px"><a class="btn btn-p" href="#">Try it free</a><a class="btn btn-s" href="#">Read the docs</a></div>
+ </div>
+ <div class="glass pc">
+  <div class="pc-h"><span class="lab">14 models · price against context</span><span class="chip">Per 1M output tokens</span></div>
+  <div class="plot" data-pts="[[0.1,0.62],[0.12,0.55],[0.2,0.7],[0.3,0.8],[0.35,0.6],[0.45,0.42],[0.5,0.5],[0.6,0.35],[0.7,0.55],[0.78,0.3],[0.86,0.52]]" data-hi='[["Claude Haiku 5.5",0.62,0.82],["Claude Sonnet 5.5",0.93,0.5],["Claude Opus 5.5",0.93,0.14]]'></div>
+  <p class="cap-s">Each dot is one Anthropic model on Nautili. Labelled bubbles are the most used.</p>
+ </div>
+</section>
+
+<!-- at a glance -->
+<section class="wrap glance">
+ <div class="glass spec" style="--n:4"><div><span class="lab">Models</span><b>14</b></div><div><span class="lab">Cheapest</span><b>Claude Haiku 5.5</b></div><div><span class="lab">Largest context</span><b>1M tokens</b></div><div><span class="lab">Access</span><b>Managed or your own key</b></div></div>
+</section>
+
+<!-- models -->
+<section class="wrap" style="padding-top:72px;padding-bottom:72px">
+ <div class="sec-h"><div><h2 class="h2">14 Anthropic models</h2><p class="sub" style="max-width:none">Each has its own page with prices per 1M tokens and its context window.</p></div>
+  <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A959C" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/></svg><input type="search" placeholder="Search Anthropic models" aria-label="Search Anthropic models"></label></div>
+ <div class="glass tbl" id="mtbl">
+  <div class="tr m th"><span class="lab">Model</span><span class="lab">ID</span><span class="lab">Context</span><span class="lab">Input / output per 1M</span><span></span></div>
+  <a class="tr m" href="#"><span>Claude Opus 5.5</span><span class="id">anthropic/claude-opus-5.5</span><span class="c">1M</span><span class="c">$10.00 / $50.00</span><span class="mc">1M context · $10.00 / $50.00</span><span class="lnk">View model</span></a>
+  <a class="tr m" href="model-claude-sonnet-5-5.html"><span>Claude Sonnet 5.5</span><span class="id">anthropic/claude-sonnet-5.5</span><span class="c">1M</span><span class="c">$2.00 / $10.00</span><span class="mc">1M context · $2.00 / $10.00</span><span class="lnk">View model</span></a>
+  <a class="tr m" href="#"><span>Claude Haiku 5.5</span><span class="id">anthropic/claude-haiku-5.5</span><span class="c">200K</span><span class="c">$0.80 / $4.00</span><span class="mc">200K context · $0.80 / $4.00</span><span class="lnk">View model</span></a>
+  <a class="tr m" href="#"><span>Claude Sonnet 5</span><span class="id">anthropic/claude-sonnet-5</span><span class="c">1M</span><span class="c">$2.00 / $10.00</span><span class="mc">1M context · $2.00 / $10.00</span><span class="lnk">View model</span></a>
+  <a class="tr m" href="#"><span>Claude Sonnet 4.6</span><span class="id">anthropic/claude-sonnet-4.6</span><span class="c">1M</span><span class="c">$3.00 / $15.00</span><span class="mc">1M context · $3.00 / $15.00</span><span class="lnk">View model</span></a>
+  <a class="tr m" href="#"><span>Claude Sonnet 4.5</span><span class="id">anthropic/claude-sonnet-4.5</span><span class="c">1M</span><span class="c">$3.00 / $15.00</span><span class="mc">1M context · $3.00 / $15.00</span><span class="lnk">View model</span></a>
+  <div class="more"><a class="lnk" href="#">Show all 14 models</a></div>
+ </div>
+</section>
+
+<!-- integration -->
+<section class="wrap two">
+ <div><h2 class="h2">Use Anthropic models through Nautili.</h2><p class="sub">Point your existing SDK or tool at your Nautili endpoint and key. Nautili routes requests to Anthropic models within your policies.</p></div>
+ <div class="acc">
+  <div class="glass card"><span class="lab" style="color:var(--ink-2)">Managed</span><p>Use Nautili-issued credentials. Nothing to set up with Anthropic.</p></div>
+  <div class="glass card"><span class="lab" style="color:var(--ink-2)">Bring your own key</span><p>Register your Anthropic key. Requests go straight to Anthropic under your account.</p></div>
+ </div>
+</section>
+
+<!-- related providers (SEO part 2) -->
+<section class="wrap" style="padding-top:72px;padding-bottom:72px">
+ <h2 class="h2">Related providers</h2><p class="sub" style="max-width:none">These providers also serve models listed on this page. Compare their rates on each model page.</p>
+ <div class="cards" style="--n:4;margin-top:24px">
+  <a class="glass card pcard" href="#" style="--tint:#FF9900"><span class="tl"><img class="logo" src="assets/providers/amazon-bedrock.png" alt=""></span><div><h3>Amazon Bedrock</h3><div class="s">Serves 9 of these models</div></div><div class="card-b"><span class="lnk">View Amazon Bedrock</span></div></a>
+  <a class="glass card pcard" href="#" style="--tint:#0078D4"><span class="tl"><img class="logo" src="assets/providers/azure.png" alt=""></span><div><h3>Azure</h3><div class="s">Serves 6 of these models</div></div><div class="card-b"><span class="lnk">View Azure</span></div></a>
+  <a class="glass card pcard" href="#" style="--tint:#4285F4"><span class="tl"><img class="logo" src="assets/providers/google-cloud.svg" alt=""></span><div><h3>Google</h3><div class="s">Serves 8 of these models</div></div><div class="card-b"><span class="lnk">View Google</span></div></a>
+  <a class="glass card pcard" href="#" style="--tint:#D97757"><span class="tl"><img class="logo" src="assets/providers/anthropic-m.svg" alt=""></span><div><h3>Claude Platform on AWS</h3><div class="s">Serves 12 of these models</div></div><div class="card-b"><span class="lnk">View Claude Platform on AWS</span></div></a>
+ </div>
+ <p class="fine">Access method depends on provider and account setup.</p>
+</section>
+
+<!-- FAQ (SEO part 2) -->
+<section class="wrap two">
+ <div><h2 class="h2">Questions about Anthropic on Nautili</h2><p class="sub">Answered from this page's own data, so they change when models or prices change.</p><div class="side-links"><a class="lnk" href="#">Back to all providers</a></div></div>
+ <div class="faq">
+  <details class="qa" open><summary>How many Anthropic models can I use through Nautili?</summary><p>14 models, listed under Models above. Each has its own page with prices per 1M tokens and context window.</p></details>
+  <details class="qa"><summary>What is the cheapest Anthropic model?</summary><p>Claude Haiku 5.5, at $0.80 per 1M input tokens and $4.00 per 1M output tokens.</p></details>
+  <details class="qa"><summary>Which Anthropic model has the largest context window?</summary><p>Claude Opus 5.5 and Claude Sonnet 5.5 both have a 1M-token context window.</p></details>
+  <details class="qa"><summary>How do I use Anthropic models through Nautili?</summary><p>Point your existing SDK or tool at your Nautili endpoint and key. Use Nautili-issued credentials, or register your own Anthropic key.</p></details>
+ </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+ <h2>Every Anthropic model, one endpoint.</h2>
+ <p>Start on the shared gateway with free credit, or bring your own Anthropic key.</p>
+ <div class="burl"><div>base_url = "https://your-nautili-gateway/v1"<button type="button" data-copy='base_url = "https://your-nautili-gateway/v1"'>Copy</button></div></div>
+ <div class="ctas"><a class="btn btn-p" href="#">Try it free</a><a class="btn btn-s" href="#">Book a demo</a></div>
+ <small>Change a base URL and a key. Free starter credit, no card.</small>
+</section>
+</main>
+
+<footer class="gfoot">
+ <div class="gf">
+  <div class="gf-a ch dark1"><img src="assets/nautili.svg" alt="nautili" width="93" height="28" style="filter:brightness(0) invert(1)"><p class="gf-tag">The AI gateway for knowing, controlling and cutting AI spend.</p><p class="gf-small">Built by DevZero · © 2026 Nautili</p></div>
+  <div class="gf-b ch pearl"><h5>Product</h5><a href="how-it-works.html">How it works</a><a href="#">Spend attribution</a><a href="#">Budgets and access</a><a href="#">Trials and routing</a><a href="#">Nautili Harness</a><a href="#">Security</a><a href="index.html#pricing">Pricing</a></div>
+  <div class="gf-c ch lilac"><h5>Solutions</h5><a href="#">Engineering leaders</a><a href="#">Platform teams</a><a href="#">AI product teams</a><a href="#">Claude Code for teams</a><a href="#">Cursor for teams</a><a href="#">Codex for teams</a></div>
+  <div class="gf-d ch mint"><h5>Resources</h5><div class="gf-cols"><a href="#">Docs</a><a href="#">Guides</a><a href="#">Blog</a><a href="#">Compare gateways</a><a href="model-claude-sonnet-5-5.html">Models</a><a href="provider-anthropic.html">Providers</a><a href="#">About</a><a href="#">Careers</a></div></div>
+  <a class="gf-e ch dark2" href="#"><h5>Get started</h5><span>Point one URL at Nautili.</span><em>Try it free →</em></a>
+  <svg class="gf-spiral" viewBox="0 0 1280 560" preserveAspectRatio="none"><path d="M0 560 A560 560 0 0 1 560 0"/></svg>
+ </div>
+ <div class="gf-bot"><span>© 2026 Nautili</span><div><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Manage cookies</a></div></div>
+</footer>
+<script src="assets/site/catalog.js?r=1"></script>
+<script>
+// filter the model table as you type
+(()=>{const q=document.querySelector('.search input'),rows=[...document.querySelectorAll('#mtbl a.tr')];q.addEventListener('input',()=>{const v=q.value.toLowerCase();rows.forEach(r=>r.style.display=r.textContent.toLowerCase().includes(v)?'':'none')})})();
+</script>
+</body>
+</html>

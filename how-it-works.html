@@ -254,7 +254,7 @@ html.ready #intro{opacity:0;visibility:hidden}
 #heroB{position:absolute;inset:0;z-index:4;pointer-events:none;display:none;overflow:hidden}
 body.hb #heroB{display:block}
 #heroB .sph{position:absolute;left:0;top:0;border-radius:50%;will-change:transform,width,opacity;max-width:none}
-#heroB .hb-copy{position:absolute;left:50%;top:36vh;top:36svh;transform:translate(-50%,0);width:min(900px,calc(100vw - 40px));text-align:center;will-change:transform,opacity}
+#heroB .hb-copy{position:absolute;left:50%;top:34vh;top:34svh;transform:translate(-50%,0);width:min(900px,calc(100vw - 40px));text-align:center;will-change:transform,opacity}
 #heroB .hb-copy h1{font-weight:400;font-size:clamp(44px,6.2vw,92px);line-height:1.02;letter-spacing:-.035em;margin:0;color:var(--ink)}
 #heroB .hb-copy p{font-size:clamp(15.5px,1.3vw,19px);line-height:1.6;color:var(--ink-2);max-width:640px;margin:22px auto 0}
 #heroB .hb-ctas{display:flex;gap:12px;justify-content:center;margin-top:32px;pointer-events:auto}
@@ -285,7 +285,7 @@ body.hb #world .cp.hero,body.hb #world .composer[data-st="0"],body.hb #you0,body
   <a class="chm c-a" href="how-it-works.html"><h5>How it works</h5><p>Ride along with one AI request, from your editor to the model and back.</p><span class="go">Take the tour →</span><svg class="phi" viewBox="0 0 400 248" fill="none" stroke="#2F5F7E" stroke-width="1"></svg></a>
   <div class="rt">
    <div class="chm c-b"><h6>SEE + CONTROL</h6><a href="#"><b>Spend attribution</b><span>Who spent what, by person, team and tool</span></a><a href="#"><b>Budgets and access</b><span>Limits and guardrails before the call</span></a></div>
-   <div class="chm c-c"><h6>ROUTE + TEST</h6><a href="#"><b>Trials and routing</b><span>The model that fits each job</span></a><a href="#"><b>Models</b><span>Every model we route to</span></a></div>
+   <div class="chm c-c"><h6>ROUTE + TEST</h6><a href="#"><b>Trials and routing</b><span>The model that fits each job</span></a><a href="model-claude-sonnet-5-5.html"><b>Models</b><span>Every model we route to</span></a></div>
    <div class="chm c-d"><h6>FOR EVERYONE ELSE</h6><a href="#"><b>Nautili Harness</b><span>A sanctioned AI workspace</span></a><a href="#"><b>Security</b><span>Self-hosted, your keys, your region</span></a></div>
   </div>
  </div>
@@ -305,7 +305,7 @@ body.hb #world .cp.hero,body.hb #world .composer[data-st="0"],body.hb #you0,body
   <a class="chm c-a" href="#"><h5>Docs</h5><p>Point your tools at the gateway in five minutes. Quickstart, SDKs and the API reference.</p><span class="go">Open the docs →</span><svg class="phi" viewBox="0 0 400 248" fill="none" stroke="#2F5F7E" stroke-width="1"></svg></a>
   <div class="rt">
    <div class="chm c-b"><h6>LEARN</h6><a href="#"><b>Guides</b><span>Rollouts that worked for other teams</span></a><a href="#"><b>Blog</b><span>Notes on AI spend and gateways</span></a></div>
-   <div class="chm c-c"><h6>COMPARE</h6><a href="#"><b>Compare gateways</b><span>How Nautili differs</span></a><a href="#"><b>Models</b><span>Every model we route to</span></a></div>
+   <div class="chm c-c"><h6>COMPARE</h6><a href="provider-anthropic.html"><b>Providers</b><span>Who serves each model, and at what price</span></a><a href="model-claude-sonnet-5-5.html"><b>Models</b><span>Every model we route to</span></a></div>
    <div class="chm c-d"><h6>COMPANY</h6><a href="#"><b>About</b><span>The team behind Nautili</span></a><a href="#"><b>Careers</b><span>Open roles</span></a><a href="#"><b>Contact</b><span>Talk to a person</span></a></div>
   </div>
  </div>
@@ -313,7 +313,7 @@ body.hb #world .cp.hero,body.hb #world .composer[data-st="0"],body.hb #you0,body
 <div id="msheet" aria-label="Menu">
  <div class="chm c-b"><h6>PRODUCT</h6><a href="how-it-works.html"><b>How it works</b></a><a href="#"><b>Spend attribution</b></a><a href="#"><b>Budgets and access</b></a><a href="#"><b>Trials and routing</b></a><a href="#"><b>Nautili Harness</b></a><a href="#"><b>Security</b></a></div>
  <div class="chm c-c"><h6>SOLUTIONS</h6><a href="#"><b>Engineering leaders</b></a><a href="#"><b>Platform teams</b></a><a href="#"><b>AI product teams</b></a><a href="#"><b>Claude Code, Cursor, Codex for teams</b></a></div>
- <div class="chm c-d" style="display:block"><h6>RESOURCES</h6><a href="#"><b>Docs</b></a><a href="#"><b>Guides</b></a><a href="#"><b>Blog</b></a><a href="index.html#pricing"><b>Pricing</b></a></div>
+ <div class="chm c-d" style="display:block"><h6>RESOURCES</h6><a href="#"><b>Docs</b></a><a href="#"><b>Guides</b></a><a href="#"><b>Blog</b></a><a href="model-claude-sonnet-5-5.html"><b>Models</b></a><a href="provider-anthropic.html"><b>Providers</b></a><a href="index.html#pricing"><b>Pricing</b></a></div>
  <a class="btn btn-p" href="#">Try it free</a><a class="btn btn-s" href="#">Book a demo</a>
 </div>
 <nav id="rail" aria-label="Stops"></nav>
@@ -322,13 +322,13 @@ body.hb #world .cp.hero,body.hb #world .composer[data-st="0"],body.hb #you0,body
 <main>
 <section id="journey" aria-label="The life of one AI request">
  <div id="stage">
-  <div id="heroB" aria-hidden="false"><img class="sph" src="assets/hiw/sphere.webp?r=28" alt=""><div class="hb-copy"><h1>This is you.<br>One AI request.</h1><p>Scroll to leave the editor. Nautili names you, checks you, routes you and brings you back with an answer.</p><div class="hb-ctas"><a class="btn btn-p" href="#" id="hbGo">Start the trip ↓</a><a class="btn btn-s" href="#">Book a demo</a></div></div></div>
+  <div id="heroB" aria-hidden="false"><img class="sph" src="assets/hiw/sphere.webp?r=30" alt=""><div class="hb-copy"><h1>This is you.<br>One AI request.</h1><p>Scroll to leave the editor. Nautili names you, checks you, routes you and brings you back with an answer.</p><div class="hb-ctas"><a class="btn btn-p" href="#" id="hbGo">Start the trip ↓</a><a class="btn btn-s" href="#">Book a demo</a></div></div></div>
   <div id="world">
    
-   <img class="dish" src="assets/hiw/dish.webp?r=28" alt="" style="left:650px;top:1224px"><img class="dish" src="assets/hiw/dish.webp?r=28" alt="" style="left:3670px;top:4829px">
-   <div id="ball"><img class="main" src="assets/hiw/ball.webp?r=28" alt=""></div>
-   <div id="ghost"><img src="assets/hiw/drop_ghost.webp?r=28" alt=""></div>
-   <div id="grey"><img src="assets/hiw/drop_grey.webp?r=28" alt=""></div>
+   <img class="dish" src="assets/hiw/dish.webp?r=30" alt="" style="left:650px;top:1224px"><img class="dish" src="assets/hiw/dish.webp?r=30" alt="" style="left:3670px;top:4829px">
+   <div id="ball"><img class="main" src="assets/hiw/ball.webp?r=30" alt=""></div>
+   <div id="ghost"><img src="assets/hiw/drop_ghost.webp?r=30" alt=""></div>
+   <div id="grey"><img src="assets/hiw/drop_grey.webp?r=30" alt=""></div>
    <i class="rip" id="ripA" style="left:1010px;top:1330px"></i><i class="rip b" id="ripB" style="left:1010px;top:1330px"></i>
 
    <!-- 00 hero -->
@@ -368,7 +368,7 @@ body.hb #world .cp.hero,body.hb #world .composer[data-st="0"],body.hb #you0,body
 
    <!-- 06 tested -->
    <div class="cp" data-st="6" id="evaluation" style="left:2976px;top:3750px"><h2 class="h2 split">A copy of you gets tested.<br><span>Nothing changes until it passes.</span></h2><p class="lead rv">Trials replay real traffic on a candidate model and score it against your bar. When one passes, routing can switch.</p></div>
-   <img class="evp" src="assets/hiw/evals_pill@2x.webp?r=28" alt="" style="left:3190px;top:4204px"><div class="evr" id="ev6" style="left:3274px;top:4320px"><div class="rg"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="evg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FB3D6"/><stop offset="1" stop-color="#2F5F7E"/></linearGradient></defs><circle cx="50" cy="50" r="46" fill="none" stroke="#E4ECF1" stroke-width="7"/><circle id="arc6" cx="50" cy="50" r="46" fill="none" stroke="url(#evg)" stroke-width="7" stroke-linecap="round" stroke-dasharray="289.03" stroke-dashoffset="289.03" transform="rotate(-90 50 50)"/></svg><b id="n6">0</b></div><div class="tx"><h6>EVALS · TRIAL</h6><p>97 of 100 replays<br>passed your bar</p><em><i></i>kept · candidate B</em></div></div>
+   <img class="evp" src="assets/hiw/evals_pill@2x.webp?r=30" alt="" style="left:3190px;top:4204px"><div class="evr" id="ev6" style="left:3274px;top:4320px"><div class="rg"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="evg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FB3D6"/><stop offset="1" stop-color="#2F5F7E"/></linearGradient></defs><circle cx="50" cy="50" r="46" fill="none" stroke="#E4ECF1" stroke-width="7"/><circle id="arc6" cx="50" cy="50" r="46" fill="none" stroke="url(#evg)" stroke-width="7" stroke-linecap="round" stroke-dasharray="289.03" stroke-dashoffset="289.03" transform="rotate(-90 50 50)"/></svg><b id="n6">0</b></div><div class="tx"><h6>EVALS · TRIAL</h6><p>97 of 100 replays<br>passed your bar</p><em><i></i>kept · candidate B</em></div></div>
 
    <!-- 07 answer -->
    <div class="cp" data-st="7" id="compatibility" style="left:2976px;top:4650px"><h2 class="h2 split">You come back with an answer.<br><span>In the same tool, the same way.</span></h2><p class="lead rv">Streaming, tool calls and errors look exactly like the provider’s. Your editor never knows Nautili was there.</p></div>
@@ -394,7 +394,7 @@ body.hb #world .cp.hero,body.hb #world .composer[data-st="0"],body.hb #you0,body
     <div class="gf-a ch dark1"><img fetchpriority="low" decoding="async" src="assets/nautili.svg" alt="nautili" width="93" height="28" style="filter:brightness(0) invert(1)"><p class="gf-tag">The AI gateway for knowing, controlling and cutting AI spend.</p><p class="gf-small">Built by DevZero · © 2026 Nautili</p></div>
     <div class="gf-b ch pearl"><h5>Product</h5><a href="how-it-works.html">How it works</a><a href="#">Spend attribution</a><a href="#">Budgets and access</a><a href="#">Trials and routing</a><a href="#">Nautili Harness</a><a href="#">Security</a><a href="index.html#pricing">Pricing</a></div>
     <div class="gf-c ch lilac"><h5>Solutions</h5><a href="#">Engineering leaders</a><a href="#">Platform teams</a><a href="#">AI product teams</a><a href="#">Claude Code for teams</a><a href="#">Cursor for teams</a><a href="#">Codex for teams</a></div>
-    <div class="gf-d ch mint"><h5>Resources</h5><div class="gf-cols"><a href="#">Docs</a><a href="#">Guides</a><a href="#">Blog</a><a href="#">Compare gateways</a><a href="#">Models</a><a href="#">About</a><a href="#">Careers</a></div></div>
+    <div class="gf-d ch mint"><h5>Resources</h5><div class="gf-cols"><a href="#">Docs</a><a href="#">Guides</a><a href="#">Blog</a><a href="#">Compare gateways</a><a href="model-claude-sonnet-5-5.html">Models</a><a href="provider-anthropic.html">Providers</a><a href="#">About</a><a href="#">Careers</a></div></div>
     <a class="gf-e ch dark2" href="#"><h5>Get started</h5><span>Point one URL at Nautili.</span><em>Try it free →</em></a>
     <svg class="gf-spiral" viewBox="0 0 1280 560" preserveAspectRatio="none"><path d="M0 560 A560 560 0 0 1 560 0"/></svg>
   </div>
@@ -440,7 +440,7 @@ const V=[[0,0],[0,900],[0,1800],[1440,1800],[1440,2700],[1440,3600],[2880,3600],
 const NAMES=['Enter','Connect','Get a name','Leave secrets','Get checked','Get routed','Get tested','Answer'];
 const world=$('#world'),ball=$('#ball'),stage=$('#stage'),journey=$('#journey');
 // tiles
-(()=>{const hi=(devicePixelRatio||1)>1.4&&innerWidth>700;let html='';for(let k=0;k<9;k++){const m=TILE[k];['b','f'].forEach(p=>{const r=m[p];if(!r)return;html+=`<img class="t ${p==='f'?'front':''}" src="assets/hiw/w/t${k}${p}${hi?'@2x':''}.webp?r=28" alt="" style="left:${V[k][0]+r[0]}px;top:${V[k][1]+r[1]}px;width:${r[2]}px;height:${r[3]}px;z-index:${p==='f'?3:1}">`})}world.insertAdjacentHTML('afterbegin',html)})();
+(()=>{const hi=(devicePixelRatio||1)>1.4&&innerWidth>700;let html='';for(let k=0;k<9;k++){const m=TILE[k];['b','f'].forEach(p=>{const r=m[p];if(!r)return;html+=`<img class="t ${p==='f'?'front':''}" src="assets/hiw/w/t${k}${p}${hi?'@2x':''}.webp?r=30" alt="" style="left:${V[k][0]+r[0]}px;top:${V[k][1]+r[1]}px;width:${r[2]}px;height:${r[3]}px;z-index:${p==='f'?3:1}">`})}world.insertAdjacentHTML('afterbegin',html)})();
 // path + arclength
 const STEP=8,NP=PATH.length,LEN=(NP-1)*STEP;
 const at=s=>{const f=clamp(s/LEN)*(NP-1),i=Math.min(NP-2,Math.floor(f)),u=f-i;return [lerp(PATH[i][0],PATH[i+1][0],u),lerp(PATH[i][1],PATH[i+1][1],u)]};
@@ -460,7 +460,7 @@ function fit(){if(!PH){sc=clamp(Math.min(W/1440,H/900),.62,1.35);ox=(W-1440*sc)/
 const rail=$('#rail');NAMES.concat(['Zoom out']).forEach((n,i)=>{const a=document.createElement('a');a.href='#';a.innerHTML=`<span>${n}</span>`;a.onclick=e=>{e.preventDefault();let top;if(i<8){const f=KF.find(k=>k[1]===SS[i]);top=journey.offsetTop+(i?f[0]+H*.25+BSf():0)}else top=journey.offsetTop+Y9b+H*.1+BSf();scrollTo({top,behavior:'smooth'})};rail.appendChild(a)});const rl=$$('a',rail);
 // phone copy overlay: clone each station's copy
 const pc=$('#pcopy');$$('#world .cp').forEach(c=>{const d=c.cloneNode(true);d.removeAttribute('style');d.removeAttribute('id');pc.appendChild(d)});const pcs=$$('.cp',pc),wcs=$$('#world .cp');pcs.forEach((c,i)=>{if(wcs[i].classList.contains('hero'))c.classList.add('pc-hero')});
-const ZT=[['Kron · Platform','claude-sonnet-4.5 · $0.004'],['Ana · Growth','gpt-5 · $0.011'],['support-bot · CX','gemini-2.5-flash · $0.001'],['Sam · Data','claude-haiku-4.5 · $0.002'],['ci-runner · Infra','claude-sonnet-4.5 · $0.006'],['Lee · Sales','gpt-5-mini · $0.001']];const CROWD=[];(()=>{const cr=$('#crowd');for(let i=0;i<12;i++){const im=document.createElement('img');im.src='assets/hiw/ball.webp?r=28';im.alt='';cr.appendChild(im);CROWD.push(im);if(i%2===1){const t=document.createElement('div');t.className='ztag';const d=ZT[(i>>1)%ZT.length];t.innerHTML=`<b>${d[0]}</b><span>${d[1]}</span>`;cr.appendChild(t);im._tag=t}}})();
+const ZT=[['Kron · Platform','claude-sonnet-4.5 · $0.004'],['Ana · Growth','gpt-5 · $0.011'],['support-bot · CX','gemini-2.5-flash · $0.001'],['Sam · Data','claude-haiku-4.5 · $0.002'],['ci-runner · Infra','claude-sonnet-4.5 · $0.006'],['Lee · Sales','gpt-5-mini · $0.001']];const CROWD=[];(()=>{const cr=$('#crowd');for(let i=0;i<12;i++){const im=document.createElement('img');im.src='assets/hiw/ball.webp?r=30';im.alt='';cr.appendChild(im);CROWD.push(im);if(i%2===1){const t=document.createElement('div');t.className='ztag';const d=ZT[(i>>1)%ZT.length];t.innerHTML=`<b>${d[0]}</b><span>${d[1]}</span>`;cr.appendChild(t);im._tag=t}}})();
 // state
 let TRIALP=null,sDisp=0,prev=at(0),tReach=new Array(8).fill(null),formed=false,lastT=performance.now();
 const Q0='Summarize last quarter’s churn for the board deck',ANS='Churn fell to 3.1% in Q3. Three accounts drove most of it, all on the legacy plan. Suggested slide: one chart of monthly churn with those three called out.';
@@ -530,11 +530,11 @@ function resetSt(i){}
 const hbS=$('#heroB .sph'),hbC=$('#heroB .hb-copy');
 function heroBFrame(y0,bx,by,tcx,tcy,scz){const p=clamp(y0/BSf());
   const ex=W/2+(bx-tcx)*scz,ey=H/2+(by-tcy)*scz,ed=120*scz;            // the ball, on screen
-  const D0=PH?Math.max(W*1.5,H*.95):Math.max(W*1.02,H*1.3),sx=W/2,sy=H*(PH?.26:.3)+D0/2;   // the dome: top arc of a big sphere
+  const D0=PH?Math.max(W*1.7,H*1.05):Math.max(W*1.3,H*1.75),sx=W/2,sy=H*(PH?.2:.22)+D0/2;   // the dome: top arc of a big sphere
   // two moves: the dome rises until you see the whole sphere, then the sphere shrinks onto the ball
   const D1=PH?W*.82:H*.78,mx=W/2,my=H*.56,a1=eio(clamp(p/.42)),a2=eio(clamp((p-.42)/.5));
   const d=p<.42?Math.exp(lerp(Math.log(D0),Math.log(D1),a1)):Math.exp(lerp(Math.log(D1),Math.log(ed),a2));
-  const cx=p<.42?lerp(sx,mx,a1):lerp(mx,ex,a2),cy=p<.42?lerp(sy,my,a1):lerp(my,ey,a2),S=d/.88;
+  const cx=p<.42?lerp(sx,mx,a1):lerp(mx,ex,a2),cy=p<.42?lerp(sy,my,a1):lerp(my,ey,a2),S=d/.866;
   hbS.style.width=S+'px';hbS.style.transform=`translate(${cx-S/2}px,${cy-S/2}px)`;hbS.style.opacity=1-clamp((p-.9)/.1);
   hbC.style.opacity=1-clamp(p/.28);hbC.style.transform=`translate(-50%,${-70*eo(clamp(p/.4))}px)`;hbC.style.visibility=p>.3?'hidden':'visible';
   $('#heroB').style.visibility=p>=1?'hidden':'visible'}
