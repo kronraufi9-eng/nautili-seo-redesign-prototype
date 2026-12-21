@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Chivo+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="assets/site/nav.css?r=2">
-<link rel="stylesheet" href="assets/site/catalog.css?r=4">
+<link rel="stylesheet" href="assets/site/catalog.css?r=5">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
  {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Providers","item":"https://nautili.ai/providers"},{"@type":"ListItem","position":2,"name":"Anthropic"}]},
@@ -22,7 +22,7 @@
 </script>
 </head>
 <body>
-<script src="assets/site/nav.js?r=2" data-nav="resources"></script>
+<script src="assets/site/nav.js?r=3" data-nav="resources"></script>
 <main>
 
 <!-- hero -->
@@ -59,7 +59,15 @@
   <a class="tr m" href="#"><span>Claude Sonnet 5</span><span class="id">anthropic/claude-sonnet-5</span><span class="c">1M</span><span class="c">$2.00 / $10.00</span><span class="mc">1M context · $2.00 / $10.00</span><span class="lnk">View model</span></a>
   <a class="tr m" href="#"><span>Claude Sonnet 4.6</span><span class="id">anthropic/claude-sonnet-4.6</span><span class="c">1M</span><span class="c">$3.00 / $15.00</span><span class="mc">1M context · $3.00 / $15.00</span><span class="lnk">View model</span></a>
   <a class="tr m" href="#"><span>Claude Sonnet 4.5</span><span class="id">anthropic/claude-sonnet-4.5</span><span class="c">1M</span><span class="c">$3.00 / $15.00</span><span class="mc">1M context · $3.00 / $15.00</span><span class="lnk">View model</span></a>
-  <div class="more"><a class="lnk" href="#">Show all 14 models</a></div>
+  <a class="tr m x" href="#"><span>Claude Opus 5</span><span class="id">anthropic/claude-opus-5</span><span class="c">1M</span><span class="c">$10.00 / $50.00</span><span class="mc">1M context · $10.00 / $50.00</span><span class="lnk">View model</span></a>
+  <a class="tr m x" href="#"><span>Claude Haiku 5</span><span class="id">anthropic/claude-haiku-5</span><span class="c">200K</span><span class="c">$0.80 / $4.00</span><span class="mc">200K context · $0.80 / $4.00</span><span class="lnk">View model</span></a>
+  <a class="tr m x" href="#"><span>Claude Opus 4.6</span><span class="id">anthropic/claude-opus-4.6</span><span class="c">1M</span><span class="c">$15.00 / $75.00</span><span class="mc">1M context · $15.00 / $75.00</span><span class="lnk">View model</span></a>
+  <a class="tr m x" href="#"><span>Claude Opus 4.5</span><span class="id">anthropic/claude-opus-4.5</span><span class="c">200K</span><span class="c">$15.00 / $75.00</span><span class="mc">200K context · $15.00 / $75.00</span><span class="lnk">View model</span></a>
+  <a class="tr m x" href="#"><span>Claude Haiku 4.5</span><span class="id">anthropic/claude-haiku-4.5</span><span class="c">200K</span><span class="c">$1.00 / $5.00</span><span class="mc">200K context · $1.00 / $5.00</span><span class="lnk">View model</span></a>
+  <a class="tr m x" href="#"><span>Claude Opus 4.1</span><span class="id">anthropic/claude-opus-4.1</span><span class="c">200K</span><span class="c">$15.00 / $75.00</span><span class="mc">200K context · $15.00 / $75.00</span><span class="lnk">View model</span></a>
+  <a class="tr m x" href="#"><span>Claude Sonnet 4</span><span class="id">anthropic/claude-sonnet-4</span><span class="c">200K</span><span class="c">$3.00 / $15.00</span><span class="mc">200K context · $3.00 / $15.00</span><span class="lnk">View model</span></a>
+  <a class="tr m x" href="#"><span>Claude Haiku 3.5</span><span class="id">anthropic/claude-3.5-haiku</span><span class="c">200K</span><span class="c">$0.80 / $4.00</span><span class="mc">200K context · $0.80 / $4.00</span><span class="lnk">View model</span></a>
+  <div class="more"><a class="lnk" href="#" data-more="Show all 14 models" data-less="Show fewer">Show all 14 models</a></div>
  </div>
 </section>
 
@@ -116,10 +124,10 @@
  </div>
  <div class="gf-bot"><span>© 2026 Nautili</span><div><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Manage cookies</a></div></div>
 </footer>
-<script src="assets/site/catalog.js?r=1"></script>
+<script src="assets/site/catalog.js?r=2"></script>
 <script>
 // filter the model table as you type
-(()=>{const q=document.querySelector('.search input'),rows=[...document.querySelectorAll('#mtbl a.tr')];q.addEventListener('input',()=>{const v=q.value.toLowerCase();rows.forEach(r=>r.style.display=r.textContent.toLowerCase().includes(v)?'':'none')})})();
+(()=>{const q=document.querySelector('.search input'),rows=[...document.querySelectorAll('#mtbl a.tr')];q.addEventListener('input',()=>{const v=q.value.toLowerCase();document.getElementById('mtbl').classList.toggle('all',!!v||document.getElementById('mtbl')._open);rows.forEach(r=>r.style.display=r.textContent.toLowerCase().includes(v)?'':'none')})})();
 </script>
 </body>
 </html>

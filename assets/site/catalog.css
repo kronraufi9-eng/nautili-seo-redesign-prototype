@@ -161,3 +161,11 @@ img{display:block;max-width:100%}
 
 .two>*,.hero>*,.glance>*{min-width:0}.code pre{overflow-x:auto}
 @media (max-width:760px){.dark2 em{position:static;display:block;margin-top:14px}}
+
+/* copy feedback */
+.mid button,.code .copy{position:relative}
+.mid button.ok::after,.code .copy.ok::after{content:"Copied";position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);padding:5px 9px;border-radius:8px;background:var(--ink);color:#fff;font:12px var(--sans);white-space:nowrap;pointer-events:none}
+.mid button.ok svg,.code .copy.ok svg{stroke:var(--steel)}
+.hero .mid{margin-top:22px}
+/* show all models */
+.tbl .x{display:none}.tbl.all .x{display:grid}

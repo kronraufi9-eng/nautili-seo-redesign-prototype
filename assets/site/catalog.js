@@ -11,8 +11,13 @@ $$('.plot').forEach(p=>{const pts=JSON.parse(p.dataset.pts),hi=JSON.parse(p.data
   [['200K',12],['500K',50],['1M',93]].forEach(([t,x])=>h+=`<span class="xl" style="left:calc(40px + (100% - 40px)*${x/100})">${t}</span>`);
   pts.forEach(([x,y])=>h+=`<i style="left:calc(40px + (100% - 40px)*${x});top:${10+y*260}px"></i>`);
   hi.forEach(([n,x,y])=>{const L=`calc(40px + (100% - 40px)*${x})`;h+=`<span class="bead" style="left:${L};top:${10+y*260}px"></span><span class="pl" style="left:${L};top:${10+y*260}px">${n}</span>`});p.innerHTML=h});
-// copy
-$$('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{const t=b.dataset.copy;try{await navigator.clipboard.writeText(t)}catch(e){}b.classList.add('ok');const o=b.textContent;if(b.textContent.trim()==='Copy')b.textContent='Copied';clearTimeout(b._t);b._t=setTimeout(()=>{b.classList.remove('ok');if(o.trim()==='Copy')b.textContent='Copy'},1800)}));
-// code tabs
-$$('.code').forEach(c=>{const tabs=$$('.tabs button',c),pres=$$('pre',c);tabs.forEach((t,i)=>t.addEventListener('click',()=>{tabs.forEach(x=>x.classList.toggle('on',x===t));pres.forEach((p,j)=>p.hidden=j!==i)}))});
+// copy (clipboard API with a fallback) + a visible "Copied" confirmation
+async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();return ok}}
+$$('[data-copy]').forEach(b=>b.addEventListener('click',async e=>{e.preventDefault();await copyText(b.dataset.copy);b.classList.add('ok');if(b.textContent.trim()==='Copy'){b._o='Copy';b.textContent='Copied'}clearTimeout(b._t);b._t=setTimeout(()=>{b.classList.remove('ok');if(b._o)b.textContent=b._o},1800)}));
+// code tabs: the card keeps the height of its tallest tab
+$$('.code').forEach(c=>{const tabs=$$('.tabs button',c),pres=$$('pre',c);const fit=()=>{let m=0;pres.forEach(p=>{const h=p.hidden;p.hidden=false;p.style.minHeight='';m=Math.max(m,p.offsetHeight);p.hidden=h});pres.forEach(p=>p.style.minHeight=m+'px')};fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);
+  const cp=c.querySelector('.copy');tabs.forEach((t,i)=>t.addEventListener('click',()=>{tabs.forEach(x=>x.classList.toggle('on',x===t));pres.forEach((p,j)=>p.hidden=j!==i);if(cp)cp.dataset.copy=pres[i].innerText}))});
+$$('.code .copy').forEach(b=>{const p=b.closest('.code').querySelector('pre:not([hidden])');if(p)b.dataset.copy=p.innerText});
+// show all rows
+$$('[data-more]').forEach(b=>{const tb=b.closest('.tbl');b.addEventListener('click',e=>{e.preventDefault();const open=tb.classList.toggle('all');b.textContent=open?b.dataset.less:b.dataset.more})});
 })();
