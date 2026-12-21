@@ -51,3 +51,22 @@
 .nv-chm h5{margin:0}.nv-chm p{margin:0}
 @media (max-width:980px){#nav,#cap .si,#cap .btn-s{display:none}#mbtn{display:block}.nv-menu{display:none}}
 @media (max-width:700px){#cap{height:52px;top:10px;padding-left:18px}#cap .lg img{height:22px}}
+
+/* golden-ratio loader (pages without their own) */
+#intro{position:fixed;inset:0;z-index:100;background:#F7F9FA;transition:opacity .8s var(--ease),visibility 0s linear .8s}
+/* a faint golden ratio forms across the screen: the squares divide, then the spiral draws through them */
+#intro .lphi{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-linecap:round}
+#intro .lphi-p{display:none}
+@media (orientation:portrait){#intro .lphi{display:none}#intro .lphi-p{display:block}}
+#intro .lphi-p .lsq path{stroke-width:2}#intro .lphi-p .lsp{stroke-width:2.6}
+#intro .lsq path{stroke:var(--steel);stroke-width:1;stroke-opacity:.09;stroke-dasharray:1;stroke-dashoffset:1;animation:phiDraw .9s var(--ease) var(--d) forwards}
+#intro .lsp{stroke:var(--steel);stroke-width:1.4;stroke-opacity:.22;stroke-dasharray:1;stroke-dashoffset:1;animation:phiDraw 1.6s cubic-bezier(.45,.05,.25,1) .15s forwards}
+@keyframes phiDraw{to{stroke-dashoffset:0}}
+@keyframes ln{0%{transform:scaleX(0)}60%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:0}}
+html.ready #intro{opacity:0;visibility:hidden}
+
+/* hide on scroll down, back on scroll up: the capsule narrows, shortens and fades into nothing */
+#cap{transition:width .55s var(--ease),height .55s var(--ease),top .55s var(--ease),background .4s,transform .55s var(--ease),opacity .45s var(--ease)!important}
+#cap>*{transition:opacity .25s var(--ease)}
+#cap.hid{width:min(420px,calc(100vw - 120px))!important;height:40px!important;top:4px!important;opacity:0;transform:translate(-50%,-28px) scale(.92)!important;pointer-events:none}
+#cap.hid>*{opacity:0}

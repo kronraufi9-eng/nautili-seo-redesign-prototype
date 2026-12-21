@@ -213,3 +213,10 @@ img{display:block;max-width:100%}
 
 .plot i{z-index:0}.plot .bead,.plot .pl{z-index:1}
 @media (max-width:760px){.sv .dd{grid-template-rows:repeat(2,4px);gap:2px 1.2px}.sv .dd i{width:4px;height:4px}}
+/* models served card: exact Figma geometry (name 130 · dots 300 · count) */
+.served{gap:16px;margin-top:16px}
+.sv{grid-template-columns:130px 300px auto;gap:12px;min-height:22px;font-size:13px}
+.sv .dd{grid-template-rows:repeat(2,5px);gap:3px 1.1px}.sv .dd i{width:5px;height:5px;background:rgba(138,149,156,.35)}.sv.hi .dd i{background:rgba(47,95,126,.55)}
+.sv b{text-align:left}
+.served+.cap-s{margin-top:16px}
+@media (max-width:760px){.sv{grid-template-columns:1fr auto}.sv .dd{grid-template-rows:repeat(2,4px);gap:2px 1.2px}.sv .dd i{width:4px;height:4px}}
