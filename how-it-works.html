@@ -277,29 +277,63 @@ body.hb #world .cp.hero,body.hb #world .composer[data-st="0"],body.hb #you0,body
 /* ===== Zoom-out to FAQ: T1 (pipes carry on) / T4 (pipes pour into water) ===== */
 #faqx{position:relative;overflow:hidden;background:linear-gradient(180deg,#EEF3F6 0,#F4F7F9 70%)}
 #faqx>#faq{z-index:2}
+#faqx #faq{padding:200px 24px 180px;max-width:none}
+#faqx #faq>*{max-width:840px;margin-left:auto;margin-right:auto}
+#faqx #faq h2{margin-bottom:64px}
+#faqx #faq details{margin-bottom:16px;padding:0 28px}
+#faqx #faq summary{padding:26px 0}
+#faqx #faq details p{margin:-4px 0 28px;max-width:680px;font-size:16px}
 #fx{position:absolute;inset:0;pointer-events:none;z-index:1}
-#fx .fp{position:absolute;top:0;background:url(assets/hiw/pipe_branch.png?r=37) 0 0/100% 4px repeat-y}#fx .fp.m{background-image:url(assets/hiw/pipe_main.png?r=37)}
-#fx .fb{position:absolute;width:var(--bs,40px);height:var(--bs,40px);margin-left:calc(var(--bs,40px) / -2);background:url(assets/hiw/ball.webp?r=37) center/170% no-repeat;border-radius:50%;opacity:0;transition:opacity .6s}
-#fx .ft{position:absolute;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.85);border:1px solid #fff;box-shadow:0 10px 24px -14px rgba(47,95,126,.4);font:10.5px "Chivo Mono",monospace;letter-spacing:.06em;color:var(--steel);white-space:nowrap;transform:translateY(-50%);opacity:0;transition:opacity .6s}
+#fx .fp{position:absolute;top:0;background:url(assets/hiw/pipe_branch.png?r=35) 0 0/100% 4px repeat-y}#fx .fp.m{background-image:url(assets/hiw/pipe_main.png?r=35)}
+#faqx.t1 #fx .fp{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 220px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 220px),transparent)}
+#fx .fb{position:absolute;width:var(--bs,40px);height:var(--bs,40px);margin-left:calc(var(--bs,40px) / -2);background:url(assets/hiw/ball.webp?r=41) center/170% no-repeat;border-radius:50%;opacity:0;transition:opacity .6s,top .5s var(--ease)}
+#fx .ft{position:absolute;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.85);border:1px solid #fff;box-shadow:0 10px 24px -14px rgba(47,95,126,.4);font:10.5px "Chivo Mono",monospace;letter-spacing:.06em;color:var(--steel);white-space:nowrap;transform:translateY(-50%);opacity:0;transition:opacity .6s,top .5s var(--ease)}
 #faqx.in #fx .fb,#faqx.in #fx .ft{opacity:1}
-#faqx.t1 #fx .fp{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 140px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 140px),transparent)}
-#fx .drift{animation:fdrift 9s linear infinite}
-@keyframes fdrift{from{transform:translateY(-60px)}to{transform:translateY(var(--h,1200px))}}
-#fx .water{display:none;position:absolute;left:0;right:0;top:150px;bottom:0;background:linear-gradient(180deg,#DCEAF4 0,#E6EFF6 30%,#F4F7F9 100%)}
-#fx .surf{display:none;position:absolute;left:-15%;width:130%;top:118px;height:68px;border-radius:50%;background:linear-gradient(180deg,#F7FAFC,#CFE2EF);border:2px solid #fff;box-shadow:0 20px 40px -24px rgba(47,95,126,.35),inset 0 -8px 18px rgba(127,179,214,.35)}
-#fx .rip{display:none;position:absolute;top:152px;border:1.4px solid rgba(127,179,214,.65);border-radius:50%;transform:translate(-50%,-50%) scale(.4);opacity:0;animation:frip 3.6s cubic-bezier(.2,.6,.3,1) infinite}
-@keyframes frip{0%{transform:translate(-50%,-50%) scale(.35);opacity:.9}100%{transform:translate(-50%,-50%) scale(2.2);opacity:0}}
-#fx .bub{display:none;position:absolute;border-radius:50%;background:rgba(255,255,255,.6);border:1px solid rgba(47,95,126,.3);animation:frise linear infinite}
-@keyframes frise{from{transform:translateY(0);opacity:0}15%{opacity:1}to{transform:translateY(-520px);opacity:0}}
-#faqx.t4 .water,#faqx.t4 .surf,#faqx.t4 .rip,#faqx.t4 .bub{display:block}
-#faqx.t4 #faq{padding-top:290px}
-#faqx.t1 #faq{max-width:none;padding-left:var(--fl,24px);padding-right:var(--fr,24px)}
-#faqx.t1 #faq>*{max-width:880px;margin-left:auto;margin-right:auto}
+#fx .drift{animation:fdrift 11s linear infinite}
+@keyframes fdrift{from{transform:translateY(-60px)}to{transform:translateY(var(--ph,1200px))}}
+/* T4: each pipe pours into its own dish; rings spread from it across the page */
+#fx .dish4{position:absolute;pointer-events:none;filter:drop-shadow(0 18px 24px rgba(47,95,126,.16))}
+#fx .ring4{position:absolute;border:1.5px solid rgba(127,179,214,.7);border-radius:50%;transform:translate(-50%,-50%) scale(.22);opacity:0;animation:spl4 5.6s cubic-bezier(.15,.6,.3,1) infinite}
+@keyframes spl4{0%{transform:translate(-50%,-50%) scale(.22);opacity:0}8%{opacity:.9}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
+#fx .pool{position:absolute;left:0;right:0;bottom:0;background:radial-gradient(120% 60% at 50% 0,rgba(191,221,240,.38),rgba(191,221,240,0) 70%);-webkit-mask-image:linear-gradient(180deg,transparent,#000 160px);mask-image:linear-gradient(180deg,transparent,#000 160px)}
+#faqx.t4 #faq{padding-top:var(--t4top,420px)}
 #faqSw{position:fixed;z-index:61;left:16px;bottom:62px;display:flex;align-items:center;gap:4px;padding:4px 4px 4px 14px;border-radius:999px;background:rgba(255,255,255,.82);border:1px solid #fff;box-shadow:0 18px 40px -20px rgba(47,95,126,.4);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);font-size:12.5px;color:var(--ink-3)}
 #faqSw span{margin-right:6px;font-family:"Chivo Mono",monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase}
 #faqSw button{all:unset;cursor:pointer;padding:7px 12px;border-radius:999px;color:var(--ink-2);transition:background .3s,color .3s}
 #faqSw button.on{background:var(--ink);color:#fff}
-@media (max-width:700px){#faqSw{left:50%;transform:translateX(-50%);bottom:58px}#fx .fp,#fx .fb,#fx .ft,#fx .rip{display:none!important}#faqx.t4 #faq{padding-top:200px}}
+@media (max-width:700px){#faqSw{left:50%;transform:translateX(-50%);bottom:58px}#fx .fp,#fx .fb,#fx .ft{display:none!important}#faqx #faq{padding:120px 18px 120px}#faqx.t4 #faq{padding-top:260px}}
+
+/* ===== routing R1 + P5 ===== */
+.cap5{display:flex;align-items:center;gap:12px;height:60px;padding:0 22px 0 9px;border-radius:999px;background:rgba(255,255,255,.86);border:1px solid #fff;box-shadow:0 18px 36px -16px rgba(47,95,126,.32);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);white-space:nowrap;transition:background .6s var(--ease),box-shadow .6s,opacity .8s var(--ease),translate .9s var(--ease)}
+.cap5 .lg{flex:none;width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 4px 10px -4px rgba(47,95,126,.25)}.cap5 .lg img{width:21px;height:21px}
+.cap5 b{display:block;font-weight:500;font-size:16px;color:var(--ink);transition:color .6s}
+.cap5 span{display:block;font:12px var(--mono);color:var(--ink-3);margin-top:2px;transition:color .6s}
+.cap5 .b{display:none}
+#m5.in{translate:-50% 0}
+#m5.on{background:var(--steel);border-color:rgba(255,255,255,.25);box-shadow:0 22px 40px -16px rgba(47,95,126,.55)}
+#m5.on b{color:#fff}#m5.on .a{display:none}#m5.on .b{display:block;color:rgba(255,255,255,.78)}
+.anc{position:absolute;z-index:4;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;border:2px solid rgba(47,95,126,.7);opacity:0;transition:opacity .6s .3s}
+.anc.solid{background:var(--steel)}.anc.in{opacity:1}
+.ld{position:absolute;z-index:4;height:0;border-top:1.4px dashed rgba(47,95,126,.55);opacity:0;transition:opacity .6s .2s}
+.ld.v{width:0;height:auto;border-top:0;border-left:1.6px solid rgba(47,95,126,.75);margin-left:-.8px}
+.ld.in{opacity:1}
+.job5{display:flex;align-items:center;gap:10px;height:42px;padding:0 16px;border-radius:999px;font:14px var(--mono);color:var(--ink);white-space:nowrap}
+.job5 em{font-style:normal;font-size:10.5px;letter-spacing:.1em;color:var(--ink-3)}.job5 em+em,.job5 em:nth-of-type(2){margin-left:6px}
+
+/* ===== answer E4: the ball splashes into the dish, rings spread, the answer surfaces ===== */
+.cnt7 b{display:block;font-weight:400;font-size:64px;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+.cnt7 span{display:block;margin-top:10px;font:11px var(--mono);letter-spacing:.1em;color:var(--ink-3)}
+.splash{position:absolute;z-index:2;width:0;height:0;pointer-events:none}
+.splash i{position:absolute;left:0;top:0;width:1720px;height:310px;margin:-155px 0 0 -860px;border-radius:50%;border:1.6px solid rgba(127,179,214,.7);opacity:0;transform:scale(.24)}
+.splash.go i{animation:spl 5.2s cubic-bezier(.15,.6,.3,1) infinite}
+.splash.go i:nth-child(2){animation-delay:1.04s}.splash.go i:nth-child(3){animation-delay:2.08s}.splash.go i:nth-child(4){animation-delay:3.12s}.splash.go i:nth-child(5){animation-delay:4.16s}
+@keyframes spl{0%{transform:scale(.24);opacity:0}8%{opacity:.95}100%{transform:scale(1);opacity:0}}
+.ans7{display:flex;align-items:flex-start;gap:12px;width:640px;padding:16px 22px 16px 16px;border-radius:24px}
+.ans7 img{flex:none;width:22px;height:22px;margin-top:3px}
+.ans7 .ans{flex:1;font-size:17px;line-height:1.5;min-height:52px;color:var(--ink)}
+.ans7 .ans b{display:inline-block;width:7px;height:15px;background:var(--steel);vertical-align:-2px;margin-left:3px;animation:bl 1s steps(1) infinite}
+.ans7 .meta{flex:none;font:12px var(--mono);color:var(--ink-3);margin-top:5px}
+@media (prefers-reduced-motion:reduce){.splash.go i{animation:none;opacity:.5;transform:scale(.6)}}
 </style>
 </head>
 <body>
@@ -358,13 +392,13 @@ body.hb #world .cp.hero,body.hb #world .composer[data-st="0"],body.hb #you0,body
 <main>
 <section id="journey" aria-label="The life of one AI request">
  <div id="stage">
-  <div id="heroB" aria-hidden="false"><img class="sph" src="assets/hiw/sphere.webp?r=37" alt=""><div class="hb-copy"><h1>This is you.<br>One AI request.</h1><p>Scroll to leave the editor. Nautili names you, checks you, routes you and brings you back with an answer.</p><div class="hb-ctas"><a class="btn btn-p" href="#" id="hbGo">Start the trip ↓</a><a class="btn btn-s" href="#">Book a demo</a></div></div></div>
+  <div id="heroB" aria-hidden="false"><img class="sph" src="assets/hiw/sphere.webp?r=41" alt=""><div class="hb-copy"><h1>This is you.<br>One AI request.</h1><p>Scroll to leave the editor. Nautili names you, checks you, routes you and brings you back with an answer.</p><div class="hb-ctas"><a class="btn btn-p" href="#" id="hbGo">Start the trip ↓</a><a class="btn btn-s" href="#">Book a demo</a></div></div></div>
   <div id="world">
    
-   <img class="dish" src="assets/hiw/dish.webp?r=37" alt="" style="left:650px;top:1224px"><img class="dish" src="assets/hiw/dish.webp?r=37" alt="" style="left:3670px;top:4829px">
-   <div id="ball"><img class="main" src="assets/hiw/ball.webp?r=37" alt=""></div>
-   <div id="ghost"><img src="assets/hiw/drop_ghost.webp?r=37" alt=""></div>
-   <div id="grey"><img src="assets/hiw/drop_grey.webp?r=37" alt=""></div>
+   <img class="dish" src="assets/hiw/dish.webp?r=41" alt="" style="left:650px;top:1224px"><img class="dish" src="assets/hiw/dish.webp?r=41" alt="" style="left:3670px;top:4829px">
+   <div id="ball"><img class="main" src="assets/hiw/ball.webp?r=41" alt=""></div>
+   <div id="ghost"><img src="assets/hiw/drop_ghost.webp?r=41" alt=""></div>
+   <div id="grey"><img src="assets/hiw/drop_grey.webp?r=41" alt=""></div>
    <i class="rip" id="ripA" style="left:1010px;top:1330px"></i><i class="rip b" id="ripB" style="left:1010px;top:1330px"></i>
 
    <!-- 00 hero -->
@@ -397,18 +431,25 @@ body.hb #world .cp.hero,body.hb #world .composer[data-st="0"],body.hb #you0,body
 
    <!-- 05 routed -->
    <div class="cp" data-st="5" id="routing" style="left:1536px;top:3750px"><h2 class="h2 split">You get routed.<br><span>To the model that fits the job.</span></h2><p class="lead rv">Say what the job is. Nautili picks a model that passes your test, in your region, and sends you there.</p></div>
-   <div class="wc glass model" data-st="5" style="left:1730px;top:4300px"><i class="lgb"><img src="assets/providers/anthropic.svg" alt=""></i><div><b>Claude Sonnet 4.5</b><span>Anthropic · coding, reasoning</span></div></div>
-   <div class="wc glass model" data-st="5" style="left:2545px;top:4300px"><i class="lgb"><img src="assets/providers/openai.svg" alt=""></i><div><b>GPT-5 mini</b><span>OpenAI · small edits, sorting</span></div></div>
-   <div class="wc glass model" data-st="5" id="m5" style="left:2640px;top:3930px"><i class="lgb"><img src="assets/providers/gemini.svg" alt=""></i><div><b>Gemini 2.5 Flash</b><span>Google · long reads, fast</span><em>picked for this job</em></div></div>
-   <div class="wc glass pill" data-st="5" style="left:2700px;top:3760px">job: summarize · region: US</div>
+   <!-- R1: exit capsules beside each branch, the picked one turns steel (P5) -->
+   <i class="anc" data-st="5" style="left:2000px;top:4393px"></i><i class="ld" data-st="5" style="left:1914px;top:4393px;width:80px"></i>
+   <div class="wc cap5" data-st="5" style="left:1630px;top:4364px"><i class="lg"><img src="assets/providers/anthropic.svg" alt=""></i><div><b>Claude Sonnet 4.5</b><span>coding · reasoning</span></div></div>
+   <i class="anc" data-st="5" style="left:2510px;top:4393px"></i><i class="ld" data-st="5" style="left:2516px;top:4393px;width:80px"></i>
+   <div class="wc cap5" data-st="5" style="left:2600px;top:4364px"><i class="lg"><img src="assets/providers/openai.svg" alt=""></i><div><b>GPT-5 mini</b><span>small edits · sorting</span></div></div>
+   <i class="anc solid" data-st="5" style="left:2831px;top:4032px"></i><i class="ld v" data-st="5" style="left:2831px;top:3986px;height:40px"></i>
+   <div class="wc cap5" data-st="5" id="m5" style="left:2831px;top:3922px;translate:-50% 12px"><i class="lg"><img src="assets/providers/gemini.svg" alt=""></i><div><b>Gemini 2.5 Flash</b><span class="a">long reads · fast</span><span class="b">picked · passes your test</span></div></div>
+   <i class="ld" data-st="5" style="left:2606px;top:3799px;width:72px"></i>
+   <div class="wc glass job5" data-st="5" style="left:2682px;top:3778px"><em>JOB</em>summarize<em>REGION</em>US</div>
 
    <!-- 06 tested -->
    <div class="cp" data-st="6" id="evaluation" style="left:2976px;top:3750px"><h2 class="h2 split">A copy of you gets tested.<br><span>Nothing changes until it passes.</span></h2><p class="lead rv">Trials replay real traffic on a candidate model and score it against your bar. When one passes, routing can switch.</p></div>
-   <img class="evp" src="assets/hiw/evals_pill@2x.webp?r=37" alt="" style="left:3190px;top:4204px"><div class="evr" id="ev6" style="left:3274px;top:4320px"><div class="rg"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="evg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FB3D6"/><stop offset="1" stop-color="#2F5F7E"/></linearGradient></defs><circle cx="50" cy="50" r="46" fill="none" stroke="#E4ECF1" stroke-width="7"/><circle id="arc6" cx="50" cy="50" r="46" fill="none" stroke="url(#evg)" stroke-width="7" stroke-linecap="round" stroke-dasharray="289.03" stroke-dashoffset="289.03" transform="rotate(-90 50 50)"/></svg><b id="n6">0</b></div><div class="tx"><h6>EVALS · TRIAL</h6><p>97 of 100 replays<br>passed your bar</p><em><i></i>kept · candidate B</em></div></div>
+   <img class="evp" src="assets/hiw/evals_pill@2x.webp?r=41" alt="" style="left:3190px;top:4204px"><div class="evr" id="ev6" style="left:3274px;top:4320px"><div class="rg"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="evg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FB3D6"/><stop offset="1" stop-color="#2F5F7E"/></linearGradient></defs><circle cx="50" cy="50" r="46" fill="none" stroke="#E4ECF1" stroke-width="7"/><circle id="arc6" cx="50" cy="50" r="46" fill="none" stroke="url(#evg)" stroke-width="7" stroke-linecap="round" stroke-dasharray="289.03" stroke-dashoffset="289.03" transform="rotate(-90 50 50)"/></svg><b id="n6">0</b></div><div class="tx"><h6>EVALS · TRIAL</h6><p>97 of 100 replays<br>passed your bar</p><em><i></i>kept · candidate B</em></div></div>
 
    <!-- 07 answer -->
-   <div class="cp" data-st="7" id="compatibility" style="left:2976px;top:4650px"><h2 class="h2 split">You come back with an answer.<br><span>In the same tool, the same way.</span></h2><p class="lead rv">Streaming, tool calls and errors look exactly like the provider’s. Your editor never knows Nautili was there.</p></div>
-   <div class="wc glass editor" data-st="7" style="left:3320px;top:4920px"><div class="top"><i></i><i></i><i></i><span>Cursor</span></div><div class="ans" id="ans7"><b></b></div></div>
+   <div class="cp" data-st="7" id="compatibility" style="left:2976px;top:4650px"><h2 class="h2 split">You come back<br><span>with an answer.</span></h2><p class="lead rv">Streaming, tool calls and errors look exactly like the provider’s. And you were one of 41,862 requests today.</p></div>
+   <div class="wc cnt7" data-st="7" style="left:2976px;top:5010px"><b id="n7">0</b><span>REQUESTS THROUGH THIS GATEWAY TODAY</span></div>
+   <div class="splash" id="spl7" style="left:4030px;top:4951px"><i></i><i></i><i></i><i></i><i></i></div>
+   <div class="wc glass ans7" data-st="7" style="left:3420px;top:5070px"><img src="assets/providers/gemini.svg" alt=""><div class="ans" id="ans7"><b></b></div><span class="meta">1.2s · $0.004</span></div>
    <div id="crowd"></div>
   </div>
   <div id="zcopy" class="cpz"><h2 class="h2 split">Zoom out. Every request<br><span>has a name, a team and a model.</span></h2><p class="lead rv">Traces, sessions and spend roll up by person, team and model.</p></div>
@@ -485,7 +526,7 @@ const V=[[0,0],[0,900],[0,1800],[1440,1800],[1440,2700],[1440,3600],[2880,3600],
 const NAMES=['Enter','Connect','Get a name','Leave secrets','Get checked','Get routed','Get tested','Answer'];
 const world=$('#world'),ball=$('#ball'),stage=$('#stage'),journey=$('#journey');
 // tiles
-(()=>{const hi=(devicePixelRatio||1)>1.4&&innerWidth>700;let html='';for(let k=0;k<9;k++){const m=TILE[k];['b','f'].forEach(p=>{const r=m[p];if(!r)return;html+=`<img class="t ${p==='f'?'front':''}" src="assets/hiw/w/t${k}${p}${hi?'@2x':''}.webp?r=37" alt="" style="left:${V[k][0]+r[0]}px;top:${V[k][1]+r[1]}px;width:${r[2]}px;height:${r[3]}px;z-index:${p==='f'?3:1}">`})}world.insertAdjacentHTML('afterbegin',html)})();
+(()=>{const hi=(devicePixelRatio||1)>1.4&&innerWidth>700;let html='';for(let k=0;k<9;k++){const m=TILE[k];['b','f'].forEach(p=>{const r=m[p];if(!r)return;html+=`<img class="t ${p==='f'?'front':''}" src="assets/hiw/w/t${k}${p}${hi?'@2x':''}.webp?r=41" alt="" style="left:${V[k][0]+r[0]}px;top:${V[k][1]+r[1]}px;width:${r[2]}px;height:${r[3]}px;z-index:${p==='f'?3:1}">`})}world.insertAdjacentHTML('afterbegin',html)})();
 // path + arclength
 const STEP=8,NP=PATH.length,LEN=(NP-1)*STEP;
 const at=s=>{const f=clamp(s/LEN)*(NP-1),i=Math.min(NP-2,Math.floor(f)),u=f-i;return [lerp(PATH[i][0],PATH[i+1][0],u),lerp(PATH[i][1],PATH[i+1][1],u)]};
@@ -505,7 +546,7 @@ function fit(){if(!PH){sc=clamp(Math.min(W/1440,H/900),.62,1.35);ox=(W-1440*sc)/
 const rail=$('#rail');NAMES.concat(['Zoom out']).forEach((n,i)=>{const a=document.createElement('a');a.href='#';a.innerHTML=`<span>${n}</span>`;a.onclick=e=>{e.preventDefault();let top;if(i<8){const f=KF.find(k=>k[1]===SS[i]);top=journey.offsetTop+(i?f[0]+H*.25+BSf():0)}else top=journey.offsetTop+Y9b+H*.1+BSf();scrollTo({top,behavior:'smooth'})};rail.appendChild(a)});const rl=$$('a',rail);
 // phone copy overlay: clone each station's copy
 const pc=$('#pcopy');$$('#world .cp').forEach(c=>{const d=c.cloneNode(true);d.removeAttribute('style');d.removeAttribute('id');pc.appendChild(d)});const pcs=$$('.cp',pc),wcs=$$('#world .cp');pcs.forEach((c,i)=>{if(wcs[i].classList.contains('hero'))c.classList.add('pc-hero')});
-const ZT=[['Kron · Platform','claude-sonnet-4.5 · $0.004'],['Ana · Growth','gpt-5 · $0.011'],['support-bot · CX','gemini-2.5-flash · $0.001'],['Sam · Data','claude-haiku-4.5 · $0.002'],['ci-runner · Infra','claude-sonnet-4.5 · $0.006'],['Lee · Sales','gpt-5-mini · $0.001']];const CROWD=[];(()=>{const cr=$('#crowd');for(let i=0;i<12;i++){const im=document.createElement('img');im.src='assets/hiw/ball.webp?r=37';im.alt='';cr.appendChild(im);CROWD.push(im);if(i%2===1){const t=document.createElement('div');t.className='ztag';const d=ZT[(i>>1)%ZT.length];t.innerHTML=`<b>${d[0]}</b><span>${d[1]}</span>`;cr.appendChild(t);im._tag=t}}})();
+const ZT=[['Kron · Platform','claude-sonnet-4.5 · $0.004'],['Ana · Growth','gpt-5 · $0.011'],['support-bot · CX','gemini-2.5-flash · $0.001'],['Sam · Data','claude-haiku-4.5 · $0.002'],['ci-runner · Infra','claude-sonnet-4.5 · $0.006'],['Lee · Sales','gpt-5-mini · $0.001']];const CROWD=[];(()=>{const cr=$('#crowd');for(let i=0;i<12;i++){const im=document.createElement('img');im.src='assets/hiw/ball.webp?r=41';im.alt='';cr.appendChild(im);CROWD.push(im);if(i%2===1){const t=document.createElement('div');t.className='ztag';const d=ZT[(i>>1)%ZT.length];t.innerHTML=`<b>${d[0]}</b><span>${d[1]}</span>`;cr.appendChild(t);im._tag=t}}})();
 // state
 let TRIALP=null,sDisp=0,prev=at(0),tReach=new Array(8).fill(null),formed=false,lastT=performance.now();
 const Q0='Summarize last quarter’s churn for the board deck',ANS='Churn fell to 3.1% in Q3. Three accounts drove most of it, all on the legacy plan. Suggested slide: one chart of monthly churn with those three called out.';
@@ -553,7 +594,7 @@ function journeyFrame(now,dt){
   wcs.forEach((c,i)=>{const st=+c.dataset.st,on=st===8?p8d>.35:s>SS[st]-(st?650:9e9);c.classList.toggle('show',on||st===0)});
   const nst=zpd>.3?-1:(p8d>.5?8:nearest);
   pcs.forEach((c,i)=>c.classList.toggle('on',+wcs[i].dataset.st===nst));pcs.forEach(c=>c.classList.toggle('show',c.classList.contains('on')));
-  $$('#world .wc[data-st],#world .tl[data-st]').forEach(c=>{const st=+c.dataset.st;if(st===8)c.classList.toggle('in',p8d>.45);else if(st>0)c.classList.toggle('in',s>SS[st]-(st===5||st===7?420:180))});
+  $$('#world .wc[data-st],#world .tl[data-st],#world .anc[data-st],#world .ld[data-st]').forEach(c=>{const st=+c.dataset.st;if(st===8)c.classList.toggle('in',p8d>.45);else if(st>0)c.classList.toggle('in',s>SS[st]-(st===5||st===7?420:180))});
   // 01 code types, ripples when you hit the water
   const t1=s>SS[1]-650?(now-(journeyFrame.c1||(journeyFrame.c1=now))):(journeyFrame.c1=0,-1);
   C1.forEach((l,j)=>typeTo($('#c1'+'ab'[j]),l,t1<0?0:Math.round(clamp((t1-500-j*900)/800)*l.length),x=>x.replace(/^(base_url|api_key)/,'<span class="k">$1</span>')));
@@ -569,7 +610,8 @@ function journeyFrame(now,dt){
   const t6=T(6),gh=$('#ghost');if(t6>=0){const TP=TRIALP||(TRIALP=[[3450,4120],[3450,4400]]);const [gx,gy]=pathPt(TP,eo(seg(t6,0,1700)));gh.style.transform=`translate(${gx}px,${gy}px) scale(.7)`;gh.style.opacity=t6<1900?Math.min(1,t6/250):Math.max(0,1-(t6-1900)/600)}else gh.style.opacity=0;
   {const v6=t6<0?0:Math.round(97*eo(seg(t6,1300,2500)));if($('#n6')._v!==v6){$('#n6')._v=v6;$('#n6').textContent=v6;$('#arc6').style.strokeDashoffset=(289.03*(1-v6/100)).toFixed(1)}$('#ev6').classList.toggle('done',v6>=97)}
   // 07 the answer streams in when you reach the editor
-  const t7=T(7),a7=$('#ans7');typeTo(a7,ANS,t7<0?0:Math.round(clamp((t7-300)/3600)*ANS.length),x=>x+'<b></b>');
+  const t7=T(7),a7=$('#ans7');typeTo(a7,ANS,t7<0?0:Math.round(clamp((t7-700)/3600)*ANS.length),x=>x+(t7<4500?'<b></b>':''));
+  $('#spl7').classList.toggle('go',t7>=0);{const n=t7<0?0:Math.round(41862*eo(seg(t7,300,2300)));const e7=$('#n7');if(e7._v!==n){e7._v=n;e7.textContent=n.toLocaleString('en-US')}}
   // rail
   const ri=zpd>.5?8:nearest;rl.forEach((r,i)=>{if(i<9)r.classList.toggle('on',i===ri&&y>-H*.5&&y<JH+H*.3)});
 }
@@ -577,23 +619,30 @@ function resetSt(i){}
 /* ===== Zoom-out to FAQ: the world's pipes continue into the FAQ exactly where the zoom-out leaves them ===== */
 const faqx=$('#faqx'),fx=$('#fx');let FV=localStorage.getItem('hiwFaq')||'t1';
 const PIPES=[[2060,120],[2450,120],[4030,176]];const WHO=['KRON · PLATFORM','ANA · GROWTH','SAM · DATA','LEE · SALES'];
-window.buildFaqFx=buildFaqFx;function buildFaqFx(){const scE0=sc*(PH?.5:.72),tcx=PH?3330:3150;const Z=window.ZEND||{a:scE0,e:W/2-tcx*scE0};const scE=Z.a;const X=wx=>Z.e+wx*Z.a;const h=faqx.offsetHeight;fx.style.setProperty('--h',h+'px');
-  let html='';const geo=PIPES.map(([wx,pw])=>{const w=pw*scE*(pw>150?1.241:1.372);return {x:X(wx)-w/2,w,c:X(wx),m:pw>150}});const t4=FV==='t4';
-  geo.forEach(g=>{html+=`<i class="fp${g.m?' m':''}" style="left:${g.x}px;width:${g.w}px;height:${t4?152:h}px"></i>`});
-  if(!t4){const main=geo[2];
-    const pad=geo[1].x+geo[1].w+30,padR=W-main.x+30;faqx.style.setProperty('--fl',Math.max(24,pad)+'px');faqx.style.setProperty('--fr',Math.max(24,padR)+'px');
-    const fr=faqx.getBoundingClientRect();
-    $$('#faq details').forEach((d,i)=>{const r=d.querySelector('summary').getBoundingClientRect();const y=r.top+r.height/2-fr.top;const bs=Math.min(46,main.w*.7);html+=`<i class="fb" style="--bs:${bs}px;left:${main.c}px;top:${y-bs/2}px"></i>`;
-      const tx=main.x+main.w+12;if(tx+150<W)html+=`<span class="ft" style="left:${tx}px;top:${y}px">${WHO[i]} ASKED</span>`});
-    geo.slice(0,2).forEach((g,i)=>{const bs=Math.min(40,g.w*.7);html+=`<i class="fb drift" style="--bs:${bs}px;left:${g.c}px;top:0;animation-delay:${-i*4.3}s"></i>`});
-  }else{html+='<div class="water"></div><div class="surf"></div>';geo.forEach((g,i)=>{for(let k=0;k<3;k++)html+=`<i class="rip" style="left:${g.c}px;width:${g.w*1.8}px;height:${g.w*.32}px;animation-delay:${-(k*1.2+i*.5)}s"></i>`});
-    for(let k=0;k<14;k++){const s=6+((k*7)%12),x=4+((k*37)%92),y=420+((k*131)%Math.max(200,h-520));html+=`<i class="bub" style="left:${x}%;top:${y}px;width:${s}px;height:${s}px;animation-duration:${7+(k%5)}s;animation-delay:${-k*.9}s"></i>`}}
-  fx.innerHTML=html;faqx.classList.add('in')}
+function faqGeo(){const scE0=sc*(PH?.5:.72),tcx=PH?3330:3150;const Z=window.ZEND||{a:scE0,e:W/2-tcx*scE0};const X=wx=>Z.e+wx*Z.a;
+  return PIPES.map(([wx,pw])=>{const w=pw*Z.a*(pw>150?1.241:1.372);return {x:X(wx)-w/2,w,c:X(wx),m:pw>150,pw:pw*Z.a}})}
+// balls sit beside each question; they follow the questions when one opens (the pipes never change)
+function placeBalls(){if(FV!=='t1')return;const fr=faqx.getBoundingClientRect();$$('#fx .fb.q').forEach((b,i)=>{const d=$$('#faq details')[i];if(!d)return;const r=d.querySelector('summary').getBoundingClientRect();const y=r.top+r.height/2-fr.top;b.style.top=(y-b.offsetHeight/2)+'px';const t=$$('#fx .ft')[i];if(t)t.style.top=y+'px'})}
+window.buildFaqFx=buildFaqFx;function buildFaqFx(){const geo=faqGeo(),t4=FV==='t4';let html='';
+  if(!t4){// pipe length is set once from the closed list, so opening a question never stretches them
+    const open=$$('#faq details').map(d=>d.open);$$('#faq details').forEach(d=>d.open=false);const fr=faqx.getBoundingClientRect(),last=$$('#faq summary').at(-1).getBoundingClientRect();const ph=last.bottom-fr.top+260;$$('#faq details').forEach((d,i)=>d.open=open[i]);
+    fx.style.setProperty('--ph',ph+'px');const main=geo[2];
+    geo.forEach(g=>{html+=`<i class="fp${g.m?' m':''}" style="left:${g.x}px;width:${g.w}px;height:${ph}px"></i>`});
+    const bs=Math.min(46,main.pw*.62);$$('#faq details').forEach((d,i)=>{html+=`<i class="fb q" style="--bs:${bs}px;left:${main.c}px;top:0"></i>`;const tx=main.x+main.w+10;if(tx+150<W)html+=`<span class="ft" style="left:${tx}px;top:0">${WHO[i]} ASKED</span>`});
+    geo.slice(0,2).forEach((g,i)=>{const b2=Math.min(40,g.pw*.62);html+=`<i class="fb drift" style="--bs:${b2}px;left:${g.c}px;top:0;animation-delay:${-i*5.3}s"></i>`});
+    faqx.style.setProperty('--fl','24px');
+  }else{// each pipe ends in a dish (like the world's end dish) and rings spread out from it
+    const drop=PH?40:120;let maxRy=0;
+    geo.forEach((g,i)=>{const k=g.pw/176,dw=720*k,dh=232*k,top=drop-106*k;html+=`<i class="fp${g.m?' m':''}" style="left:${g.x}px;width:${g.w}px;height:${drop+4}px"></i><img class="dish4" src="assets/hiw/dish.webp?r=41" alt="" style="left:${g.c-dw/2}px;top:${top}px;width:${dw}px;height:${dh}px">`;
+      const R=dw*2.4,Ry=R*.18;maxRy=Math.max(maxRy,Ry);for(let k2=0;k2<4;k2++)html+=`<i class="ring4" style="left:${g.c}px;top:${drop+6*k}px;width:${R*2}px;height:${Ry*2}px;animation-delay:${-(k2*1.4+i*.7)}s"></i>`});
+    html+=`<div class="pool" style="top:${drop}px"></div>`;faqx.style.setProperty('--t4top',(drop+Math.max(260,maxRy*.9+140))+'px')}
+  fx.innerHTML=html;faqx.classList.add('in');placeBalls()}
 function setFaq(v){FV=v;localStorage.setItem('hiwFaq',v);faqx.classList.toggle('t1',v==='t1');faqx.classList.toggle('t4',v==='t4');$$('#faqSw button').forEach(b=>b.classList.toggle('on',b.dataset.f===v));requestAnimationFrame(()=>requestAnimationFrame(buildFaqFx))}
 $$('#faqSw button').forEach(b=>b.onclick=()=>setFaq(b.dataset.f));
-$$('#faq details').forEach(d=>d.addEventListener('toggle',()=>requestAnimationFrame(buildFaqFx)));
+$$('#faq details').forEach(d=>d.addEventListener('toggle',()=>requestAnimationFrame(placeBalls)));
 addEventListener('resize',()=>{clearTimeout(buildFaqFx._t);buildFaqFx._t=setTimeout(buildFaqFx,250)});
 document.fonts.ready.then(()=>setFaq(FV));
+
 
 /* ===== Hero B driver: dome (top arc) → whole sphere → shrinks onto the ball → ball takes over ===== */
 const hbS=$('#heroB .sph'),hbC=$('#heroB .hb-copy');
