@@ -1127,11 +1127,10 @@ footer{border-top:1px solid var(--line);padding:72px 0 40px;background:rgba(255,
 /* security: the Nautili sea world (the How it works pipes) floats behind the review cards */
 #security{position:relative;isolation:isolate}
 #security .sea-bg{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:clip}
-#security .sea-bg>div{position:sticky;top:0;height:100vh;height:100svh;background:url(assets/site/sea-world.webp?r=1) 50% 50%/cover no-repeat;opacity:.8;
-  -webkit-mask-image:radial-gradient(ellipse 90% 80% at 50% 52%,#000 45%,transparent 100%);mask-image:radial-gradient(ellipse 90% 80% at 50% 52%,#000 45%,transparent 100%);animation:seaDrift 26s ease-in-out infinite alternate}
-@keyframes seaDrift{from{background-position:46% 48%;transform:scale(1.02)}to{background-position:54% 53%;transform:scale(1.06)}}
+#security .sea-bg>div{position:sticky;top:0;height:100vh;height:100svh;background:url(assets/site/sea-simple.webp?r=1) 50% 64%/max(1700px,118vw) auto no-repeat;opacity:.85;animation:seaDrift 22s ease-in-out infinite alternate}
+@keyframes seaDrift{from{background-position:48% 64%}to{background-position:52% 64%}}
 @media (prefers-reduced-motion:reduce){#security .sea-bg>div{animation:none}}
-@media (max-width:700px){#security .sea-bg>div{opacity:.6;background-size:auto 70%}}
+@media (max-width:700px){#security .sea-bg>div{background-size:1100px auto;opacity:.7}}
 </style>
 </head>
 <body>
