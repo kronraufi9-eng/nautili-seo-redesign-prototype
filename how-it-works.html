@@ -287,7 +287,7 @@ body.hb #world .cp.hero,body.hb #world .composer[data-st="0"],body.hb #you0,body
 #fx .fp{position:absolute;top:0;background:url(assets/hiw/pipe_branch.png?r=35) 0 0/100% 4px repeat-y}#fx .fp.m{background-image:url(assets/hiw/pipe_main.png?r=35);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 90px);mask-image:linear-gradient(180deg,transparent 0,#000 90px)}
 #faqx.t1 #fx .fp{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 220px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 220px),transparent)}
 #faqx.t1 #fx .fp.m{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 90px,#000 calc(100% - 220px),transparent);mask-image:linear-gradient(180deg,transparent 0,#000 90px,#000 calc(100% - 220px),transparent)}
-#fx .fb{position:absolute;width:var(--bs,40px);height:var(--bs,40px);margin-left:calc(var(--bs,40px) / -2);background:url(assets/hiw/ball.webp?r=56) center/170% no-repeat;border-radius:50%;opacity:0;transition:opacity .6s,top .5s var(--ease)}
+#fx .fb{position:absolute;width:var(--bs,40px);height:var(--bs,40px);margin-left:calc(var(--bs,40px) / -2);background:url(assets/hiw/ball.webp?r=57) center/170% no-repeat;border-radius:50%;opacity:0;transition:opacity .6s,top .5s var(--ease)}
 #fx .ft{position:absolute;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.85);border:1px solid #fff;box-shadow:0 10px 24px -14px rgba(47,95,126,.4);font:10.5px "Chivo Mono",monospace;letter-spacing:.06em;color:var(--steel);white-space:nowrap;transform:translateY(-50%);opacity:0;transition:opacity .6s,top .5s var(--ease)}
 #faqx.in #fx .fb,#faqx.in #fx .ft{opacity:1}
 #fx .drift{animation:fdrift 11s linear infinite}
@@ -314,6 +314,8 @@ body.hb #world .cp.hero,body.hb #world .composer[data-st="0"],body.hb #you0,body
 .cap5 span{display:block;font:12px var(--mono);color:var(--ink-3);margin-top:2px;transition:color .6s}
 .cap5 .b{display:none}
 #m5.in{translate:-50% 0}
+#world .evp{transform-origin:260px 0;transition:scale .9s var(--ease)}#world #ev6{transform-origin:176px -116px;transition:scale .9s var(--ease)}
+#world.zo .evp,#world.zo #ev6{scale:1.45}
 #dishEnd,#spl7{transition:opacity .6s}body:not(.ft4) #world.zo #dishEnd,body:not(.ft4) #world.zo #spl7{opacity:0}
 #world.zo .anc,#world.zo .ld,#world.zo .cap5,#world.zo .job5{opacity:0!important;transition:opacity .6s!important}
 #m5.on{background:var(--steel);border-color:rgba(255,255,255,.25);box-shadow:0 22px 40px -16px rgba(47,95,126,.55)}
@@ -417,17 +419,17 @@ body.hb #world .cp.hero,body.hb #world .composer[data-st="0"],body.hb #you0,body
 <main>
 <section id="journey" aria-label="The life of one AI request">
  <div id="stage">
-  <div id="heroB" aria-hidden="false"><img class="sph" src="assets/hiw/sphere.webp?r=56" alt=""><div class="hb-copy"><h1>This is you.<br>One AI request.</h1><p>Scroll to leave the editor. Nautili names you, checks you, routes you and brings you back with an answer.</p><div class="hb-ctas"><a class="btn btn-p" href="#" id="hbGo">Start the trip ↓</a><a class="btn btn-s" href="#">Book a demo</a></div></div></div>
+  <div id="heroB" aria-hidden="false"><img class="sph" src="assets/hiw/sphere.webp?r=57" alt=""><div class="hb-copy"><h1>This is you.<br>One AI request.</h1><p>Scroll to leave the editor. Nautili names you, checks you, routes you and brings you back with an answer.</p><div class="hb-ctas"><a class="btn btn-p" href="#" id="hbGo">Start the trip ↓</a><a class="btn btn-s" href="#">Book a demo</a></div></div></div>
   <div id="many" aria-hidden="true"><div class="mh"><h2>One request.<br><span>Any model, any provider.</span></h2><p>Behind one endpoint, the same request can go to Anthropic, OpenAI, Google, Meta, Mistral and 50 more providers. Nautili picks, you don’t rewire.</p></div><svg></svg></div>
   <div id="world">
    
-   <img class="dish" src="assets/hiw/dish.webp?r=56" alt="" style="left:650px;top:1224px"><img class="dish" id="dishEnd" src="assets/hiw/dish.webp?r=56" alt="" style="left:3670px;top:4829px">
+   <img class="dish" src="assets/hiw/dish.webp?r=57" alt="" style="left:650px;top:1224px"><img class="dish" id="dishEnd" src="assets/hiw/dish.webp?r=57" alt="" style="left:3670px;top:4829px">
    <div id="wwater" class="ft4only"></div>
-   <img class="dish bd ft4only" src="assets/hiw/dish.webp?r=56" alt="" style="left:1910px;top:4891px"><img class="dish bd ft4only" src="assets/hiw/dish.webp?r=56" alt="" style="left:2300px;top:4891px">
+   <img class="dish bd ft4only" src="assets/hiw/dish.webp?r=57" alt="" style="left:1910px;top:4891px"><img class="dish bd ft4only" src="assets/hiw/dish.webp?r=57" alt="" style="left:2300px;top:4891px">
    <div class="splash sm go ft4only" style="left:2060px;top:4937px"><i></i><i></i><i></i><i></i><i></i></div><div class="splash sm go ft4only" style="left:2450px;top:4937px"><i></i><i></i><i></i><i></i><i></i></div>
-   <div id="ball"><img class="main" src="assets/hiw/ball.webp?r=56" alt=""></div>
-   <div id="ghost"><img src="assets/hiw/drop_ghost.webp?r=56" alt=""></div>
-   <div id="grey"><img src="assets/hiw/drop_grey.webp?r=56" alt=""></div>
+   <div id="ball"><img class="main" src="assets/hiw/ball.webp?r=57" alt=""></div>
+   <div id="ghost"><img src="assets/hiw/drop_ghost.webp?r=57" alt=""></div>
+   <div id="grey"><img src="assets/hiw/drop_grey.webp?r=57" alt=""></div>
    <i class="rip" id="ripA" style="left:1010px;top:1330px"></i><i class="rip b" id="ripB" style="left:1010px;top:1330px"></i>
 
    <!-- 00 hero -->
@@ -472,7 +474,7 @@ body.hb #world .cp.hero,body.hb #world .composer[data-st="0"],body.hb #you0,body
 
    <!-- 06 tested -->
    <div class="cp" data-st="6" id="evaluation" style="left:2976px;top:3750px"><h2 class="h2 split">A copy of you gets tested.<br><span>Nothing changes until it passes.</span></h2><p class="lead rv">Trials replay real traffic on a candidate model and score it against your bar. When one passes, routing can switch.</p></div>
-   <img class="evp" src="assets/hiw/evals_pill@2x.webp?r=56" alt="" style="left:3190px;top:4204px"><div class="evr" id="ev6" style="left:3274px;top:4320px"><div class="rg"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="evg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FB3D6"/><stop offset="1" stop-color="#2F5F7E"/></linearGradient></defs><circle cx="50" cy="50" r="46" fill="none" stroke="#E4ECF1" stroke-width="7"/><circle id="arc6" cx="50" cy="50" r="46" fill="none" stroke="url(#evg)" stroke-width="7" stroke-linecap="round" stroke-dasharray="289.03" stroke-dashoffset="289.03" transform="rotate(-90 50 50)"/></svg><b id="n6">0</b></div><div class="tx"><h6>EVALS · TRIAL</h6><p>97 of 100 replays<br>passed your bar</p><em><i></i>kept · candidate B</em></div></div>
+   <img class="evp" src="assets/hiw/evals_pill@2x.webp?r=57" alt="" style="left:3190px;top:4204px"><div class="evr" id="ev6" style="left:3274px;top:4320px"><div class="rg"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="evg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FB3D6"/><stop offset="1" stop-color="#2F5F7E"/></linearGradient></defs><circle cx="50" cy="50" r="46" fill="none" stroke="#E4ECF1" stroke-width="7"/><circle id="arc6" cx="50" cy="50" r="46" fill="none" stroke="url(#evg)" stroke-width="7" stroke-linecap="round" stroke-dasharray="289.03" stroke-dashoffset="289.03" transform="rotate(-90 50 50)"/></svg><b id="n6">0</b></div><div class="tx"><h6>EVALS · TRIAL</h6><p>97 of 100 replays<br>passed your bar</p><em><i></i>kept · candidate B</em></div></div>
 
    <!-- 07 answer -->
    <div class="cp" data-st="7" id="compatibility" style="left:2976px;top:4650px"><h2 class="h2 split">You come back<br><span>with an answer.</span></h2><p class="lead rv">Streaming, tool calls and errors look exactly like the provider’s. And you were one of 41,862 requests today.</p></div>
@@ -549,7 +551,7 @@ const V=[[0,0],[0,900],[0,1800],[1440,1800],[1440,2700],[1440,3600],[2880,3600],
 const NAMES=['Enter','Connect','Get a name','Leave secrets','Get checked','Get routed','Get tested','Answer'];
 const world=$('#world'),ball=$('#ball'),stage=$('#stage'),journey=$('#journey');
 // tiles
-(()=>{const hi=(devicePixelRatio||1)>1.4&&innerWidth>700;let html='';for(let k=0;k<9;k++){const m=TILE[k];['b','f'].forEach(p=>{const r=m[p];if(!r)return;html+=`<img class="t ${p==='f'?'front':''}" src="assets/hiw/w/t${k}${p}${hi?'@2x':''}.webp?r=56" alt="" style="left:${V[k][0]+r[0]}px;top:${V[k][1]+r[1]}px;width:${r[2]}px;height:${r[3]}px;z-index:${p==='f'?3:1}">`})}world.insertAdjacentHTML('afterbegin',html)})();
+(()=>{const hi=(devicePixelRatio||1)>1.4&&innerWidth>700;let html='';for(let k=0;k<9;k++){const m=TILE[k];['b','f'].forEach(p=>{const r=m[p];if(!r)return;html+=`<img class="t ${p==='f'?'front':''}" src="assets/hiw/w/t${k}${p}${hi?'@2x':''}.webp?r=57" alt="" style="left:${V[k][0]+r[0]}px;top:${V[k][1]+r[1]}px;width:${r[2]}px;height:${r[3]}px;z-index:${p==='f'?3:1}">`})}world.insertAdjacentHTML('afterbegin',html)})();
 // path + arclength
 const STEP=8,NP=PATH.length,LEN=(NP-1)*STEP;
 const at=s=>{const f=clamp(s/LEN)*(NP-1),i=Math.min(NP-2,Math.floor(f)),u=f-i;return [lerp(PATH[i][0],PATH[i+1][0],u),lerp(PATH[i][1],PATH[i+1][1],u)]};
@@ -569,7 +571,7 @@ function fit(){if(!PH){sc=clamp(Math.min(W/1440,H/900),.62,1.35);ox=(W-1440*sc)/
 const rail=$('#rail');NAMES.concat(['Zoom out']).forEach((n,i)=>{const a=document.createElement('a');a.href='#';a.innerHTML=`<span>${n}</span>`;a.onclick=e=>{e.preventDefault();let top;if(i<8){const f=KF.find(k=>k[1]===SS[i]);top=journey.offsetTop+(i?f[0]+H*.25+BSf():0)}else top=journey.offsetTop+Y9b+H*.1+BSf();scrollTo({top,behavior:'smooth'})};rail.appendChild(a)});const rl=$$('a',rail);
 // phone copy overlay: clone each station's copy
 const pc=$('#pcopy');$$('#world .cp').forEach(c=>{const d=c.cloneNode(true);d.removeAttribute('style');d.removeAttribute('id');pc.appendChild(d)});const pcs=$$('.cp',pc),wcs=$$('#world .cp');pcs.forEach((c,i)=>{if(wcs[i].classList.contains('hero'))c.classList.add('pc-hero')});
-const ZT=[['Kron · Platform','claude-sonnet-4.5 · $0.004'],['Ana · Growth','gpt-5 · $0.011'],['support-bot · CX','gemini-2.5-flash · $0.001'],['Sam · Data','claude-haiku-4.5 · $0.002'],['ci-runner · Infra','claude-sonnet-4.5 · $0.006'],['Lee · Sales','gpt-5-mini · $0.001']];const CROWD=[];(()=>{const cr=$('#crowd');for(let i=0;i<12;i++){const im=document.createElement('img');im.src='assets/hiw/ball.webp?r=56';im.alt='';cr.appendChild(im);CROWD.push(im);if(i%2===1){const t=document.createElement('div');t.className='ztag';const d=ZT[(i>>1)%ZT.length];t.innerHTML=`<b>${d[0]}</b><span>${d[1]}</span>`;cr.appendChild(t);im._tag=t}}})();
+const ZT=[['Kron · Platform','claude-sonnet-4.5 · $0.004'],['Ana · Growth','gpt-5 · $0.011'],['support-bot · CX','gemini-2.5-flash · $0.001'],['Sam · Data','claude-haiku-4.5 · $0.002'],['ci-runner · Infra','claude-sonnet-4.5 · $0.006'],['Lee · Sales','gpt-5-mini · $0.001']];const CROWD=[];(()=>{const cr=$('#crowd');for(let i=0;i<12;i++){const im=document.createElement('img');im.src='assets/hiw/ball.webp?r=57';im.alt='';cr.appendChild(im);CROWD.push(im);if(i%2===1){const t=document.createElement('div');t.className='ztag';const d=ZT[(i>>1)%ZT.length];t.innerHTML=`<b>${d[0]}</b><span>${d[1]}</span>`;cr.appendChild(t);im._tag=t}}})();
 // state
 let TRIALP=null,sDisp=0,prev=at(0),tReach=new Array(8).fill(null),formed=false,lastT=performance.now();
 const Q0='Summarize last quarter’s churn for the board deck',ANS='Churn fell to 3.1% in Q3. Three accounts drove most of it, all on the legacy plan. Suggested slide: one chart of monthly churn with those three called out.';
@@ -597,7 +599,7 @@ function journeyFrame(now,dt){
   if(!PH)wcs.forEach(c=>{const L=parseFloat(c.style.left)||0;const sx=W/2+(L-tcx)*scz;const dx=(z>.12||sx<-60||sx>=72)?0:Math.min(132,72-sx)/scz;const v=dx>0.5?dx.toFixed(1)+'px 0':'';if(c._dx!==v){c._dx=v;c.style.translate=v}});
   // many requests take the same pipe
   {const tt=now/1000,N=CROWD.length;CROWD.forEach((c,i)=>{const th=(i/N)*.8,q=clamp((z-th)/.12);if(q<=0){if(c._v){c.style.opacity=0;c._v=0}return}c._v=1;const si=(i/N*LEN+tt*300)%LEN,[x,yy]=at(si),pop=1+.3*Math.sin(Math.PI*q);const sy=H/2+(yy-tcy)*scz,edge=clamp((H-8-sy-55*scz)/36)*(si>LEN-60?clamp((LEN-si)/60):1);c._edge=edge;c.style.opacity=Math.min(1,q*1.4)*edge;c.style.transform=`translate(${x}px,${yy}px) scale(${(.8+(i%4)*.06)*q*pop})`;
-    if(c._tag){const [x2,y2]=at(si+16),hz=Math.abs(x2-x)>Math.abs(y2-yy),k=1/scz,t=c._tag;const busy=(x>3260&&x<3640&&hz)||(!hz&&yy<4080)||PH;
+    if(c._tag){const [x2,y2]=at(si+16),hz=Math.abs(x2-x)>Math.abs(y2-yy),k=.66/scz,t=c._tag;const busy=(x>3260&&x<3640&&hz)||(!hz&&yy<4080)||PH;
       t.style.opacity=busy?0:Math.min(1,clamp((z-.6)/.3))*Math.min(1,q*1.4)*Math.min(c._edge,clamp((H-60-(H/2+(yy-tcy)*scz))/60));t.style.transform=hz?(x>3700?`translate(${x+50}px,${yy+112}px) scale(${k}) translateX(-100%)`:`translate(${x}px,${yy+112}px) scale(${k}) translateX(-50%)`):`translate(${x-104}px,${yy}px) scale(${k}) translate(-100%,-50%)`}})}
   CROWD.forEach(c=>{if(c._tag&&!c._v)c._tag.style.opacity=0});
   if(z>.85)zc_.classList.add('show');else if(z<.5)zc_.classList.remove('show');zc_.style.opacity=z>.5?1:0;
