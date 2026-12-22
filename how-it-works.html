@@ -106,6 +106,10 @@ html.ready #intro{opacity:0;visibility:hidden}
 #ghost img,#grey img{width:100%;height:100%}
 .front{z-index:3}
 #world .dish{position:absolute;z-index:3;width:720px;height:232px;pointer-events:none;user-select:none}
+#world .dish.bd{width:300px;height:97px}
+#wwater{position:absolute;left:800px;top:4922px;width:4800px;height:1100px;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(227,237,245,0) 0,#E3EDF5 42px,#E9F1F6 230px,#EFF4F8 700px)}
+.splash.sm{z-index:3}.splash.sm i{width:820px;height:150px;margin:-75px 0 0 -410px}
+body:not(.ft4) .ft4only{display:none}
 .cp{position:absolute;width:820px;z-index:4}
 .h1{font-weight:400;font-size:66px;line-height:1.04;letter-spacing:-.025em;margin:0}
 .hero .h1{font-size:96px;line-height:.98;letter-spacing:-.035em}.hero .lead{font-size:20px;margin-top:22px}
@@ -283,7 +287,7 @@ body.hb #world .cp.hero,body.hb #world .composer[data-st="0"],body.hb #you0,body
 #fx .fp{position:absolute;top:0;background:url(assets/hiw/pipe_branch.png?r=35) 0 0/100% 4px repeat-y}#fx .fp.m{background-image:url(assets/hiw/pipe_main.png?r=35);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 90px);mask-image:linear-gradient(180deg,transparent 0,#000 90px)}
 #faqx.t1 #fx .fp{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 220px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 220px),transparent)}
 #faqx.t1 #fx .fp.m{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 90px,#000 calc(100% - 220px),transparent);mask-image:linear-gradient(180deg,transparent 0,#000 90px,#000 calc(100% - 220px),transparent)}
-#fx .fb{position:absolute;width:var(--bs,40px);height:var(--bs,40px);margin-left:calc(var(--bs,40px) / -2);background:url(assets/hiw/ball.webp?r=54) center/170% no-repeat;border-radius:50%;opacity:0;transition:opacity .6s,top .5s var(--ease)}
+#fx .fb{position:absolute;width:var(--bs,40px);height:var(--bs,40px);margin-left:calc(var(--bs,40px) / -2);background:url(assets/hiw/ball.webp?r=56) center/170% no-repeat;border-radius:50%;opacity:0;transition:opacity .6s,top .5s var(--ease)}
 #fx .ft{position:absolute;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.85);border:1px solid #fff;box-shadow:0 10px 24px -14px rgba(47,95,126,.4);font:10.5px "Chivo Mono",monospace;letter-spacing:.06em;color:var(--steel);white-space:nowrap;transform:translateY(-50%);opacity:0;transition:opacity .6s,top .5s var(--ease)}
 #faqx.in #fx .fb,#faqx.in #fx .ft{opacity:1}
 #fx .drift{animation:fdrift 11s linear infinite}
@@ -293,7 +297,10 @@ body.hb #world .cp.hero,body.hb #world .composer[data-st="0"],body.hb #you0,body
 #fx .ring4{position:absolute;border:1.5px solid rgba(127,179,214,.7);border-radius:50%;transform:translate(-50%,-50%) scale(.22);opacity:0;animation:spl4 5.6s cubic-bezier(.15,.6,.3,1) infinite}
 @keyframes spl4{0%{transform:translate(-50%,-50%) scale(.22);opacity:0}8%{opacity:.9}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
 #fx .pool{position:absolute;left:0;right:0;bottom:0;background:radial-gradient(120% 60% at 50% 0,rgba(191,221,240,.38),rgba(191,221,240,0) 70%);-webkit-mask-image:linear-gradient(180deg,transparent,#000 160px);mask-image:linear-gradient(180deg,transparent,#000 160px)}
-#faqx.t4 #faq{padding-top:var(--t4top,420px)}
+#faqx.t4 #faq{padding-top:var(--t4top,150px)}
+#faqx.t4{background:linear-gradient(180deg,#E9F1F6 0,#F4F7F9 520px)}
+#fx .bub{position:absolute;border-radius:50%;background:rgba(255,255,255,.6);border:1px solid rgba(47,95,126,.25);animation:frise linear infinite}
+@keyframes frise{from{transform:translateY(0);opacity:0}15%{opacity:1}to{transform:translateY(-260px);opacity:0}}
 #faqSw{position:fixed;z-index:61;left:16px;bottom:62px;display:flex;align-items:center;gap:4px;padding:4px 4px 4px 14px;border-radius:999px;background:rgba(255,255,255,.82);border:1px solid #fff;box-shadow:0 18px 40px -20px rgba(47,95,126,.4);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);font-size:12.5px;color:var(--ink-3)}
 #faqSw span{margin-right:6px;font-family:"Chivo Mono",monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase}
 #faqSw button{all:unset;cursor:pointer;padding:7px 12px;border-radius:999px;color:var(--ink-2);transition:background .3s,color .3s}
@@ -307,7 +314,7 @@ body.hb #world .cp.hero,body.hb #world .composer[data-st="0"],body.hb #you0,body
 .cap5 span{display:block;font:12px var(--mono);color:var(--ink-3);margin-top:2px;transition:color .6s}
 .cap5 .b{display:none}
 #m5.in{translate:-50% 0}
-#dishEnd,#spl7{transition:opacity .6s}#world.zo #dishEnd,#world.zo #spl7{opacity:0}
+#dishEnd,#spl7{transition:opacity .6s}body:not(.ft4) #world.zo #dishEnd,body:not(.ft4) #world.zo #spl7{opacity:0}
 #world.zo .anc,#world.zo .ld,#world.zo .cap5,#world.zo .job5{opacity:0!important;transition:opacity .6s!important}
 #m5.on{background:var(--steel);border-color:rgba(255,255,255,.25);box-shadow:0 22px 40px -16px rgba(47,95,126,.55)}
 #m5.on b{color:#fff}#m5.on .a{display:none}#m5.on .b{display:block;color:rgba(255,255,255,.78)}
@@ -410,14 +417,17 @@ body.hb #world .cp.hero,body.hb #world .composer[data-st="0"],body.hb #you0,body
 <main>
 <section id="journey" aria-label="The life of one AI request">
  <div id="stage">
-  <div id="heroB" aria-hidden="false"><img class="sph" src="assets/hiw/sphere.webp?r=54" alt=""><div class="hb-copy"><h1>This is you.<br>One AI request.</h1><p>Scroll to leave the editor. Nautili names you, checks you, routes you and brings you back with an answer.</p><div class="hb-ctas"><a class="btn btn-p" href="#" id="hbGo">Start the trip ↓</a><a class="btn btn-s" href="#">Book a demo</a></div></div></div>
+  <div id="heroB" aria-hidden="false"><img class="sph" src="assets/hiw/sphere.webp?r=56" alt=""><div class="hb-copy"><h1>This is you.<br>One AI request.</h1><p>Scroll to leave the editor. Nautili names you, checks you, routes you and brings you back with an answer.</p><div class="hb-ctas"><a class="btn btn-p" href="#" id="hbGo">Start the trip ↓</a><a class="btn btn-s" href="#">Book a demo</a></div></div></div>
   <div id="many" aria-hidden="true"><div class="mh"><h2>One request.<br><span>Any model, any provider.</span></h2><p>Behind one endpoint, the same request can go to Anthropic, OpenAI, Google, Meta, Mistral and 50 more providers. Nautili picks, you don’t rewire.</p></div><svg></svg></div>
   <div id="world">
    
-   <img class="dish" src="assets/hiw/dish.webp?r=54" alt="" style="left:650px;top:1224px"><img class="dish" id="dishEnd" src="assets/hiw/dish.webp?r=54" alt="" style="left:3670px;top:4829px">
-   <div id="ball"><img class="main" src="assets/hiw/ball.webp?r=54" alt=""></div>
-   <div id="ghost"><img src="assets/hiw/drop_ghost.webp?r=54" alt=""></div>
-   <div id="grey"><img src="assets/hiw/drop_grey.webp?r=54" alt=""></div>
+   <img class="dish" src="assets/hiw/dish.webp?r=56" alt="" style="left:650px;top:1224px"><img class="dish" id="dishEnd" src="assets/hiw/dish.webp?r=56" alt="" style="left:3670px;top:4829px">
+   <div id="wwater" class="ft4only"></div>
+   <img class="dish bd ft4only" src="assets/hiw/dish.webp?r=56" alt="" style="left:1910px;top:4891px"><img class="dish bd ft4only" src="assets/hiw/dish.webp?r=56" alt="" style="left:2300px;top:4891px">
+   <div class="splash sm go ft4only" style="left:2060px;top:4937px"><i></i><i></i><i></i><i></i><i></i></div><div class="splash sm go ft4only" style="left:2450px;top:4937px"><i></i><i></i><i></i><i></i><i></i></div>
+   <div id="ball"><img class="main" src="assets/hiw/ball.webp?r=56" alt=""></div>
+   <div id="ghost"><img src="assets/hiw/drop_ghost.webp?r=56" alt=""></div>
+   <div id="grey"><img src="assets/hiw/drop_grey.webp?r=56" alt=""></div>
    <i class="rip" id="ripA" style="left:1010px;top:1330px"></i><i class="rip b" id="ripB" style="left:1010px;top:1330px"></i>
 
    <!-- 00 hero -->
@@ -462,7 +472,7 @@ body.hb #world .cp.hero,body.hb #world .composer[data-st="0"],body.hb #you0,body
 
    <!-- 06 tested -->
    <div class="cp" data-st="6" id="evaluation" style="left:2976px;top:3750px"><h2 class="h2 split">A copy of you gets tested.<br><span>Nothing changes until it passes.</span></h2><p class="lead rv">Trials replay real traffic on a candidate model and score it against your bar. When one passes, routing can switch.</p></div>
-   <img class="evp" src="assets/hiw/evals_pill@2x.webp?r=54" alt="" style="left:3190px;top:4204px"><div class="evr" id="ev6" style="left:3274px;top:4320px"><div class="rg"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="evg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FB3D6"/><stop offset="1" stop-color="#2F5F7E"/></linearGradient></defs><circle cx="50" cy="50" r="46" fill="none" stroke="#E4ECF1" stroke-width="7"/><circle id="arc6" cx="50" cy="50" r="46" fill="none" stroke="url(#evg)" stroke-width="7" stroke-linecap="round" stroke-dasharray="289.03" stroke-dashoffset="289.03" transform="rotate(-90 50 50)"/></svg><b id="n6">0</b></div><div class="tx"><h6>EVALS · TRIAL</h6><p>97 of 100 replays<br>passed your bar</p><em><i></i>kept · candidate B</em></div></div>
+   <img class="evp" src="assets/hiw/evals_pill@2x.webp?r=56" alt="" style="left:3190px;top:4204px"><div class="evr" id="ev6" style="left:3274px;top:4320px"><div class="rg"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="evg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FB3D6"/><stop offset="1" stop-color="#2F5F7E"/></linearGradient></defs><circle cx="50" cy="50" r="46" fill="none" stroke="#E4ECF1" stroke-width="7"/><circle id="arc6" cx="50" cy="50" r="46" fill="none" stroke="url(#evg)" stroke-width="7" stroke-linecap="round" stroke-dasharray="289.03" stroke-dashoffset="289.03" transform="rotate(-90 50 50)"/></svg><b id="n6">0</b></div><div class="tx"><h6>EVALS · TRIAL</h6><p>97 of 100 replays<br>passed your bar</p><em><i></i>kept · candidate B</em></div></div>
 
    <!-- 07 answer -->
    <div class="cp" data-st="7" id="compatibility" style="left:2976px;top:4650px"><h2 class="h2 split">You come back<br><span>with an answer.</span></h2><p class="lead rv">Streaming, tool calls and errors look exactly like the provider’s. And you were one of 41,862 requests today.</p></div>
@@ -539,7 +549,7 @@ const V=[[0,0],[0,900],[0,1800],[1440,1800],[1440,2700],[1440,3600],[2880,3600],
 const NAMES=['Enter','Connect','Get a name','Leave secrets','Get checked','Get routed','Get tested','Answer'];
 const world=$('#world'),ball=$('#ball'),stage=$('#stage'),journey=$('#journey');
 // tiles
-(()=>{const hi=(devicePixelRatio||1)>1.4&&innerWidth>700;let html='';for(let k=0;k<9;k++){const m=TILE[k];['b','f'].forEach(p=>{const r=m[p];if(!r)return;html+=`<img class="t ${p==='f'?'front':''}" src="assets/hiw/w/t${k}${p}${hi?'@2x':''}.webp?r=54" alt="" style="left:${V[k][0]+r[0]}px;top:${V[k][1]+r[1]}px;width:${r[2]}px;height:${r[3]}px;z-index:${p==='f'?3:1}">`})}world.insertAdjacentHTML('afterbegin',html)})();
+(()=>{const hi=(devicePixelRatio||1)>1.4&&innerWidth>700;let html='';for(let k=0;k<9;k++){const m=TILE[k];['b','f'].forEach(p=>{const r=m[p];if(!r)return;html+=`<img class="t ${p==='f'?'front':''}" src="assets/hiw/w/t${k}${p}${hi?'@2x':''}.webp?r=56" alt="" style="left:${V[k][0]+r[0]}px;top:${V[k][1]+r[1]}px;width:${r[2]}px;height:${r[3]}px;z-index:${p==='f'?3:1}">`})}world.insertAdjacentHTML('afterbegin',html)})();
 // path + arclength
 const STEP=8,NP=PATH.length,LEN=(NP-1)*STEP;
 const at=s=>{const f=clamp(s/LEN)*(NP-1),i=Math.min(NP-2,Math.floor(f)),u=f-i;return [lerp(PATH[i][0],PATH[i+1][0],u),lerp(PATH[i][1],PATH[i+1][1],u)]};
@@ -559,7 +569,7 @@ function fit(){if(!PH){sc=clamp(Math.min(W/1440,H/900),.62,1.35);ox=(W-1440*sc)/
 const rail=$('#rail');NAMES.concat(['Zoom out']).forEach((n,i)=>{const a=document.createElement('a');a.href='#';a.innerHTML=`<span>${n}</span>`;a.onclick=e=>{e.preventDefault();let top;if(i<8){const f=KF.find(k=>k[1]===SS[i]);top=journey.offsetTop+(i?f[0]+H*.25+BSf():0)}else top=journey.offsetTop+Y9b+H*.1+BSf();scrollTo({top,behavior:'smooth'})};rail.appendChild(a)});const rl=$$('a',rail);
 // phone copy overlay: clone each station's copy
 const pc=$('#pcopy');$$('#world .cp').forEach(c=>{const d=c.cloneNode(true);d.removeAttribute('style');d.removeAttribute('id');pc.appendChild(d)});const pcs=$$('.cp',pc),wcs=$$('#world .cp');pcs.forEach((c,i)=>{if(wcs[i].classList.contains('hero'))c.classList.add('pc-hero')});
-const ZT=[['Kron · Platform','claude-sonnet-4.5 · $0.004'],['Ana · Growth','gpt-5 · $0.011'],['support-bot · CX','gemini-2.5-flash · $0.001'],['Sam · Data','claude-haiku-4.5 · $0.002'],['ci-runner · Infra','claude-sonnet-4.5 · $0.006'],['Lee · Sales','gpt-5-mini · $0.001']];const CROWD=[];(()=>{const cr=$('#crowd');for(let i=0;i<12;i++){const im=document.createElement('img');im.src='assets/hiw/ball.webp?r=54';im.alt='';cr.appendChild(im);CROWD.push(im);if(i%2===1){const t=document.createElement('div');t.className='ztag';const d=ZT[(i>>1)%ZT.length];t.innerHTML=`<b>${d[0]}</b><span>${d[1]}</span>`;cr.appendChild(t);im._tag=t}}})();
+const ZT=[['Kron · Platform','claude-sonnet-4.5 · $0.004'],['Ana · Growth','gpt-5 · $0.011'],['support-bot · CX','gemini-2.5-flash · $0.001'],['Sam · Data','claude-haiku-4.5 · $0.002'],['ci-runner · Infra','claude-sonnet-4.5 · $0.006'],['Lee · Sales','gpt-5-mini · $0.001']];const CROWD=[];(()=>{const cr=$('#crowd');for(let i=0;i<12;i++){const im=document.createElement('img');im.src='assets/hiw/ball.webp?r=56';im.alt='';cr.appendChild(im);CROWD.push(im);if(i%2===1){const t=document.createElement('div');t.className='ztag';const d=ZT[(i>>1)%ZT.length];t.innerHTML=`<b>${d[0]}</b><span>${d[1]}</span>`;cr.appendChild(t);im._tag=t}}})();
 // state
 let TRIALP=null,sDisp=0,prev=at(0),tReach=new Array(8).fill(null),formed=false,lastT=performance.now();
 const Q0='Summarize last quarter’s churn for the board deck',ANS='Churn fell to 3.1% in Q3. Three accounts drove most of it, all on the legacy plan. Suggested slide: one chart of monthly churn with those three called out.';
@@ -579,7 +589,7 @@ function journeyFrame(now,dt){
     cy+=380*p8d;wcx=cx+720;wcy=cy+450}
   else{wcx=bx;wcy=by-(H*.18)/sc+380*p8d}
   const ZE=zEnd(),scE=ZE.s,z=zpd,scz=Math.exp(lerp(Math.log(sc),Math.log(scE),z)),ez=eio(z);
-  const zc_=$('#zcopy');let zcy=4260;if(!PH){const zt=zc_.offsetTop+zc_.offsetHeight+44;zcy=4030-(zt-H/2)/scE;const zl=W/2+(2540-ZE.x)*scE+56;zc_.style.left=Math.max(96,zl)+'px';zc_.style.width=Math.min(760,W-Math.max(96,zl)-40)+'px'}
+  const zc_=$('#zcopy');let zcy=4260;if(!PH&&ZE.y){zcy=ZE.y;const zl=W/2+(2540-ZE.x)*scE+56;zc_.style.left=Math.max(96,zl)+'px';zc_.style.width=Math.min(760,W-Math.max(96,zl)-40)+'px'}else if(!PH){const zt=zc_.offsetTop+zc_.offsetHeight+44;zcy=4030-(zt-H/2)/scE;const zl=W/2+(2540-ZE.x)*scE+56;zc_.style.left=Math.max(96,zl)+'px';zc_.style.width=Math.min(760,W-Math.max(96,zl)-40)+'px'}
   const tcx=lerp(wcx,ZE.x,ez),tcy=lerp(wcy,zcy,ez);
   world.style.transform=`translate(${W/2-tcx*scz}px,${H/2-tcy*scz}px) scale(${scz})`;world.classList.toggle('zo',z>.12);
   if(z>.985&&!PH){const e=W/2-tcx*scz;if(!window.ZEND||Math.abs(ZEND.a-scz)>.0005||Math.abs(ZEND.e-e)>.5){window.ZEND={a:scz,e};if(window.buildFaqFx)buildFaqFx()}}
@@ -645,13 +655,13 @@ function manyFrame(y0,s,sx,sy,scz){const inn=HB?clamp((y0/BSA()-.86)/.12):clamp(
     mL[i].setAttribute('d',d);mP[i].setAttribute('d',d);mD[i].setAttribute('cx',px.toFixed(1));mD[i].setAttribute('cy',py.toFixed(1));mL[i].style.opacity=k;mP[i].style.opacity=k;mD[i].style.opacity=k})}
 
 /* ===== Zoom-out to FAQ: the world's pipes continue into the FAQ exactly where the zoom-out leaves them ===== */
-const faqx=$('#faqx'),fx=$('#fx');let FV=localStorage.getItem('hiwFaq2')||'t4';
+const faqx=$('#faqx'),fx=$('#fx');let FV=localStorage.getItem('hiwFaq2')||'t4';document.body.classList.toggle('ft4',FV==='t4');
 const PIPES=[[2060,120],[2450,120],[4030,176]];const WHO=['KRON · PLATFORM','ANA · GROWTH','SAM · DATA','LEE · SALES'];
 function faqGeo(){const ZE=zEnd(),scE0=ZE.s,tcx=ZE.x;const Z=window.ZEND||{a:scE0,e:W/2-tcx*scE0};const X=wx=>Z.e+wx*Z.a;
   return PIPES.map(([wx,pw])=>{const w=pw*Z.a*(pw>150?1.241:1.372);return {x:X(wx)-w/2,w,c:X(wx),m:pw>150,pw:pw*Z.a}})}
 // balls sit beside each question; they follow the questions when one opens (the pipes never change)
 function placeBalls(){if(FV!=='t1')return;const fr=faqx.getBoundingClientRect();$$('#fx .fb.q').forEach((b,i)=>{const d=$$('#faq .qa')[i];if(!d)return;const r=d.querySelector('button').getBoundingClientRect();const y=r.top+r.height/2-fr.top;b.style.top=(y-b.offsetHeight/2)+'px';const t=$$('#fx .ft')[i];if(t)t.style.top=y+'px'})}
-window.buildFaqFx=buildFaqFx;function zEnd(){if(PH)return {s:sc*.5,x:3330};const L=1960,R=4440;return {s:Math.min(sc*.72,(W-110)/(R-L)),x:(L+R)/2}}
+window.buildFaqFx=buildFaqFx;function zEnd(){if(PH)return {s:sc*.5,x:3330};const L=1960,R=4440;if(typeof FV!=='undefined'&&FV==='t4'){const zc=$('#zcopy'),zt=zc.offsetTop+zc.offsetHeight+24,B=5082,T=4030;const m=Math.max(70,H*.1),s=Math.min(sc*.72,(W-110)/(R-L),(H-m-zt)/(B-T));return {s,x:3200,y:B-(H/2-m)/s}}return {s:Math.min(sc*.72,(W-110)/(R-L)),x:(L+R)/2}}
 function buildFaqFx(){const geo=faqGeo(),t4=FV==='t4';let html='';
   if(!t4){faqx.style.marginTop='0px';faqx.style.setProperty('--clr','0px');// pipe length is set once from the closed list, so opening a question never stretches them
     const fr=faqx.getBoundingClientRect(),list=$('#faq .fl').getBoundingClientRect(),ph=Math.max(list.bottom-fr.top,fr.height-160)+120;
@@ -660,13 +670,10 @@ function buildFaqFx(){const geo=faqGeo(),t4=FV==='t4';let html='';
     const bs=Math.min(46,main.pw*.62);$$('#faq .qa').forEach((d,i)=>{html+=`<i class="fb q" style="--bs:${bs}px;left:${main.c}px;top:0"></i>`;const tx=main.x+main.w+10;if(tx+150<W)html+=`<span class="ft" style="left:${tx}px;top:0">${WHO[i]} ASKED</span>`});
     geo.slice(0,2).forEach((g,i)=>{const b2=Math.min(40,g.pw*.62);html+=`<i class="fb drift" style="--bs:${b2}px;left:${g.c}px;top:0;animation-delay:${-i*5.3}s"></i>`});
     {const gL=geo[1].x+geo[1].w,gR=main.x,M=Math.max(56,(gR-gL)*.07);faqx.style.setProperty('--fl',(gL+M)+'px');faqx.style.setProperty('--fr',(W-gR+M)+'px')}
-  }else{// each pipe ends in a dish; the FAQ slides up over the end of the zoom-out so the dishes are part of that last frame
-    const ov=PH?0:Math.round(Math.min(H*.45,400)),drop=PH?40:Math.max(120,ov-120);faqx.style.marginTop=(-ov)+'px';faqx.style.setProperty('--clr',(drop+4)+'px');let maxRy=0;
-    geo.forEach((g,i)=>{const gap=Math.min(...geo.filter(h=>h!==g).map(h=>Math.abs(h.c-g.c))),k0=g.pw/176,dw=Math.min(720*k0,gap*.66),k=dw/720,dh=232*k,top=drop-106*k;const up=g.m?150:0;html+=`<i class="fp${g.m?' m':''}" style="left:${g.x}px;width:${g.w}px;top:${-up}px;height:${drop+4+up}px"></i><img class="dish4" src="assets/hiw/dish.webp?r=54" alt="" style="left:${g.c-dw/2}px;top:${top}px;width:${dw}px;height:${dh}px">`;
-      const R=Math.max(dw,260)*2.4,Ry=R*.18;maxRy=Math.max(maxRy,Ry);for(let k2=0;k2<4;k2++)html+=`<i class="ring4" style="left:${g.c}px;top:${drop+6*k}px;width:${R*2}px;height:${Ry*2}px;animation-delay:${-(k2*1.4+i*.7)}s"></i>`});
-    html+=`<div class="pool" style="top:${drop}px"></div>`;faqx.style.setProperty('--fl','48px');faqx.style.setProperty('--fr','48px');faqx.style.setProperty('--t4top',(drop+Math.max(260,maxRy*.9+140))+'px')}
+  }else{faqx.style.marginTop='0px';faqx.style.setProperty('--clr','0px');faqx.style.setProperty('--fl','48px');faqx.style.setProperty('--fr','48px');faqx.style.setProperty('--t4top','150px');
+    for(let k=0;k<12;k++){const sz=6+((k*7)%10),x=5+((k*37)%90),y=60+((k*131)%420);html+=`<i class="bub" style="left:${x}%;top:${y}px;width:${sz}px;height:${sz}px;animation-duration:${8+(k%5)}s;animation-delay:${-k*.9}s"></i>`}}
   fx.innerHTML=html;faqx.classList.add('in');placeBalls()}
-function setFaq(v){FV=v;localStorage.setItem('hiwFaq2',v);faqx.classList.toggle('t1',v==='t1');faqx.classList.toggle('t4',v==='t4');$$('#faqSw button').forEach(b=>b.classList.toggle('on',b.dataset.f===v));requestAnimationFrame(()=>requestAnimationFrame(buildFaqFx))}
+function setFaq(v){FV=v;document.body.classList.toggle('ft4',v==='t4');window.ZEND=null;localStorage.setItem('hiwFaq2',v);faqx.classList.toggle('t1',v==='t1');faqx.classList.toggle('t4',v==='t4');$$('#faqSw button').forEach(b=>b.classList.toggle('on',b.dataset.f===v));requestAnimationFrame(()=>requestAnimationFrame(buildFaqFx))}
 $$('#faqSw button').forEach(b=>b.onclick=()=>setFaq(b.dataset.f));
 document.addEventListener('faq:resize',placeBalls);
 addEventListener('resize',()=>{clearTimeout(buildFaqFx._t);buildFaqFx._t=setTimeout(buildFaqFx,250)});
