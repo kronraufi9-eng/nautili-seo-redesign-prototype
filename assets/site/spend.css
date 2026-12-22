@@ -147,3 +147,4 @@ button.mb{cursor:pointer}button.mb:hover{box-shadow:inset 0 0 0 1.2px rgba(47,95
   .hb .pipe1,.hb .rq0{opacity:calc(1 - var(--c,1))}
 }
 @media (max-width:760px){.hb .sh{padding-top:66px}.hb .sh-c{padding-top:26px}.hb .sh-c .note{display:none}.big-l .a{font-size:6.6px}.big-l .b{font-size:9.6px}#spSw{left:50%;transform:translateX(-50%);white-space:nowrap;bottom:12px}}
+.sp .cta h2{margin:0 auto;font-size:clamp(36px,4.5vw,64px)}
