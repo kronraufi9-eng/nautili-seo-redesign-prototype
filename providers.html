@@ -8,8 +8,8 @@
 <meta name="description" content="56 AI model providers behind one Nautili endpoint: model makers, clouds and open-weight hosts. Use Nautili-issued credentials or bring your own key.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Chivo+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/site/nav.css?r=6">
-<link rel="stylesheet" href="assets/site/catalog.css?r=9">
+<link rel="stylesheet" href="assets/site/nav.css?r=7">
+<link rel="stylesheet" href="assets/site/catalog.css?r=10">
 <link rel="stylesheet" href="assets/site/faq.css?r=1">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Providers"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between Managed and BYOK?", "acceptedAnswer": {"@type": "Answer", "text": "Managed uses Nautili-issued credentials, so there is nothing to set up with the provider. BYOK registers your own provider key, and requests go to the provider under your account."}}, {"@type": "Question", "name": "Which provider is cheapest for a model?", "acceptedAnswer": {"@type": "Answer", "text": "Each model page lists every provider that serves it with its price per 1M tokens, cheapest first. Routing profiles can send each request to the cheapest one that passes your rules."}}, {"@type": "Question", "name": "What happens if a provider is down?", "acceptedAnswer": {"@type": "Answer", "text": "Nautili falls back to the next provider your routing profile allows, so requests keep working."}}, {"@type": "Question", "name": "Can I limit which providers my team uses?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Model access rules decide which providers and regions each team can use, and run before the request is sent."}}]}]}</script>
 </head>
@@ -28,12 +28,12 @@
  <div class="glass pc">
   <div class="pc-h"><span class="lab">Models served · top 6</span><span class="chip">1 dot = 1 model</span></div>
   <div class="served">
-  <div class="sv"><span class="p"><img class="logo" src="assets/providers/google-cloud.svg" alt="">Google</span><span class="dd"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>17</b></div>
-  <div class="sv"><span class="p"><img class="logo" src="assets/providers/amazon-bedrock.png" alt="">Amazon Bedrock</span><span class="dd"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>17</b></div>
-  <div class="sv hi"><span class="p"><img class="logo" src="assets/providers/anthropic-m.svg" alt="">Anthropic</span><span class="dd"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>14</b></div>
-  <div class="sv"><span class="p"><img class="logo" src="assets/providers/azure.png" alt="">Azure</span><span class="dd"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>13</b></div>
-  <div class="sv"><span class="p"><img class="logo" src="assets/providers/anthropic-m.svg" alt="">Claude Platform on AWS</span><span class="dd"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>9</b></div>
-  <div class="sv"><span class="p"><img class="logo" src="assets/providers/deepinfra.png" alt="">DeepInfra</span><span class="dd"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>7</b></div>
+  <a class="sv" href="provider-google-cloud.html"><span class="p"><img class="logo" src="assets/providers/google-cloud.svg" alt="">Google</span><span class="dd"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>17</b></a>
+  <a class="sv" href="provider-amazon-bedrock.html"><span class="p"><img class="logo" src="assets/providers/amazon-bedrock.png" alt="">Amazon Bedrock</span><span class="dd"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>17</b></a>
+  <a class="sv hi" href="provider-anthropic.html"><span class="p"><img class="logo" src="assets/providers/anthropic-m.svg" alt="">Anthropic</span><span class="dd"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>14</b></a>
+  <a class="sv" href="provider-azure.html"><span class="p"><img class="logo" src="assets/providers/azure.png" alt="">Azure</span><span class="dd"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>13</b></a>
+  <a class="sv" href="provider-claude-platform-aws.html"><span class="p"><img class="logo" src="assets/providers/anthropic-m.svg" alt="">Claude Platform on AWS</span><span class="dd"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>9</b></a>
+  <a class="sv" href="provider-deepinfra.html"><span class="p"><img class="logo" src="assets/providers/deepinfra.png" alt="">DeepInfra</span><span class="dd"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>7</b></a>
   </div>
   <p class="cap-s">Anthropic is highlighted: it makes its models and serves them too.</p>
  </div>

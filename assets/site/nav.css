@@ -50,7 +50,7 @@
 #msheet .nv-chm{margin-bottom:12px}#msheet .btn{width:100%;height:48px;margin-top:8px}
 .nv-chm h5{margin:0}.nv-chm p{margin:0}
 @media (max-width:980px){#nav,#cap .si,#cap .btn-s{display:none}#mbtn{display:block}.nv-menu{display:none}}
-@media (max-width:700px){#cap{height:52px;top:10px;padding-left:18px}#cap .lg img{height:22px}}
+@media (max-width:700px){#cap{height:54px;top:10px;padding:0 7px 0 18px;justify-content:space-between}#cap .lg img{height:22px}#cap .r{gap:8px}#cap .btn-p{height:38px;padding:0 15px;font-size:13.5px}#mbtn{width:38px;height:38px}#mbtn i{width:15px}}
 
 /* golden-ratio loader (pages without their own) */
 #intro{position:fixed;inset:0;z-index:100;background:#F7F9FA;transition:opacity .8s var(--ease),visibility 0s linear .8s}
