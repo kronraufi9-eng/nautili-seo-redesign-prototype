@@ -11,14 +11,14 @@
 <link rel="stylesheet" href="assets/site/nav.css?r=7">
 <link rel="stylesheet" href="assets/site/catalog.css?r=10">
 <link rel="stylesheet" href="assets/site/faq.css?r=1">
-<link rel="stylesheet" href="assets/site/spend.css?r=11">
+<link rel="stylesheet" href="assets/site/spend.css?r=14">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Nautili", "item": "https://nautili.ai/"}, {"@type": "ListItem", "position": 2, "name": "Spend attribution"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How does Nautili know who sent a request?", "acceptedAnswer": {"@type": "Answer", "text": "Each request carries a key or an identity from your editor, agent or app. Nautili reads it at the gateway and puts the person, team, project and tool on the request before it goes anywhere."}}, {"@type": "Question", "name": "Which tools does it work with?", "acceptedAnswer": {"@type": "Answer", "text": "Claude Code, Cursor, Codex and any app or agent that speaks the OpenAI-compatible API. Point it at your gateway URL and key."}}, {"@type": "Question", "name": "Can I see spend by model and by tool?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The same requests roll up by person, team, project, model and tool, so every view adds up to the same total."}}, {"@type": "Question", "name": "Does it work for agents and services, not only people?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Give an agent or a service its own key and it shows up by name, next to the people."}}, {"@type": "Question", "name": "Can finance get the numbers?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Export a CSV or pull them over the API, split by cost centre."}}]}]}</script>
 </head>
 <body>
 <script src="assets/site/nav.js?r=8" data-nav="product"></script>
 <main class="sp">
 
-<script>(function(){var q=new URLSearchParams(location.search).get("hero"),m=q||localStorage.getItem("spHero")||"a";if(m==="b"&&!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("hb")})()</script>
+<script>(function(){var q=new URLSearchParams(location.search).get("hero"),m=q||localStorage.getItem("spHero")||"a";if((m==="b"||m==="c")&&!matchMedia("(prefers-reduced-motion:reduce)").matches){document.documentElement.classList.add("hb");if(m==="c")document.documentElement.classList.add("hc")}})()</script>
 <div class="hwrap">
 <section class="wrap sh">
  <div class="sh-c">
@@ -58,9 +58,10 @@
 <rect class="gl" width="72" height="440" rx="36" fill="url(#gl)" stroke="#8FB4CC" stroke-width="1.2"/>
 <g clip-path="url(#in)"><g class="lv" style="--h:98px;animation-delay:0.60s"><rect x="6" y="348.1" width="60" height="85.9" fill="url(#wt)"/><ellipse class="sf" cx="36" cy="348.1" rx="30" ry="5" fill="#DDECF6" stroke="#fff" stroke-width="1.2"/><g fill="#fff" fill-opacity=".35" stroke="#fff" stroke-opacity=".9"><circle class="bb" cx="14" cy="427" r="2" style="--up:-39px;animation-delay:-3.5s"/><circle class="bb" cx="31" cy="415" r="3" style="--up:-39px;animation-delay:-4.8s"/><circle class="bb" cx="50" cy="400" r="4" style="--up:-39px;animation-delay:-6.1s"/><circle class="bb" cx="21" cy="391" r="2.5" style="--up:-39px;animation-delay:-7.4s"/></g></g></g>
 <rect class="gt" x="13" y="30" width="5" height="380" rx="2.5" fill="#fff" opacity=".75"/><g class="tk" stroke="#9CBDD3"><path d="M58 113H68"/><path d="M58 220H68"/><path d="M58 327H68"/></g><path class="bl" d="M-10 241.4H82" stroke="#2F5F7E" stroke-width="1.5" stroke-dasharray="4 3"/><g class="onlyb"><rect x="21" y="-17" width="30" height="8" rx="3.5" fill="url(#cp)" stroke="#7E9DB6" stroke-width=".7"/><rect x="13" y="-10" width="46" height="18" rx="5" fill="url(#cp)" stroke="#7E9DB6" stroke-width=".7"/><g stroke="#4F7C9B" stroke-opacity=".28" stroke-width=".8" stroke-linecap="round"><path d="M18 -6V4"/><path d="M22 -6V4"/><path d="M26 -6V4"/><path d="M30 -6V4"/><path d="M34 -6V4"/><path d="M38 -6V4"/><path d="M42 -6V4"/><path d="M46 -6V4"/><path d="M50 -6V4"/><path d="M54 -6V4"/></g><rect x="8.5" y="6.5" width="55" height="7" rx="3.5" fill="url(#cp)" stroke="#7E9DB6" stroke-width=".7"/><path d="M13 9H40" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".9"/></g></g><g class="onlyb big-l"><text x="850" y="257.2" class="a">Budget</text><text x="850" y="265.7" class="b">$13,600</text><text x="850" y="294.2" class="a">Platform, so far</text><text x="850" y="303.2" class="b">$12,480</text></g></g></svg><div class="tl-r"><div style="left:8.86%"><b>Platform</b><span data-v="12480">$12,480</span></div><div style="left:25.32%"><b>CX</b><span data-v="11050">$11,050</span></div><div style="left:41.77%"><b>Growth</b><span data-v="9120">$9,120</span></div><div style="left:58.23%"><b>Data</b><span data-v="7640">$7,640</span></div><div style="left:74.68%"><b>Infra</b><span data-v="4710">$4,710</span></div><div style="left:91.14%"><b>Sales</b><span data-v="3210">$3,210</span></div></div><p class="mono tl-n">DECEMBER 1–22 · WATER = SPEND · DASH = BUDGET</p><i class="bbl drip" style="left:8.9%;--s:16px;--d:6.2s;--w:1s"></i><i class="bbl drip" style="left:25.3%;--s:10px;--d:5.4s;--w:3.2s"></i><i class="bbl drip" style="left:41.8%;--s:11px;--d:6.8s;--w:2s"></i><i class="bbl drip" style="left:58.2%;--s:18px;--d:5.9s;--w:0.4s"></i><i class="bbl drip" style="left:74.7%;--s:9px;--d:6.4s;--w:4s"></i><i class="bbl drip" style="left:91.1%;--s:10px;--d:7s;--w:2.7s"></i><div class="ttip" role="status"></div></div>
+ <div class="inn" aria-hidden="true"><div class="in-w"></div><div class="in-f"></div><div class="in-c"><h2>Inside Platform.<br><span>$12,480 so far.</span></h2><p class="p">The water is made of requests, and every request has a name on it. The more someone spends, the bigger their bubble.</p></div><div class="in-b"></div></div>
 </section>
 </div>
-<div id="spSw" role="group" aria-label="Hero version"><span>Hero</span><button type="button" data-h="a">A · All teams</button><button type="button" data-h="b">B · One vial</button></div>
+<div id="spSw" role="group" aria-label="Hero version"><span>Hero</span><button type="button" data-h="a">A · All teams</button><button type="button" data-h="b">B · Vial breaks</button><button type="button" data-h="c">C · Dive in</button></div>
 
 <section class="wrap pools" id="pools">
  <div class="pools-c">
@@ -116,7 +117,7 @@
 </footer>
 <script src="assets/site/catalog.js?r=4"></script>
 <script src="assets/site/faq.js?r=1"></script>
-<script src="assets/site/spend.js?r=8"></script>
-<script src="assets/site/spend-hero.js?r=3"></script>
+<script src="assets/site/spend.js?r=9"></script>
+<script src="assets/site/spend-hero.js?r=6"></script>
 </body>
 </html>
