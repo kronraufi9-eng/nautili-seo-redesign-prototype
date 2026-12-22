@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Llama 3.1 8B Instruct API Pricing: from Free / Free per 1M tokens | Nautili</title>
+<meta name="description" content="Llama 3.1 8B Instruct API pricing: from Free input and Free output per 1M tokens, 131K context. Compare 3 providers and call it through one Nautili endpoint.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Chivo+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site/nav.css?r=6">
+<link rel="stylesheet" href="assets/site/catalog.css?r=9">
+<link rel="stylesheet" href="assets/site/faq.css?r=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Models", "item": "https://nautili.ai/models"}, {"@type": "ListItem", "position": 2, "name": "Meta", "item": "https://nautili.ai/providers/meta"}, {"@type": "ListItem", "position": 3, "name": "Llama 3.1 8B Instruct"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does Llama 3.1 8B Instruct cost?", "acceptedAnswer": {"@type": "Answer", "text": "Llama 3.1 8B Instruct is free to call at Cloudflare. Other providers charge their own list price, shown under Pricing."}}, {"@type": "Question", "name": "Which providers serve Llama 3.1 8B Instruct?", "acceptedAnswer": {"@type": "Answer", "text": "3 providers serve it: Cloudflare, DeepInfra and Together. The cheapest is Cloudflare at Free in and Free out per 1M tokens."}}, {"@type": "Question", "name": "What is the context window of Llama 3.1 8B Instruct?", "acceptedAnswer": {"@type": "Answer", "text": "131K tokens, with up to 16K output tokens per request."}}, {"@type": "Question", "name": "What can Llama 3.1 8B Instruct do?", "acceptedAnswer": {"@type": "Answer", "text": "It accepts text and returns text. Its weights are open, so several providers can host it."}}, {"@type": "Question", "name": "How do I call Llama 3.1 8B Instruct through Nautili?", "acceptedAnswer": {"@type": "Answer", "text": "Point your SDK at your Nautili gateway URL and use the model name meta-llama/llama-3.1-8b-instruct. Nautili records the cost of each request and routes it to the provider your routing profile picks."}}]}]}</script>
+</head>
+<body>
+<script src="assets/site/nav.js?r=6" data-nav="resources"></script>
+<main>
+
+<section class="wrap hero">
+ <div>
+  <nav class="crumb" aria-label="Breadcrumb"><a href="models.html">Models</a><span>/</span><a href="provider-meta.html">Meta</a><span>/</span><span>Llama 3.1 8B Instruct</span></nav>
+  <a class="maker" href="provider-meta.html"><img class="logo" src="assets/providers/meta.svg" alt="">Meta</a>
+  <h1 class="h1">Llama 3.1 8B Instruct</h1>
+  <p class="lead">An open-weight model from Meta with a 131K-token context window and up to 16K output tokens per request. Served by 3 providers, and you call any of them through one Nautili endpoint.</p>
+  <div class="ctas"><a class="btn btn-p" href="#">Try it free</a><a class="btn btn-s" href="#">Read the docs</a></div>
+  <div class="mid">meta-llama/llama-3.1-8b-instruct<button type="button" aria-label="Copy model ID" data-copy="meta-llama/llama-3.1-8b-instruct"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" stroke-linecap="round"/></svg></button></div>
+  <p class="note">Prices are provider list prices. Nautili plan fees are separate.</p>
+ </div>
+ <div class="glass pc">
+  <div class="pc-h"><span class="lab">API pricing · per 1M tokens</span><span class="chip">Cheapest at Cloudflare</span></div>
+  <div class="prices"><div><span>Input from</span><b>Free</b></div><div><span>Output from</span><b>Free</b></div><div><span>Cached input</span><b>—</b></div></div>
+  <div class="hr"></div>
+  <span class="lab">Where it sits among 500+ models</span>
+  <div class="strip"><div class="strip-h"><span>Output price per 1M</span><b>Free · free</b></div><div class="dots" data-pos="1.5" data-label="Llama 3.1 8B Instruct output price"></div><div class="ticks"><span>$0</span><span>$1</span><span>$5</span><span>$20</span><span>$75+</span></div></div>
+  <div class="strip"><div class="strip-h"><span>Context window</span><b>131K tokens · top 60%</b></div><div class="dots" data-pos="25.8" data-label="Llama 3.1 8B Instruct context window"></div><div class="ticks"><span>8K</span><span>128K</span><span>256K</span><span>1M</span><span>2M</span></div></div>
+  <p class="cap-s">Each dot is one model on Nautili. The bubble is this one.</p>
+ </div>
+</section>
+
+<section class="wrap glance">
+ <div class="glass spec"><div><span class="lab">Context window</span><b>131K tokens</b></div><div><span class="lab">Max output</span><b>16K tokens</b></div><div><span class="lab">Input</span><b>Text</b></div><div><span class="lab">Output</span><b>Text</b></div><div><span class="lab">Providers</span><b>3</b></div></div>
+ <div class="caps">Supports <span class="chip">Open weights</span></div>
+</section>
+
+<section class="wrap two">
+ <div><h2 class="h2">Overview</h2></div>
+ <p class="body">Llama 3.1 8B Instruct is an open-weight model from Meta with a 131K-token context window and up to 16K output tokens per request. It costs from Free per 1M input tokens and from Free per 1M output tokens at the cheapest provider. All prices are provider list prices and do not include Nautili plan fees. 3 providers serve it: Cloudflare, DeepInfra and Together. It accepts text and returns text.</p>
+</section>
+
+<section class="wrap two" id="pricing">
+ <div><h2 class="h2">3 providers, from Free output.</h2><p class="sub">Nautili sends each request to the provider your routing profile picks, cheapest first if you like, and falls back to the next one if it is down.</p></div>
+ <div class="glass tbl">
+  <div class="tr th"><span class="lab">Provider</span><span class="lab">Input</span><span class="lab">Output</span><span class="lab">Cached input</span><span></span></div>
+  <div class="tr"><span class="p"><img class="logo" src="assets/providers/cloudflare.svg" alt="">Cloudflare</span><span class="c">Free</span><span class="c">Free</span><span class="c">—</span><span class="mc">Free in · Free out</span><a class="lnk" href="provider-cloudflare.html">View</a></div>
+  <div class="tr"><span class="p"><img class="logo" src="assets/providers/deepinfra.png" alt="">DeepInfra</span><span class="c">$0.02</span><span class="c">$0.05</span><span class="c">—</span><span class="mc">$0.02 in · $0.05 out</span><a class="lnk" href="provider-deepinfra.html">View</a></div>
+  <div class="tr"><span class="p"><img class="logo" src="assets/providers/together.png" alt="">Together</span><span class="c">$0.18</span><span class="c">$0.18</span><span class="c">—</span><span class="mc">$0.18 in · $0.18 out</span><a class="lnk" href="provider-together.html">View</a></div>
+  <p class="tfoot">Per 1M tokens. Some tiers cost more. All prices are provider list prices and do not include Nautili plan fees.</p>
+ </div>
+</section>
+
+<section class="wrap two">
+ <div><h2 class="h2">Call it through Nautili.</h2><p class="sub">Keep the SDK you use. Change the base URL, keep the model name. Nautili records the cost of each request and who sent it.</p>
+  <div class="side-links"><a class="lnk" href="#">Attribute spend to a person, team or project</a><a class="lnk" href="#">Routing profiles</a><a class="lnk" href="how-it-works.html">How a request moves through Nautili</a></div></div>
+ <div>
+  <div class="glass code">
+   <div class="code-bar"><div class="tabs"><button type="button" class="on">Python</button><button type="button">TypeScript</button><button type="button">cURL</button></div><button class="copy" type="button" aria-label="Copy code" data-copy=""><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" stroke-linecap="round"/></svg></button></div>
+<pre><span>from openai import OpenAI</span><span> </span><span>client = OpenAI(</span><span class="hl">    base_url="https://your-nautili-gateway/v1",</span><span>    api_key=NAUTILI_KEY,</span><span>)</span><span> </span><span>client.chat.completions.create(</span><span class="hl">    model="meta-llama/llama-3.1-8b-instruct",</span><span>    messages=[{"role": "user", "content": "Hello"}],</span><span>)</span></pre>
+<pre hidden><span>import OpenAI from "openai";</span><span> </span><span>const client = new OpenAI({</span><span class="hl">  baseURL: "https://your-nautili-gateway/v1",</span><span>  apiKey: process.env.NAUTILI_KEY,</span><span>});</span><span> </span><span>await client.chat.completions.create({</span><span class="hl">  model: "meta-llama/llama-3.1-8b-instruct",</span><span>  messages: [{ role: "user", content: "Hello" }],</span><span>});</span></pre>
+<pre hidden><span>curl https://your-nautili-gateway/v1/chat/completions \</span><span>  -H "Authorization: Bearer $NAUTILI_KEY" \</span><span>  -H "Content-Type: application/json" \</span><span class="hl">  -d '{"model": "meta-llama/llama-3.1-8b-instruct",</span><span>       "messages": [{"role": "user", "content": "Hello"}]}'</span></pre>
+  </div>
+  <div class="ctas under"><a class="btn btn-p" href="#">View integrations</a><a class="btn btn-s" href="#">Read the docs</a></div>
+ </div>
+</section>
+
+<section class="wrap" style="padding-top:72px;padding-bottom:72px">
+ <div class="rel-h"><div><h2 class="h2">Related models</h2><p class="sub" style="max-width:none">Other models from Meta.</p></div><p class="rule">Similar price: input and output each between half and double<br>this model's price, with at least half its context.</p></div>
+ <div class="grp"><span class="lab">More from Meta</span>
+  <div class="cards">
+   <a class="glass card" href="model-llama-3-3-70b-instruct.html" style="--tint:#0467DF"><div class="card-t"><span class="card-m"><img class="logo" src="assets/providers/meta.svg" alt="">Meta</span></div><h3>Llama 3.3 70B Instruct</h3><div class="pr">from $0.10 / $0.32 <small>per 1M in / out</small></div><div class="card-b"><span>131K context</span><span class="lnk">View model</span></div></a>
+   <a class="glass card" href="model-llama-4-maverick.html" style="--tint:#0467DF"><div class="card-t"><span class="card-m"><img class="logo" src="assets/providers/meta.svg" alt="">Meta</span></div><h3>Llama 4 Maverick</h3><div class="pr">from $0.35 / $1.00 <small>per 1M in / out</small></div><div class="card-b"><span>524K context</span><span class="lnk">View model</span></div></a>
+  </div></div>
+</section>
+
+<div class="wrap" style="padding-top:72px;padding-bottom:72px"><section class="nfaq "><div class="fg"><div><h2>Questions about<br><span>Llama 3.1 8B Instruct.</span></h2><p class="fd">More in the <a href="#">docs</a> or on the <a href="provider-meta.html">Meta page</a>.</p></div><div class="fl"><div class="qa open"><button type="button" aria-expanded="true"><span>How much does Llama 3.1 8B Instruct cost?</span><i class="pm"></i></button><div class="a"><div><p>Llama 3.1 8B Instruct is free to call at Cloudflare. Other providers charge their own list price, shown under Pricing.</p></div></div></div><div class="qa"><button type="button" aria-expanded="false"><span>Which providers serve Llama 3.1 8B Instruct?</span><i class="pm"></i></button><div class="a"><div><p>3 providers serve it: Cloudflare, DeepInfra and Together. The cheapest is Cloudflare at Free in and Free out per 1M tokens.</p></div></div></div><div class="qa"><button type="button" aria-expanded="false"><span>What is the context window of Llama 3.1 8B Instruct?</span><i class="pm"></i></button><div class="a"><div><p>131K tokens, with up to 16K output tokens per request.</p></div></div></div><div class="qa"><button type="button" aria-expanded="false"><span>What can Llama 3.1 8B Instruct do?</span><i class="pm"></i></button><div class="a"><div><p>It accepts text and returns text. Its weights are open, so several providers can host it.</p></div></div></div><div class="qa"><button type="button" aria-expanded="false"><span>How do I call Llama 3.1 8B Instruct through Nautili?</span><i class="pm"></i></button><div class="a"><div><p>Point your SDK at your Nautili gateway URL and use the model name meta-llama/llama-3.1-8b-instruct. Nautili records the cost of each request and routes it to the provider your routing profile picks.</p></div></div></div></div></div></section></div>
+
+<section class="cta">
+ <h2>Call Llama 3.1 8B Instruct through one endpoint.</h2>
+ <p>Start on the shared gateway with free credit, or bring your own Meta key.</p>
+ <div class="burl"><div>base_url = "https://your-nautili-gateway/v1"<button type="button" data-copy='base_url = "https://your-nautili-gateway/v1"'>Copy</button></div></div>
+ <div class="ctas"><a class="btn btn-p" href="#">Try it free</a><a class="btn btn-s" href="#">Book a demo</a></div>
+ <small>Change a base URL and a key. Free starter credit, no card.</small>
+</section>
+</main>
+
+<footer class="gfoot">
+ <div class="gf">
+  <div class="gf-a ch dark1"><img src="assets/nautili.svg" alt="nautili" width="93" height="28" style="filter:brightness(0) invert(1)"><p class="gf-tag">The AI gateway for knowing, controlling and cutting AI spend.</p><p class="gf-small">Built by DevZero · © 2026 Nautili</p></div>
+  <div class="gf-b ch pearl"><h5>Product</h5><a href="how-it-works.html">How it works</a><a href="#">Spend attribution</a><a href="#">Budgets and access</a><a href="#">Trials and routing</a><a href="#">Nautili Harness</a><a href="#">Security</a><a href="index.html#pricing">Pricing</a></div>
+  <div class="gf-c ch lilac"><h5>Solutions</h5><a href="#">Engineering leaders</a><a href="#">Platform teams</a><a href="#">AI product teams</a><a href="#">Claude Code for teams</a><a href="#">Cursor for teams</a><a href="#">Codex for teams</a></div>
+  <div class="gf-d ch mint"><h5>Resources</h5><div class="gf-cols"><a href="#">Docs</a><a href="#">Guides</a><a href="#">Blog</a><a href="#">Compare gateways</a><a href="models.html">Models</a><a href="providers.html">Providers</a><a href="#">About</a><a href="#">Careers</a></div></div>
+  <a class="gf-e ch dark2" href="#"><h5>Get started</h5><span>Point one URL at Nautili.</span><em>Try it free →</em></a>
+  <svg class="gf-spiral" viewBox="0 0 1280 560" preserveAspectRatio="none"><path d="M0 560 A560 560 0 0 1 560 0"/></svg>
+ </div>
+ <div class="gf-bot"><span>© 2026 Nautili</span><div><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Manage cookies</a></div></div>
+</footer>
+<script src="assets/site/catalog.js?r=4"></script>
+<script src="assets/site/faq.js?r=1"></script>
+<script src="assets/site/index.js?r=3"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Fireworks models on Nautili: API pricing per 1M tokens | Nautili</title>
+<meta name="description" content="Use 3 Fireworks models through one Nautili endpoint. Compare prices per 1M tokens and context windows, and see which other providers serve them.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Chivo+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site/nav.css?r=6">
+<link rel="stylesheet" href="assets/site/catalog.css?r=9">
+<link rel="stylesheet" href="assets/site/faq.css?r=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Providers", "item": "https://nautili.ai/providers"}, {"@type": "ListItem", "position": 2, "name": "Fireworks"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many Fireworks models can I use through Nautili?", "acceptedAnswer": {"@type": "Answer", "text": "3 models, listed under Models above. Each has its own page with prices per 1M tokens and context window."}}, {"@type": "Question", "name": "What is the cheapest Fireworks model?", "acceptedAnswer": {"@type": "Answer", "text": "Llama 4 Maverick, at $0.45 per 1M input tokens and $1.20 per 1M output tokens."}}, {"@type": "Question", "name": "Which Fireworks model has the largest context window?", "acceptedAnswer": {"@type": "Answer", "text": "Llama 4 Maverick, with a 524K-token context window."}}, {"@type": "Question", "name": "How do I use Fireworks models through Nautili?", "acceptedAnswer": {"@type": "Answer", "text": "Point your existing SDK or tool at your Nautili endpoint and key. Use Nautili-issued credentials, or register your own Fireworks key."}}]}]}</script>
+</head>
+<body>
+<script src="assets/site/nav.js?r=6" data-nav="resources"></script>
+<main>
+
+<section class="wrap hero">
+ <div>
+  <nav class="crumb" aria-label="Breadcrumb"><a href="providers.html">Providers</a><span>/</span><span>Fireworks</span></nav>
+  <div class="glass tile"><img class="logo" src="assets/providers/fireworks.png" alt=""></div>
+  <h1 class="h1">Fireworks</h1>
+  <p class="lead">Fast inference platform for open-weight models. Use all 3 through one Nautili endpoint, with the same routing, budgets and logs as every other request.</p>
+  <div class="links"><a class="lnk ext" href="#">Website</a><a class="lnk ext" href="#">Status page</a></div>
+  <div class="ctas" style="margin-top:28px"><a class="btn btn-p" href="#">Try it free</a><a class="btn btn-s" href="#">Read the docs</a></div>
+ </div>
+ <div class="glass pc">
+  <div class="pc-h"><span class="lab">3 models · price against context</span><span class="chip">Per 1M output tokens</span></div>
+  <div class="plot" data-yl='["$75","$20","$5","$1","$0"]' data-xl='[["8K",0],["128K",25],["256K",50],["1M",75]]' data-pts='[]' data-hi='[["Llama 3.3 70B Instruct", 0.243, 0.775], ["DeepSeek V4 Pro", 0.256, 0.621], ["Llama 4 Maverick", 0.631, 0.722]]'></div>
+  <p class="cap-s">Each dot is one Fireworks model on Nautili. Labelled bubbles are the most used.</p>
+ </div>
+</section>
+
+<section class="wrap glance">
+ <div class="glass spec" style="--n:4"><div><span class="lab">Models</span><b>3</b></div><div><span class="lab">Cheapest</span><b>Llama 4 Maverick</b></div><div><span class="lab">Largest context</span><b>524K tokens</b></div><div><span class="lab">Access</span><b>Managed or your own key</b></div></div>
+ <div class="caps">Models from <a class="chip" href="provider-deepseek.html">DeepSeek</a><a class="chip" href="provider-meta.html">Meta</a></div>
+</section>
+
+<section class="wrap" style="padding-top:72px;padding-bottom:72px">
+ <div class="sec-h"><div><h2 class="h2">3 Fireworks models</h2><p class="sub" style="max-width:none">Each has its own page with prices per 1M tokens and its context window.</p></div>
+  <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A959C" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/></svg><input type="search" placeholder="Search Fireworks models" aria-label="Search Fireworks models" data-filter="#mtbl"></label></div>
+ <div class="glass tbl" id="mtbl">
+  <div class="tr m th"><span class="lab">Model</span><span class="lab">ID</span><span class="lab">Context</span><span class="lab">Input / output per 1M</span><span></span></div>
+  <a class="tr m" href="model-llama-3-3-70b-instruct.html"><span>Llama 3.3 70B Instruct</span><span class="id">meta-llama/llama-3.3-70b-instruct</span><span class="c">131K</span><span class="c">$0.90 / $0.90</span><span class="mc">131K context · $0.90 / $0.90</span><span class="lnk">View model</span></a>
+  <a class="tr m" href="model-deepseek-v4-pro.html"><span>DeepSeek V4 Pro</span><span class="id">deepseek/deepseek-v4-pro</span><span class="c">128K</span><span class="c">$0.65 / $2.30</span><span class="mc">128K context · $0.65 / $2.30</span><span class="lnk">View model</span></a>
+  <a class="tr m" href="model-llama-4-maverick.html"><span>Llama 4 Maverick</span><span class="id">meta-llama/llama-4-maverick</span><span class="c">524K</span><span class="c">$0.45 / $1.20</span><span class="mc">524K context · $0.45 / $1.20</span><span class="lnk">View model</span></a>
+ </div>
+</section>
+
+<section class="wrap two">
+ <div><h2 class="h2">Use Fireworks models through Nautili.</h2><p class="sub">Point your existing SDK or tool at your Nautili endpoint and key. Nautili routes requests to Fireworks within your policies.</p></div>
+ <div class="acc">
+  <div class="glass card"><span class="lab" style="color:var(--ink-2)">Managed</span><p>Use Nautili-issued credentials. Nothing to set up with Fireworks.</p></div>
+  <div class="glass card"><span class="lab" style="color:var(--ink-2)">Bring your own key</span><p>Register your Fireworks key. Requests go straight to Fireworks under your account.</p></div>
+ </div>
+</section>
+
+<section class="wrap" style="padding-top:72px;padding-bottom:72px">
+ <h2 class="h2">Related providers</h2><p class="sub" style="max-width:none">These providers also serve models listed on this page. Compare their rates on each model page.</p>
+ <div class="cards" style="--n:4;margin-top:24px">
+  <a class="glass card pcard" href="provider-deepinfra.html" style="--tint:#6A7CF8"><span class="tl"><img class="logo" src="assets/providers/deepinfra.png" alt=""></span><div><h3>DeepInfra</h3><div class="s">Serves 3 of these models</div></div><div class="card-b"><span class="lnk">View DeepInfra</span></div></a>
+  <a class="glass card pcard" href="provider-together.html" style="--tint:#0F6FFF"><span class="tl"><img class="logo" src="assets/providers/together.png" alt=""></span><div><h3>Together</h3><div class="s">Serves 3 of these models</div></div><div class="card-b"><span class="lnk">View Together</span></div></a>
+  <a class="glass card pcard" href="provider-amazon-bedrock.html" style="--tint:#FF9900"><span class="tl"><img class="logo" src="assets/providers/amazon-bedrock.png" alt=""></span><div><h3>Amazon Bedrock</h3><div class="s">Serves 2 of these models</div></div><div class="card-b"><span class="lnk">View Amazon Bedrock</span></div></a>
+  <a class="glass card pcard" href="provider-azure.html" style="--tint:#0078D4"><span class="tl"><img class="logo" src="assets/providers/azure.png" alt=""></span><div><h3>Azure</h3><div class="s">Serves 1 of these models</div></div><div class="card-b"><span class="lnk">View Azure</span></div></a>
+ </div>
+ <p class="fine">Access method depends on provider and account setup.</p>
+</section>
+
+<div class="wrap" style="padding-top:72px;padding-bottom:72px"><section class="nfaq "><div class="fg"><div><h2>Questions about<br><span>Fireworks on Nautili.</span></h2><p class="fd"><a href="providers.html">Back to all providers</a></p></div><div class="fl"><div class="qa open"><button type="button" aria-expanded="true"><span>How many Fireworks models can I use through Nautili?</span><i class="pm"></i></button><div class="a"><div><p>3 models, listed under Models above. Each has its own page with prices per 1M tokens and context window.</p></div></div></div><div class="qa"><button type="button" aria-expanded="false"><span>What is the cheapest Fireworks model?</span><i class="pm"></i></button><div class="a"><div><p>Llama 4 Maverick, at $0.45 per 1M input tokens and $1.20 per 1M output tokens.</p></div></div></div><div class="qa"><button type="button" aria-expanded="false"><span>Which Fireworks model has the largest context window?</span><i class="pm"></i></button><div class="a"><div><p>Llama 4 Maverick, with a 524K-token context window.</p></div></div></div><div class="qa"><button type="button" aria-expanded="false"><span>How do I use Fireworks models through Nautili?</span><i class="pm"></i></button><div class="a"><div><p>Point your existing SDK or tool at your Nautili endpoint and key. Use Nautili-issued credentials, or register your own Fireworks key.</p></div></div></div></div></div></section></div>
+
+<section class="cta">
+ <h2>Every Fireworks model, one endpoint.</h2>
+ <p>Start on the shared gateway with free credit, or bring your own Fireworks key.</p>
+ <div class="burl"><div>base_url = "https://your-nautili-gateway/v1"<button type="button" data-copy='base_url = "https://your-nautili-gateway/v1"'>Copy</button></div></div>
+ <div class="ctas"><a class="btn btn-p" href="#">Try it free</a><a class="btn btn-s" href="#">Book a demo</a></div>
+ <small>Change a base URL and a key. Free starter credit, no card.</small>
+</section>
+</main>
+
+<footer class="gfoot">
+ <div class="gf">
+  <div class="gf-a ch dark1"><img src="assets/nautili.svg" alt="nautili" width="93" height="28" style="filter:brightness(0) invert(1)"><p class="gf-tag">The AI gateway for knowing, controlling and cutting AI spend.</p><p class="gf-small">Built by DevZero · © 2026 Nautili</p></div>
+  <div class="gf-b ch pearl"><h5>Product</h5><a href="how-it-works.html">How it works</a><a href="#">Spend attribution</a><a href="#">Budgets and access</a><a href="#">Trials and routing</a><a href="#">Nautili Harness</a><a href="#">Security</a><a href="index.html#pricing">Pricing</a></div>
+  <div class="gf-c ch lilac"><h5>Solutions</h5><a href="#">Engineering leaders</a><a href="#">Platform teams</a><a href="#">AI product teams</a><a href="#">Claude Code for teams</a><a href="#">Cursor for teams</a><a href="#">Codex for teams</a></div>
+  <div class="gf-d ch mint"><h5>Resources</h5><div class="gf-cols"><a href="#">Docs</a><a href="#">Guides</a><a href="#">Blog</a><a href="#">Compare gateways</a><a href="models.html">Models</a><a href="providers.html">Providers</a><a href="#">About</a><a href="#">Careers</a></div></div>
+  <a class="gf-e ch dark2" href="#"><h5>Get started</h5><span>Point one URL at Nautili.</span><em>Try it free →</em></a>
+  <svg class="gf-spiral" viewBox="0 0 1280 560" preserveAspectRatio="none"><path d="M0 560 A560 560 0 0 1 560 0"/></svg>
+ </div>
+ <div class="gf-bot"><span>© 2026 Nautili</span><div><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Manage cookies</a></div></div>
+</footer>
+<script src="assets/site/catalog.js?r=4"></script>
+<script src="assets/site/faq.js?r=1"></script>
+<script src="assets/site/index.js?r=3"></script>
+</body>
+</html>

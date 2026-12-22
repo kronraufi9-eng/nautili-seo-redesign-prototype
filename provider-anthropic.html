@@ -4,106 +4,84 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<title>Anthropic models on Nautili: Claude API pricing per 1M tokens | Nautili</title>
-<meta name="description" content="Use all 14 Anthropic Claude models through one Nautili endpoint. Compare prices per 1M tokens and context windows, and see which other providers serve them.">
+<title>Anthropic models on Nautili: API pricing per 1M tokens | Nautili</title>
+<meta name="description" content="Use 14 Anthropic models through one Nautili endpoint. Compare prices per 1M tokens and context windows, and see which other providers serve them.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Chivo+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/site/nav.css?r=5">
-<link rel="stylesheet" href="assets/site/catalog.css?r=8">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[
- {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Providers","item":"https://nautili.ai/providers"},{"@type":"ListItem","position":2,"name":"Anthropic"}]},
- {"@type":"FAQPage","mainEntity":[
-  {"@type":"Question","name":"How many Anthropic models can I use through Nautili?","acceptedAnswer":{"@type":"Answer","text":"14 models, listed under Models above. Each has its own page with prices per 1M tokens and context window."}},
-  {"@type":"Question","name":"What is the cheapest Anthropic model?","acceptedAnswer":{"@type":"Answer","text":"Claude Haiku 5.5, at $0.80 per 1M input tokens and $4.00 per 1M output tokens."}},
-  {"@type":"Question","name":"Which Anthropic model has the largest context window?","acceptedAnswer":{"@type":"Answer","text":"Claude Opus 5.5 and Claude Sonnet 5.5 both have a 1M-token context window."}},
-  {"@type":"Question","name":"How do I use Anthropic models through Nautili?","acceptedAnswer":{"@type":"Answer","text":"Point your existing SDK or tool at your Nautili endpoint and key. Use Nautili-issued credentials, or register your own Anthropic key."}}]}
-]}
-</script>
+<link rel="stylesheet" href="assets/site/nav.css?r=6">
+<link rel="stylesheet" href="assets/site/catalog.css?r=9">
+<link rel="stylesheet" href="assets/site/faq.css?r=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Providers", "item": "https://nautili.ai/providers"}, {"@type": "ListItem", "position": 2, "name": "Anthropic"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many Anthropic models can I use through Nautili?", "acceptedAnswer": {"@type": "Answer", "text": "14 models, listed under Models above. Each has its own page with prices per 1M tokens and context window."}}, {"@type": "Question", "name": "What is the cheapest Anthropic model?", "acceptedAnswer": {"@type": "Answer", "text": "Claude Haiku 5.5, at $0.80 per 1M input tokens and $4.00 per 1M output tokens."}}, {"@type": "Question", "name": "Which Anthropic model has the largest context window?", "acceptedAnswer": {"@type": "Answer", "text": "Claude Sonnet 5.5, with a 1 million-token context window."}}, {"@type": "Question", "name": "How do I use Anthropic models through Nautili?", "acceptedAnswer": {"@type": "Answer", "text": "Point your existing SDK or tool at your Nautili endpoint and key. Use Nautili-issued credentials, or register your own Anthropic key."}}]}]}</script>
 </head>
 <body>
-<script src="assets/site/nav.js?r=5" data-nav="resources"></script>
+<script src="assets/site/nav.js?r=6" data-nav="resources"></script>
 <main>
 
-<!-- hero -->
 <section class="wrap hero">
  <div>
   <nav class="crumb" aria-label="Breadcrumb"><a href="providers.html">Providers</a><span>/</span><span>Anthropic</span></nav>
   <div class="glass tile"><img class="logo" src="assets/providers/anthropic-m.svg" alt=""></div>
   <h1 class="h1">Anthropic</h1>
   <p class="lead">Maker of the Claude models, served from Anthropic's own API. Use all 14 through one Nautili endpoint, with the same routing, budgets and logs as every other request.</p>
-  <div class="links"><a class="lnk ext" href="#">anthropic.com</a><a class="lnk ext" href="#">Status page</a></div>
+  <div class="links"><a class="lnk ext" href="#">Website</a><a class="lnk ext" href="#">Status page</a></div>
   <div class="ctas" style="margin-top:28px"><a class="btn btn-p" href="#">Try it free</a><a class="btn btn-s" href="#">Read the docs</a></div>
  </div>
  <div class="glass pc">
   <div class="pc-h"><span class="lab">14 models · price against context</span><span class="chip">Per 1M output tokens</span></div>
-  <div class="plot" data-pts="[[0.1,0.62],[0.12,0.55],[0.2,0.7],[0.3,0.8],[0.35,0.6],[0.45,0.42],[0.5,0.5],[0.6,0.35],[0.7,0.55],[0.78,0.3],[0.86,0.52]]" data-hi='[["Claude Haiku 5.5",0.62,0.82],["Claude Sonnet 5.5",0.93,0.5],["Claude Opus 5.5",0.93,0.14]]'></div>
+  <div class="plot" data-yl='["$75","$20","$5","$1","$0"]' data-xl='[["8K",0],["128K",25],["256K",50],["1M",75]]' data-pts='[[0.764, 0.375], [0.731, 0.077], [0.416, 0.535], [0.731, 0.302], [0.758, 0.03], [0.748, 0.302], [0.394, 0.03], [0.387, 0.5], [0.411, 0.03], [0.423, 0.302], [0.426, 0.535]]' data-hi='[["Claude Sonnet 5.5", 0.765, 0.375], ["Claude Opus 5.5", 0.756, 0.077], ["Claude Haiku 5.5", 0.426, 0.535]]'></div>
   <p class="cap-s">Each dot is one Anthropic model on Nautili. Labelled bubbles are the most used.</p>
  </div>
 </section>
 
-<!-- at a glance -->
 <section class="wrap glance">
  <div class="glass spec" style="--n:4"><div><span class="lab">Models</span><b>14</b></div><div><span class="lab">Cheapest</span><b>Claude Haiku 5.5</b></div><div><span class="lab">Largest context</span><b>1M tokens</b></div><div><span class="lab">Access</span><b>Managed or your own key</b></div></div>
+ <div class="caps">Models from <a class="chip" href="provider-anthropic.html">Anthropic</a></div>
 </section>
 
-<!-- models -->
 <section class="wrap" style="padding-top:72px;padding-bottom:72px">
  <div class="sec-h"><div><h2 class="h2">14 Anthropic models</h2><p class="sub" style="max-width:none">Each has its own page with prices per 1M tokens and its context window.</p></div>
-  <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A959C" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/></svg><input type="search" placeholder="Search Anthropic models" aria-label="Search Anthropic models"></label></div>
+  <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A959C" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/></svg><input type="search" placeholder="Search Anthropic models" aria-label="Search Anthropic models" data-filter="#mtbl"></label></div>
  <div class="glass tbl" id="mtbl">
   <div class="tr m th"><span class="lab">Model</span><span class="lab">ID</span><span class="lab">Context</span><span class="lab">Input / output per 1M</span><span></span></div>
-  <a class="tr m" href="#"><span>Claude Opus 5.5</span><span class="id">anthropic/claude-opus-5.5</span><span class="c">1M</span><span class="c">$10.00 / $50.00</span><span class="mc">1M context · $10.00 / $50.00</span><span class="lnk">View model</span></a>
   <a class="tr m" href="model-claude-sonnet-5-5.html"><span>Claude Sonnet 5.5</span><span class="id">anthropic/claude-sonnet-5.5</span><span class="c">1M</span><span class="c">$2.00 / $10.00</span><span class="mc">1M context · $2.00 / $10.00</span><span class="lnk">View model</span></a>
-  <a class="tr m" href="#"><span>Claude Haiku 5.5</span><span class="id">anthropic/claude-haiku-5.5</span><span class="c">200K</span><span class="c">$0.80 / $4.00</span><span class="mc">200K context · $0.80 / $4.00</span><span class="lnk">View model</span></a>
-  <a class="tr m" href="#"><span>Claude Sonnet 5</span><span class="id">anthropic/claude-sonnet-5</span><span class="c">1M</span><span class="c">$2.00 / $10.00</span><span class="mc">1M context · $2.00 / $10.00</span><span class="lnk">View model</span></a>
-  <a class="tr m" href="#"><span>Claude Sonnet 4.6</span><span class="id">anthropic/claude-sonnet-4.6</span><span class="c">1M</span><span class="c">$3.00 / $15.00</span><span class="mc">1M context · $3.00 / $15.00</span><span class="lnk">View model</span></a>
-  <a class="tr m" href="#"><span>Claude Sonnet 4.5</span><span class="id">anthropic/claude-sonnet-4.5</span><span class="c">1M</span><span class="c">$3.00 / $15.00</span><span class="mc">1M context · $3.00 / $15.00</span><span class="lnk">View model</span></a>
-  <a class="tr m x" href="#"><span>Claude Opus 5</span><span class="id">anthropic/claude-opus-5</span><span class="c">1M</span><span class="c">$10.00 / $50.00</span><span class="mc">1M context · $10.00 / $50.00</span><span class="lnk">View model</span></a>
-  <a class="tr m x" href="#"><span>Claude Haiku 5</span><span class="id">anthropic/claude-haiku-5</span><span class="c">200K</span><span class="c">$0.80 / $4.00</span><span class="mc">200K context · $0.80 / $4.00</span><span class="lnk">View model</span></a>
-  <a class="tr m x" href="#"><span>Claude Opus 4.6</span><span class="id">anthropic/claude-opus-4.6</span><span class="c">1M</span><span class="c">$15.00 / $75.00</span><span class="mc">1M context · $15.00 / $75.00</span><span class="lnk">View model</span></a>
-  <a class="tr m x" href="#"><span>Claude Opus 4.5</span><span class="id">anthropic/claude-opus-4.5</span><span class="c">200K</span><span class="c">$15.00 / $75.00</span><span class="mc">200K context · $15.00 / $75.00</span><span class="lnk">View model</span></a>
-  <a class="tr m x" href="#"><span>Claude Haiku 4.5</span><span class="id">anthropic/claude-haiku-4.5</span><span class="c">200K</span><span class="c">$1.00 / $5.00</span><span class="mc">200K context · $1.00 / $5.00</span><span class="lnk">View model</span></a>
-  <a class="tr m x" href="#"><span>Claude Opus 4.1</span><span class="id">anthropic/claude-opus-4.1</span><span class="c">200K</span><span class="c">$15.00 / $75.00</span><span class="mc">200K context · $15.00 / $75.00</span><span class="lnk">View model</span></a>
-  <a class="tr m x" href="#"><span>Claude Sonnet 4</span><span class="id">anthropic/claude-sonnet-4</span><span class="c">200K</span><span class="c">$3.00 / $15.00</span><span class="mc">200K context · $3.00 / $15.00</span><span class="lnk">View model</span></a>
-  <a class="tr m x" href="#"><span>Claude Haiku 3.5</span><span class="id">anthropic/claude-3.5-haiku</span><span class="c">200K</span><span class="c">$0.80 / $4.00</span><span class="mc">200K context · $0.80 / $4.00</span><span class="lnk">View model</span></a>
+  <a class="tr m" href="model-claude-opus-5-5.html"><span>Claude Opus 5.5</span><span class="id">anthropic/claude-opus-5.5</span><span class="c">1M</span><span class="c">$10.00 / $50.00</span><span class="mc">1M context · $10.00 / $50.00</span><span class="lnk">View model</span></a>
+  <a class="tr m" href="model-claude-haiku-5-5.html"><span>Claude Haiku 5.5</span><span class="id">anthropic/claude-haiku-5.5</span><span class="c">200K</span><span class="c">$0.80 / $4.00</span><span class="mc">200K context · $0.80 / $4.00</span><span class="lnk">View model</span></a>
+  <a class="tr m" href="model-claude-sonnet-5.html"><span>Claude Sonnet 5</span><span class="id">anthropic/claude-sonnet-5</span><span class="c">1M</span><span class="c">$2.00 / $10.00</span><span class="mc">1M context · $2.00 / $10.00</span><span class="lnk">View model</span></a>
+  <a class="tr m" href="model-claude-opus-5.html"><span>Claude Opus 5</span><span class="id">anthropic/claude-opus-5</span><span class="c">1M</span><span class="c">$10.00 / $50.00</span><span class="mc">1M context · $10.00 / $50.00</span><span class="lnk">View model</span></a>
+  <a class="tr m" href="model-claude-haiku-5.html"><span>Claude Haiku 5</span><span class="id">anthropic/claude-haiku-5</span><span class="c">200K</span><span class="c">$0.80 / $4.00</span><span class="mc">200K context · $0.80 / $4.00</span><span class="lnk">View model</span></a>
+  <a class="tr m xr" href="model-claude-sonnet-4-6.html"><span>Claude Sonnet 4.6</span><span class="id">anthropic/claude-sonnet-4.6</span><span class="c">1M</span><span class="c">$3.00 / $15.00</span><span class="mc">1M context · $3.00 / $15.00</span><span class="lnk">View model</span></a>
+  <a class="tr m xr" href="model-claude-opus-4-6.html"><span>Claude Opus 4.6</span><span class="id">anthropic/claude-opus-4.6</span><span class="c">1M</span><span class="c">$15.00 / $75.00</span><span class="mc">1M context · $15.00 / $75.00</span><span class="lnk">View model</span></a>
+  <a class="tr m xr" href="model-claude-sonnet-4-5.html"><span>Claude Sonnet 4.5</span><span class="id">anthropic/claude-sonnet-4.5</span><span class="c">1M</span><span class="c">$3.00 / $15.00</span><span class="mc">1M context · $3.00 / $15.00</span><span class="lnk">View model</span></a>
+  <a class="tr m xr" href="model-claude-opus-4-5.html"><span>Claude Opus 4.5</span><span class="id">anthropic/claude-opus-4.5</span><span class="c">200K</span><span class="c">$15.00 / $75.00</span><span class="mc">200K context · $15.00 / $75.00</span><span class="lnk">View model</span></a>
+  <a class="tr m xr" href="model-claude-haiku-4-5.html"><span>Claude Haiku 4.5</span><span class="id">anthropic/claude-haiku-4.5</span><span class="c">200K</span><span class="c">$1.00 / $5.00</span><span class="mc">200K context · $1.00 / $5.00</span><span class="lnk">View model</span></a>
+  <a class="tr m xr" href="model-claude-opus-4-1.html"><span>Claude Opus 4.1</span><span class="id">anthropic/claude-opus-4.1</span><span class="c">200K</span><span class="c">$15.00 / $75.00</span><span class="mc">200K context · $15.00 / $75.00</span><span class="lnk">View model</span></a>
+  <a class="tr m xr" href="model-claude-sonnet-4.html"><span>Claude Sonnet 4</span><span class="id">anthropic/claude-sonnet-4</span><span class="c">200K</span><span class="c">$3.00 / $15.00</span><span class="mc">200K context · $3.00 / $15.00</span><span class="lnk">View model</span></a>
+  <a class="tr m xr" href="model-claude-3-5-haiku.html"><span>Claude 3.5 Haiku</span><span class="id">anthropic/claude-3.5-haiku</span><span class="c">200K</span><span class="c">$0.80 / $4.00</span><span class="mc">200K context · $0.80 / $4.00</span><span class="lnk">View model</span></a>
   <div class="more"><a class="lnk" href="#" data-more="Show all 14 models" data-less="Show fewer">Show all 14 models</a></div>
  </div>
 </section>
 
-<!-- integration -->
 <section class="wrap two">
- <div><h2 class="h2">Use Anthropic models through Nautili.</h2><p class="sub">Point your existing SDK or tool at your Nautili endpoint and key. Nautili routes requests to Anthropic models within your policies.</p></div>
+ <div><h2 class="h2">Use Anthropic models through Nautili.</h2><p class="sub">Point your existing SDK or tool at your Nautili endpoint and key. Nautili routes requests to Anthropic within your policies.</p></div>
  <div class="acc">
   <div class="glass card"><span class="lab" style="color:var(--ink-2)">Managed</span><p>Use Nautili-issued credentials. Nothing to set up with Anthropic.</p></div>
   <div class="glass card"><span class="lab" style="color:var(--ink-2)">Bring your own key</span><p>Register your Anthropic key. Requests go straight to Anthropic under your account.</p></div>
  </div>
 </section>
 
-<!-- related providers (SEO part 2) -->
 <section class="wrap" style="padding-top:72px;padding-bottom:72px">
  <h2 class="h2">Related providers</h2><p class="sub" style="max-width:none">These providers also serve models listed on this page. Compare their rates on each model page.</p>
  <div class="cards" style="--n:4;margin-top:24px">
-  <a class="glass card pcard" href="#" style="--tint:#FF9900"><span class="tl"><img class="logo" src="assets/providers/amazon-bedrock.png" alt=""></span><div><h3>Amazon Bedrock</h3><div class="s">Serves 9 of these models</div></div><div class="card-b"><span class="lnk">View Amazon Bedrock</span></div></a>
-  <a class="glass card pcard" href="#" style="--tint:#0078D4"><span class="tl"><img class="logo" src="assets/providers/azure.png" alt=""></span><div><h3>Azure</h3><div class="s">Serves 6 of these models</div></div><div class="card-b"><span class="lnk">View Azure</span></div></a>
-  <a class="glass card pcard" href="#" style="--tint:#4285F4"><span class="tl"><img class="logo" src="assets/providers/google-cloud.svg" alt=""></span><div><h3>Google</h3><div class="s">Serves 8 of these models</div></div><div class="card-b"><span class="lnk">View Google</span></div></a>
-  <a class="glass card pcard" href="#" style="--tint:#D97757"><span class="tl"><img class="logo" src="assets/providers/anthropic-m.svg" alt=""></span><div><h3>Claude Platform on AWS</h3><div class="s">Serves 12 of these models</div></div><div class="card-b"><span class="lnk">View Claude Platform on AWS</span></div></a>
+  <a class="glass card pcard" href="provider-amazon-bedrock.html" style="--tint:#FF9900"><span class="tl"><img class="logo" src="assets/providers/amazon-bedrock.png" alt=""></span><div><h3>Amazon Bedrock</h3><div class="s">Serves 14 of these models</div></div><div class="card-b"><span class="lnk">View Amazon Bedrock</span></div></a>
+  <a class="glass card pcard" href="provider-google-cloud.html" style="--tint:#4285F4"><span class="tl"><img class="logo" src="assets/providers/google-cloud.svg" alt=""></span><div><h3>Google Cloud</h3><div class="s">Serves 13 of these models</div></div><div class="card-b"><span class="lnk">View Google Cloud</span></div></a>
+  <a class="glass card pcard" href="provider-claude-platform-aws.html" style="--tint:#D97757"><span class="tl"><img class="logo" src="assets/providers/anthropic-m.svg" alt=""></span><div><h3>Claude Platform on AWS</h3><div class="s">Serves 9 of these models</div></div><div class="card-b"><span class="lnk">View Claude Platform on AWS</span></div></a>
+  <a class="glass card pcard" href="provider-azure.html" style="--tint:#0078D4"><span class="tl"><img class="logo" src="assets/providers/azure.png" alt=""></span><div><h3>Azure</h3><div class="s">Serves 5 of these models</div></div><div class="card-b"><span class="lnk">View Azure</span></div></a>
  </div>
  <p class="fine">Access method depends on provider and account setup.</p>
 </section>
 
-<!-- FAQ (SEO part 2) -->
-<section class="wrap two">
- <div><h2 class="h2">Questions about Anthropic on Nautili</h2><p class="sub">Answered from this page's own data, so they change when models or prices change.</p><div class="side-links"><a class="lnk" href="providers.html">Back to all providers</a></div></div>
- <div class="faq">
-  <details class="qa" open><summary>How many Anthropic models can I use through Nautili?</summary><p>14 models, listed under Models above. Each has its own page with prices per 1M tokens and context window.</p></details>
-  <details class="qa"><summary>What is the cheapest Anthropic model?</summary><p>Claude Haiku 5.5, at $0.80 per 1M input tokens and $4.00 per 1M output tokens.</p></details>
-  <details class="qa"><summary>Which Anthropic model has the largest context window?</summary><p>Claude Opus 5.5 and Claude Sonnet 5.5 both have a 1M-token context window.</p></details>
-  <details class="qa"><summary>How do I use Anthropic models through Nautili?</summary><p>Point your existing SDK or tool at your Nautili endpoint and key. Use Nautili-issued credentials, or register your own Anthropic key.</p></details>
- </div>
-</section>
+<div class="wrap" style="padding-top:72px;padding-bottom:72px"><section class="nfaq "><div class="fg"><div><h2>Questions about<br><span>Anthropic on Nautili.</span></h2><p class="fd"><a href="providers.html">Back to all providers</a></p></div><div class="fl"><div class="qa open"><button type="button" aria-expanded="true"><span>How many Anthropic models can I use through Nautili?</span><i class="pm"></i></button><div class="a"><div><p>14 models, listed under Models above. Each has its own page with prices per 1M tokens and context window.</p></div></div></div><div class="qa"><button type="button" aria-expanded="false"><span>What is the cheapest Anthropic model?</span><i class="pm"></i></button><div class="a"><div><p>Claude Haiku 5.5, at $0.80 per 1M input tokens and $4.00 per 1M output tokens.</p></div></div></div><div class="qa"><button type="button" aria-expanded="false"><span>Which Anthropic model has the largest context window?</span><i class="pm"></i></button><div class="a"><div><p>Claude Sonnet 5.5, with a 1 million-token context window.</p></div></div></div><div class="qa"><button type="button" aria-expanded="false"><span>How do I use Anthropic models through Nautili?</span><i class="pm"></i></button><div class="a"><div><p>Point your existing SDK or tool at your Nautili endpoint and key. Use Nautili-issued credentials, or register your own Anthropic key.</p></div></div></div></div></div></section></div>
 
-<!-- CTA -->
 <section class="cta">
  <h2>Every Anthropic model, one endpoint.</h2>
  <p>Start on the shared gateway with free credit, or bring your own Anthropic key.</p>
@@ -124,10 +102,8 @@
  </div>
  <div class="gf-bot"><span>© 2026 Nautili</span><div><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Manage cookies</a></div></div>
 </footer>
-<script src="assets/site/catalog.js?r=3"></script>
-<script>
-// filter the model table as you type
-(()=>{const q=document.querySelector('.search input'),rows=[...document.querySelectorAll('#mtbl a.tr')];q.addEventListener('input',()=>{const v=q.value.toLowerCase();document.getElementById('mtbl').classList.toggle('all',!!v||document.getElementById('mtbl')._open);rows.forEach(r=>r.style.display=r.textContent.toLowerCase().includes(v)?'':'none')})})();
-</script>
+<script src="assets/site/catalog.js?r=4"></script>
+<script src="assets/site/faq.js?r=1"></script>
+<script src="assets/site/index.js?r=3"></script>
 </body>
 </html>

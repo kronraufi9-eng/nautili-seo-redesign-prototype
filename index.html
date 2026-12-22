@@ -1123,6 +1123,16 @@ footer{border-top:1px solid var(--line);padding:72px 0 40px;background:rgba(255,
 </style>
 <link rel="stylesheet" href="assets/site/nav.css?r=5">
 <style>#hdr{display:none!important}</style>
+<style>
+/* security: the Nautili sea world (the How it works pipes) floats behind the review cards */
+#security{position:relative;isolation:isolate}
+#security .sea-bg{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:clip}
+#security .sea-bg>div{position:sticky;top:0;height:100vh;height:100svh;background:url(assets/site/sea-world.webp?r=1) 50% 50%/cover no-repeat;opacity:.8;
+  -webkit-mask-image:radial-gradient(ellipse 90% 80% at 50% 52%,#000 45%,transparent 100%);mask-image:radial-gradient(ellipse 90% 80% at 50% 52%,#000 45%,transparent 100%);animation:seaDrift 26s ease-in-out infinite alternate}
+@keyframes seaDrift{from{background-position:46% 48%;transform:scale(1.02)}to{background-position:54% 53%;transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){#security .sea-bg>div{animation:none}}
+@media (max-width:700px){#security .sea-bg>div{opacity:.6;background-size:auto 70%}}
+</style>
 </head>
 <body>
 <script src="assets/site/nav.js?r=5"></script>
@@ -1471,6 +1481,7 @@ footer{border-top:1px solid var(--line);padding:72px 0 40px;background:rgba(255,
     </div>
 </section>
 <section id="security">
+  <div class="sea-bg" aria-hidden="true"><div></div></div>
   <div class="sec-intro"><h2 class="h2 rv">Built to pass a security review.<br>Not just a demo.</h2></div>
   <div class="spin" id="sPin"><div class="sstick">
       <div class="scard"><div class="edge">01 · Your network, if you want it</div><div class="txt"><h3>Your network, if you want it</h3><p>Self-host the gateway in your Kubernetes cluster or with Docker Compose, or use a dedicated hosted gateway.</p></div><div class="vis"><svg class="ill i1" viewBox="0 0 460 360" role="img" aria-label="The gateway runs inside your cluster; only model calls leave, through one egress">

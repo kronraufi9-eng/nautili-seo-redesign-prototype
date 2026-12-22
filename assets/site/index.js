@@ -3,7 +3,7 @@
 const $=s=>document.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 // ---------- models
 const tb=$('#mtbl');
-if(tb){const rows=$$('a.tr.ix',tb),q=$('#q'),mk=$('#maker'),so=$('#sort'),more=$('[data-mm]'),cnt=$('#count');let f='',open=false;const LIMIT=12,TOTAL=465;
+if(tb&&$('#q')){const rows=$$('a.tr.ix',tb),q=$('#q'),mk=$('#maker'),so=$('#sort'),more=$('[data-mm]'),cnt=$('#count');let f='',open=false;const LIMIT=12,TOTAL=465;
   const foot=tb.querySelector('.empty');
   function apply(){const v=q.value.trim().toLowerCase(),m=mk.value,s=so.value;
     const key=r=>s==='price'?parseFloat(r.dataset.price):s==='ctx'?-parseFloat(r.dataset.ctx):+r.dataset.rank;
@@ -18,7 +18,7 @@ if(tb){const rows=$$('a.tr.ix',tb),q=$('#q'),mk=$('#maker'),so=$('#sort'),more=$
   more.addEventListener('click',e=>{e.preventDefault();open=!open;apply()});apply()}
 // ---------- providers
 const pg=$('#pgrid');
-if(pg){const cards=$$('.pg',pg),q=$('#pq'),more=$('[data-pmore]'),empty=pg.nextElementSibling;let f='',open=false;const LIMIT=12;
+if(pg&&$('#pq')){const cards=$$('.pg',pg),q=$('#pq'),more=$('[data-pmore]'),empty=pg.nextElementSibling;let f='',open=false;const LIMIT=12;
   function apply(){const v=q.value.trim().toLowerCase(),filtered=!!(v||f);let match=0;
     cards.forEach(c=>{const ok=(!v||c.textContent.toLowerCase().includes(v))&&(!f||c.dataset.tags.split(' ').includes(f));if(ok)match++;c.style.display=ok&&(filtered||open||match<=LIMIT)?'flex':'none'});
     empty.style.display=match?'none':'block';more.style.visibility=filtered?'hidden':'visible';more.textContent=open?more.dataset.pless:more.dataset.pmore}

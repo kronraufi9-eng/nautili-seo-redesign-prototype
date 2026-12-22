@@ -277,16 +277,12 @@ body.hb #world .cp.hero,body.hb #world .composer[data-st="0"],body.hb #you0,body
 /* ===== Zoom-out to FAQ: T1 (pipes carry on) / T4 (pipes pour into water) ===== */
 #faqx{position:relative;overflow:hidden;background:linear-gradient(180deg,#EEF3F6 0,#F4F7F9 70%)}
 #faqx>#faq{z-index:2}
-#faqx #faq{padding:200px 24px 180px;max-width:none}
-#faqx #faq>*{max-width:840px;margin-left:auto;margin-right:auto}
-#faqx #faq h2{margin-bottom:64px}
-#faqx #faq details{margin-bottom:16px;padding:0 28px}
-#faqx #faq summary{padding:26px 0}
-#faqx #faq details p{margin:-4px 0 28px;max-width:680px;font-size:16px}
+#faqx #faq{position:relative;padding:200px var(--fr,48px) 180px var(--fl,48px);max-width:none;margin:0}
+#faqx #faq .fg{max-width:1180px;margin:0 auto}
 #fx{position:absolute;inset:0;pointer-events:none;z-index:1}
 #fx .fp{position:absolute;top:0;background:url(assets/hiw/pipe_branch.png?r=35) 0 0/100% 4px repeat-y}#fx .fp.m{background-image:url(assets/hiw/pipe_main.png?r=35)}
 #faqx.t1 #fx .fp{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 220px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 220px),transparent)}
-#fx .fb{position:absolute;width:var(--bs,40px);height:var(--bs,40px);margin-left:calc(var(--bs,40px) / -2);background:url(assets/hiw/ball.webp?r=41) center/170% no-repeat;border-radius:50%;opacity:0;transition:opacity .6s,top .5s var(--ease)}
+#fx .fb{position:absolute;width:var(--bs,40px);height:var(--bs,40px);margin-left:calc(var(--bs,40px) / -2);background:url(assets/hiw/ball.webp?r=43) center/170% no-repeat;border-radius:50%;opacity:0;transition:opacity .6s,top .5s var(--ease)}
 #fx .ft{position:absolute;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.85);border:1px solid #fff;box-shadow:0 10px 24px -14px rgba(47,95,126,.4);font:10.5px "Chivo Mono",monospace;letter-spacing:.06em;color:var(--steel);white-space:nowrap;transform:translateY(-50%);opacity:0;transition:opacity .6s,top .5s var(--ease)}
 #faqx.in #fx .fb,#faqx.in #fx .ft{opacity:1}
 #fx .drift{animation:fdrift 11s linear infinite}
@@ -334,7 +330,22 @@ body.hb #world .cp.hero,body.hb #world .composer[data-st="0"],body.hb #you0,body
 .ans7 .ans b{display:inline-block;width:7px;height:15px;background:var(--steel);vertical-align:-2px;margin-left:3px;animation:bl 1s steps(1) infinite}
 .ans7 .meta{flex:none;font:12px var(--mono);color:var(--ink-3);margin-top:5px}
 @media (prefers-reduced-motion:reduce){.splash.go i{animation:none;opacity:.5;transform:scale(.6)}}
+
+#faqx #faq h2{text-align:left;margin:0}
+/* ===== Enter: one request, any model, any provider ===== */
+#many{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;visibility:hidden}
+#many .mh{position:absolute;left:50%;width:min(760px,calc(100vw - 40px));transform:translateX(-50%);text-align:center}
+#many .mh h2{font-weight:400;font-size:clamp(30px,3.4vw,48px);line-height:1.08;letter-spacing:-.035em;margin:0;color:var(--ink)}
+#many .mh h2 span{color:var(--ink-3)}
+#many .mh p{margin:14px auto 0;max-width:560px;font-size:16px;line-height:1.55;color:var(--ink-2)}
+#many svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+#many svg path{fill:none;stroke:rgba(47,95,126,.38);stroke-width:1.2;stroke-dasharray:3 5}
+#many .lg{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(255,255,255,.9);border:1px solid #fff;box-shadow:0 10px 22px -10px rgba(47,95,126,.4);display:grid;place-items:center;transition:transform .6s var(--ease),opacity .6s}
+#many .lg img{width:22px;height:22px;object-fit:contain}
+#many .lg em{position:absolute;top:52px;left:50%;transform:translateX(-50%);font:10.5px var(--mono);font-style:normal;color:var(--ink-3);white-space:nowrap}
+@media (max-width:700px){#many .lg{width:38px;height:38px;margin:-19px 0 0 -19px}#many .lg img{width:18px;height:18px}#many .lg em{display:none}#many .mh p{font-size:14.5px}}
 </style>
+<link rel="stylesheet" href="assets/site/faq.css?r=1">
 </head>
 <body>
 <div id="intro" aria-hidden="true"><svg class="lphi" viewBox="0 0 1618 1000" preserveAspectRatio="xMidYMid slice"><g class="lsq"><path pathLength="1" d="M1000.0 0.0L1000.0 1000.0" style="--d:0.00s"/><path pathLength="1" d="M1000.0 618.0L1618.0 618.0" style="--d:0.06s"/><path pathLength="1" d="M1236.0 618.0L1236.0 1000.0" style="--d:0.12s"/><path pathLength="1" d="M1000.0 764.0L1236.0 764.0" style="--d:0.18s"/><path pathLength="1" d="M1146.0 618.0L1146.0 764.0" style="--d:0.24s"/><path pathLength="1" d="M1146.0 708.0L1236.0 708.0" style="--d:0.30s"/><path pathLength="1" d="M1180.0 708.0L1180.0 764.0" style="--d:0.36s"/><path pathLength="1" d="M1146.0 730.0L1180.0 730.0" style="--d:0.42s"/></g><path class="lsp" pathLength="1" d="M0.0 1000.0 L2.1 934.6 L8.6 869.5 L19.2 804.9 L34.1 741.2 L53.1 678.6 L76.1 617.3 L103.1 557.7 L134.0 500.0 L168.5 444.4 L206.6 391.2 L248.2 340.7 L292.9 292.9 L340.7 248.2 L391.2 206.6 L444.4 168.5 L500.0 134.0 L557.7 103.1 L617.3 76.1 L678.6 53.1 L741.2 34.1 L804.9 19.2 L869.5 8.6 L934.6 2.1 L1000.0 0.0 L1040.4 1.3 L1080.7 5.3 L1120.6 11.9 L1160.0 21.1 L1198.6 32.8 L1236.5 47.0 L1273.3 63.7 L1309.0 82.8 L1343.3 104.2 L1376.2 127.7 L1407.5 153.4 L1437.0 181.0 L1464.6 210.5 L1490.3 241.8 L1513.8 274.7 L1535.2 309.0 L1554.3 344.7 L1571.0 381.5 L1585.2 419.4 L1596.9 458.0 L1606.1 497.4 L1612.7 537.3 L1616.7 577.6 L1618.0 618.0 L1617.2 643.0 L1614.7 667.9 L1610.7 692.5 L1605.0 716.9 L1597.7 740.8 L1588.9 764.2 L1578.6 787.0 L1566.8 809.0 L1553.6 830.2 L1539.1 850.5 L1523.2 869.9 L1506.1 888.1 L1487.9 905.2 L1468.5 921.1 L1448.2 935.6 L1427.0 948.8 L1405.0 960.6 L1382.2 970.9 L1358.8 979.7 L1334.9 987.0 L1310.5 992.7 L1285.9 996.7 L1261.0 999.2 L1236.0 1000.0 L1220.6 999.5 L1205.2 998.0 L1190.0 995.5 L1174.9 992.0 L1160.1 987.5 L1145.7 982.0 L1131.6 975.7 L1118.0 968.4 L1104.9 960.2 L1092.3 951.2 L1080.4 941.4 L1069.1 930.9 L1058.6 919.6 L1048.8 907.7 L1039.8 895.1 L1031.6 882.0 L1024.3 868.4 L1018.0 854.3 L1012.5 839.9 L1008.0 825.1 L1004.5 810.0 L1002.0 794.8 L1000.5 779.4 L1000.0 764.0 L1000.3 754.5 L1001.2 744.9 L1002.8 735.5 L1005.0 726.2 L1007.7 717.1 L1011.1 708.1 L1015.1 699.4 L1019.6 691.0 L1024.6 682.9 L1030.2 675.1 L1036.2 667.7 L1042.8 660.8 L1049.7 654.2 L1057.1 648.2 L1064.9 642.6 L1073.0 637.6 L1081.4 633.1 L1090.1 629.1 L1099.1 625.7 L1108.2 623.0 L1117.5 620.8 L1126.9 619.2 L1136.5 618.3 L1146.0 618.0 L1151.9 618.2 L1157.7 618.8 L1163.6 619.7 L1169.3 621.1 L1174.9 622.8 L1180.4 624.9 L1185.8 627.3 L1191.0 630.1 L1196.0 633.2 L1200.8 636.6 L1205.3 640.3 L1209.6 644.4 L1213.7 648.7 L1217.4 653.2 L1220.8 658.0 L1223.9 663.0 L1226.7 668.2 L1229.1 673.6 L1231.2 679.1 L1232.9 684.7 L1234.3 690.4 L1235.2 696.3 L1235.8 702.1 L1236.0 708.0 L1235.9 711.7 L1235.5 715.3 L1234.9 718.9 L1234.1 722.5 L1233.0 726.0 L1231.7 729.4 L1230.2 732.8 L1228.5 736.0 L1226.6 739.1 L1224.4 742.1 L1222.1 744.9 L1219.6 747.6 L1216.9 750.1 L1214.1 752.4 L1211.1 754.6 L1208.0 756.5 L1204.8 758.2 L1201.4 759.7 L1198.0 761.0 L1194.5 762.1 L1190.9 762.9 L1187.3 763.5 L1183.7 763.9 L1180.0 764.0 L1177.8 763.9 L1175.6 763.7 L1173.4 763.3 L1171.2 762.8 L1169.1 762.2 L1167.0 761.4 L1165.0 760.5 L1163.0 759.4 L1161.1 758.3 L1159.3 757.0 L1157.6 755.6 L1156.0 754.0 L1154.4 752.4 L1153.0 750.7 L1151.7 748.9 L1150.6 747.0 L1149.5 745.0 L1148.6 743.0 L1147.8 740.9 L1147.2 738.8 L1146.7 736.6 L1146.3 734.4 L1146.1 732.2 L1146.0 730.0 L1146.0 728.6 L1146.2 727.1 L1146.4 725.7 L1146.7 724.3 L1147.2 722.9 L1147.7 721.6 L1148.3 720.3 L1148.9 719.0 L1149.7 717.8 L1150.5 716.6 L1151.5 715.5 L1152.4 714.4 L1153.5 713.5 L1154.6 712.5 L1155.8 711.7 L1157.0 710.9 L1158.3 710.3 L1159.6 709.7 L1160.9 709.2 L1162.3 708.7 L1163.7 708.4 L1165.1 708.2 L1166.6 708.0 L1168.0 708.0 L1168.8 708.0 L1169.6 708.1 L1170.3 708.2 L1171.1 708.4 L1171.9 708.6 L1172.6 708.9 L1173.3 709.2 L1174.0 709.6 L1174.7 710.0 L1175.3 710.5 L1175.9 711.0 L1176.5 711.5 L1177.0 712.1 L1177.5 712.7 L1178.0 713.3 L1178.4 714.0 L1178.8 714.7 L1179.1 715.4 L1179.4 716.1 L1179.6 716.9 L1179.8 717.7 L1179.9 718.4 L1180.0 719.2 L1180.0 720.0"/></svg><svg class="lphi lphi-p" viewBox="0 0 1000 1618" preserveAspectRatio="xMidYMid slice"><g transform="translate(1000 0) rotate(90)"><g class="lsq"><path pathLength="1" d="M1000.0 0.0L1000.0 1000.0" style="--d:0.00s"/><path pathLength="1" d="M1000.0 618.0L1618.0 618.0" style="--d:0.06s"/><path pathLength="1" d="M1236.0 618.0L1236.0 1000.0" style="--d:0.12s"/><path pathLength="1" d="M1000.0 764.0L1236.0 764.0" style="--d:0.18s"/><path pathLength="1" d="M1146.0 618.0L1146.0 764.0" style="--d:0.24s"/><path pathLength="1" d="M1146.0 708.0L1236.0 708.0" style="--d:0.30s"/><path pathLength="1" d="M1180.0 708.0L1180.0 764.0" style="--d:0.36s"/><path pathLength="1" d="M1146.0 730.0L1180.0 730.0" style="--d:0.42s"/></g><path class="lsp" pathLength="1" d="M0.0 1000.0 L2.1 934.6 L8.6 869.5 L19.2 804.9 L34.1 741.2 L53.1 678.6 L76.1 617.3 L103.1 557.7 L134.0 500.0 L168.5 444.4 L206.6 391.2 L248.2 340.7 L292.9 292.9 L340.7 248.2 L391.2 206.6 L444.4 168.5 L500.0 134.0 L557.7 103.1 L617.3 76.1 L678.6 53.1 L741.2 34.1 L804.9 19.2 L869.5 8.6 L934.6 2.1 L1000.0 0.0 L1040.4 1.3 L1080.7 5.3 L1120.6 11.9 L1160.0 21.1 L1198.6 32.8 L1236.5 47.0 L1273.3 63.7 L1309.0 82.8 L1343.3 104.2 L1376.2 127.7 L1407.5 153.4 L1437.0 181.0 L1464.6 210.5 L1490.3 241.8 L1513.8 274.7 L1535.2 309.0 L1554.3 344.7 L1571.0 381.5 L1585.2 419.4 L1596.9 458.0 L1606.1 497.4 L1612.7 537.3 L1616.7 577.6 L1618.0 618.0 L1617.2 643.0 L1614.7 667.9 L1610.7 692.5 L1605.0 716.9 L1597.7 740.8 L1588.9 764.2 L1578.6 787.0 L1566.8 809.0 L1553.6 830.2 L1539.1 850.5 L1523.2 869.9 L1506.1 888.1 L1487.9 905.2 L1468.5 921.1 L1448.2 935.6 L1427.0 948.8 L1405.0 960.6 L1382.2 970.9 L1358.8 979.7 L1334.9 987.0 L1310.5 992.7 L1285.9 996.7 L1261.0 999.2 L1236.0 1000.0 L1220.6 999.5 L1205.2 998.0 L1190.0 995.5 L1174.9 992.0 L1160.1 987.5 L1145.7 982.0 L1131.6 975.7 L1118.0 968.4 L1104.9 960.2 L1092.3 951.2 L1080.4 941.4 L1069.1 930.9 L1058.6 919.6 L1048.8 907.7 L1039.8 895.1 L1031.6 882.0 L1024.3 868.4 L1018.0 854.3 L1012.5 839.9 L1008.0 825.1 L1004.5 810.0 L1002.0 794.8 L1000.5 779.4 L1000.0 764.0 L1000.3 754.5 L1001.2 744.9 L1002.8 735.5 L1005.0 726.2 L1007.7 717.1 L1011.1 708.1 L1015.1 699.4 L1019.6 691.0 L1024.6 682.9 L1030.2 675.1 L1036.2 667.7 L1042.8 660.8 L1049.7 654.2 L1057.1 648.2 L1064.9 642.6 L1073.0 637.6 L1081.4 633.1 L1090.1 629.1 L1099.1 625.7 L1108.2 623.0 L1117.5 620.8 L1126.9 619.2 L1136.5 618.3 L1146.0 618.0 L1151.9 618.2 L1157.7 618.8 L1163.6 619.7 L1169.3 621.1 L1174.9 622.8 L1180.4 624.9 L1185.8 627.3 L1191.0 630.1 L1196.0 633.2 L1200.8 636.6 L1205.3 640.3 L1209.6 644.4 L1213.7 648.7 L1217.4 653.2 L1220.8 658.0 L1223.9 663.0 L1226.7 668.2 L1229.1 673.6 L1231.2 679.1 L1232.9 684.7 L1234.3 690.4 L1235.2 696.3 L1235.8 702.1 L1236.0 708.0 L1235.9 711.7 L1235.5 715.3 L1234.9 718.9 L1234.1 722.5 L1233.0 726.0 L1231.7 729.4 L1230.2 732.8 L1228.5 736.0 L1226.6 739.1 L1224.4 742.1 L1222.1 744.9 L1219.6 747.6 L1216.9 750.1 L1214.1 752.4 L1211.1 754.6 L1208.0 756.5 L1204.8 758.2 L1201.4 759.7 L1198.0 761.0 L1194.5 762.1 L1190.9 762.9 L1187.3 763.5 L1183.7 763.9 L1180.0 764.0 L1177.8 763.9 L1175.6 763.7 L1173.4 763.3 L1171.2 762.8 L1169.1 762.2 L1167.0 761.4 L1165.0 760.5 L1163.0 759.4 L1161.1 758.3 L1159.3 757.0 L1157.6 755.6 L1156.0 754.0 L1154.4 752.4 L1153.0 750.7 L1151.7 748.9 L1150.6 747.0 L1149.5 745.0 L1148.6 743.0 L1147.8 740.9 L1147.2 738.8 L1146.7 736.6 L1146.3 734.4 L1146.1 732.2 L1146.0 730.0 L1146.0 728.6 L1146.2 727.1 L1146.4 725.7 L1146.7 724.3 L1147.2 722.9 L1147.7 721.6 L1148.3 720.3 L1148.9 719.0 L1149.7 717.8 L1150.5 716.6 L1151.5 715.5 L1152.4 714.4 L1153.5 713.5 L1154.6 712.5 L1155.8 711.7 L1157.0 710.9 L1158.3 710.3 L1159.6 709.7 L1160.9 709.2 L1162.3 708.7 L1163.7 708.4 L1165.1 708.2 L1166.6 708.0 L1168.0 708.0 L1168.8 708.0 L1169.6 708.1 L1170.3 708.2 L1171.1 708.4 L1171.9 708.6 L1172.6 708.9 L1173.3 709.2 L1174.0 709.6 L1174.7 710.0 L1175.3 710.5 L1175.9 711.0 L1176.5 711.5 L1177.0 712.1 L1177.5 712.7 L1178.0 713.3 L1178.4 714.0 L1178.8 714.7 L1179.1 715.4 L1179.4 716.1 L1179.6 716.9 L1179.8 717.7 L1179.9 718.4 L1180.0 719.2 L1180.0 720.0"/></g></svg></div>
@@ -392,13 +403,14 @@ body.hb #world .cp.hero,body.hb #world .composer[data-st="0"],body.hb #you0,body
 <main>
 <section id="journey" aria-label="The life of one AI request">
  <div id="stage">
-  <div id="heroB" aria-hidden="false"><img class="sph" src="assets/hiw/sphere.webp?r=41" alt=""><div class="hb-copy"><h1>This is you.<br>One AI request.</h1><p>Scroll to leave the editor. Nautili names you, checks you, routes you and brings you back with an answer.</p><div class="hb-ctas"><a class="btn btn-p" href="#" id="hbGo">Start the trip ↓</a><a class="btn btn-s" href="#">Book a demo</a></div></div></div>
+  <div id="heroB" aria-hidden="false"><img class="sph" src="assets/hiw/sphere.webp?r=43" alt=""><div class="hb-copy"><h1>This is you.<br>One AI request.</h1><p>Scroll to leave the editor. Nautili names you, checks you, routes you and brings you back with an answer.</p><div class="hb-ctas"><a class="btn btn-p" href="#" id="hbGo">Start the trip ↓</a><a class="btn btn-s" href="#">Book a demo</a></div></div></div>
+  <div id="many" aria-hidden="true"><div class="mh"><h2>One request.<br><span>Any model, any provider.</span></h2><p>Behind one endpoint, the same request can go to Anthropic, OpenAI, Google, Meta, Mistral and 50 more providers. Nautili picks, you don’t rewire.</p></div><svg></svg></div>
   <div id="world">
    
-   <img class="dish" src="assets/hiw/dish.webp?r=41" alt="" style="left:650px;top:1224px"><img class="dish" src="assets/hiw/dish.webp?r=41" alt="" style="left:3670px;top:4829px">
-   <div id="ball"><img class="main" src="assets/hiw/ball.webp?r=41" alt=""></div>
-   <div id="ghost"><img src="assets/hiw/drop_ghost.webp?r=41" alt=""></div>
-   <div id="grey"><img src="assets/hiw/drop_grey.webp?r=41" alt=""></div>
+   <img class="dish" src="assets/hiw/dish.webp?r=43" alt="" style="left:650px;top:1224px"><img class="dish" src="assets/hiw/dish.webp?r=43" alt="" style="left:3670px;top:4829px">
+   <div id="ball"><img class="main" src="assets/hiw/ball.webp?r=43" alt=""></div>
+   <div id="ghost"><img src="assets/hiw/drop_ghost.webp?r=43" alt=""></div>
+   <div id="grey"><img src="assets/hiw/drop_grey.webp?r=43" alt=""></div>
    <i class="rip" id="ripA" style="left:1010px;top:1330px"></i><i class="rip b" id="ripB" style="left:1010px;top:1330px"></i>
 
    <!-- 00 hero -->
@@ -443,7 +455,7 @@ body.hb #world .cp.hero,body.hb #world .composer[data-st="0"],body.hb #you0,body
 
    <!-- 06 tested -->
    <div class="cp" data-st="6" id="evaluation" style="left:2976px;top:3750px"><h2 class="h2 split">A copy of you gets tested.<br><span>Nothing changes until it passes.</span></h2><p class="lead rv">Trials replay real traffic on a candidate model and score it against your bar. When one passes, routing can switch.</p></div>
-   <img class="evp" src="assets/hiw/evals_pill@2x.webp?r=41" alt="" style="left:3190px;top:4204px"><div class="evr" id="ev6" style="left:3274px;top:4320px"><div class="rg"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="evg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FB3D6"/><stop offset="1" stop-color="#2F5F7E"/></linearGradient></defs><circle cx="50" cy="50" r="46" fill="none" stroke="#E4ECF1" stroke-width="7"/><circle id="arc6" cx="50" cy="50" r="46" fill="none" stroke="url(#evg)" stroke-width="7" stroke-linecap="round" stroke-dasharray="289.03" stroke-dashoffset="289.03" transform="rotate(-90 50 50)"/></svg><b id="n6">0</b></div><div class="tx"><h6>EVALS · TRIAL</h6><p>97 of 100 replays<br>passed your bar</p><em><i></i>kept · candidate B</em></div></div>
+   <img class="evp" src="assets/hiw/evals_pill@2x.webp?r=43" alt="" style="left:3190px;top:4204px"><div class="evr" id="ev6" style="left:3274px;top:4320px"><div class="rg"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="evg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FB3D6"/><stop offset="1" stop-color="#2F5F7E"/></linearGradient></defs><circle cx="50" cy="50" r="46" fill="none" stroke="#E4ECF1" stroke-width="7"/><circle id="arc6" cx="50" cy="50" r="46" fill="none" stroke="url(#evg)" stroke-width="7" stroke-linecap="round" stroke-dasharray="289.03" stroke-dashoffset="289.03" transform="rotate(-90 50 50)"/></svg><b id="n6">0</b></div><div class="tx"><h6>EVALS · TRIAL</h6><p>97 of 100 replays<br>passed your bar</p><em><i></i>kept · candidate B</em></div></div>
 
    <!-- 07 answer -->
    <div class="cp" data-st="7" id="compatibility" style="left:2976px;top:4650px"><h2 class="h2 split">You come back<br><span>with an answer.</span></h2><p class="lead rv">Streaming, tool calls and errors look exactly like the provider’s. And you were one of 41,862 requests today.</p></div>
@@ -459,13 +471,7 @@ body.hb #world .cp.hero,body.hb #world .composer[data-st="0"],body.hb #you0,body
 </section>
 
 <div id="faqx" class="t1"><div id="fx" aria-hidden="true"></div>
-<section id="faq" aria-labelledby="faqh">
- <h2 class="h2" id="faqh">Questions teams ask<br><span>before they connect.</span></h2>
- <details class="glass" open><summary>Do I have to change my code to use Nautili?</summary><p>No. Change the base URL and the API key. Nautili speaks the OpenAI-compatible API, including streaming and tool calls.</p></details>
- <details class="glass"><summary>Does Nautili store my prompts?</summary><p>Not by default. Sensitive fields are masked before the request leaves your network, and prompt retention is off unless you turn it on.</p></details>
- <details class="glass"><summary>Can Nautili run inside our own cloud?</summary><p>Yes. The gateway can run in your VPC with your own provider keys and region rules.</p></details>
- <details class="glass"><summary>How does routing decide which model to use?</summary><p>You describe the job; Nautili sends it to a model that passes your test on your own traffic, in your region, and falls back if a provider is down.</p></details>
-</section>
+<section class="nfaq " id="faq"><div class="fg"><div><h2>Questions teams ask<br><span>before they connect.</span></h2><p class="fd">More in the <a href="#">docs</a> or the <a href="#">gateway comparisons</a>.</p></div><div class="fl"><div class="qa open"><button type="button" aria-expanded="true"><span>Do I have to change my code to use Nautili?</span><i class="pm"></i></button><div class="a"><div><p>No. Change the base URL and the API key. Nautili speaks the OpenAI-compatible API, including streaming and tool calls.</p></div></div></div><div class="qa"><button type="button" aria-expanded="false"><span>Does Nautili store my prompts?</span><i class="pm"></i></button><div class="a"><div><p>Not by default. Sensitive fields are masked before the request leaves your network, and prompt retention is off unless you turn it on.</p></div></div></div><div class="qa"><button type="button" aria-expanded="false"><span>Can Nautili run inside our own cloud?</span><i class="pm"></i></button><div class="a"><div><p>Yes. The gateway can run in your VPC with your own provider keys and region rules.</p></div></div></div><div class="qa"><button type="button" aria-expanded="false"><span>How does routing decide which model to use?</span><i class="pm"></i></button><div class="a"><div><p>You describe the job; Nautili sends it to a model that passes your test on your own traffic, in your region, and falls back if a provider is down.</p></div></div></div></div></div></section>
 </div>
 </main>
 <footer class="gfoot">
@@ -526,7 +532,7 @@ const V=[[0,0],[0,900],[0,1800],[1440,1800],[1440,2700],[1440,3600],[2880,3600],
 const NAMES=['Enter','Connect','Get a name','Leave secrets','Get checked','Get routed','Get tested','Answer'];
 const world=$('#world'),ball=$('#ball'),stage=$('#stage'),journey=$('#journey');
 // tiles
-(()=>{const hi=(devicePixelRatio||1)>1.4&&innerWidth>700;let html='';for(let k=0;k<9;k++){const m=TILE[k];['b','f'].forEach(p=>{const r=m[p];if(!r)return;html+=`<img class="t ${p==='f'?'front':''}" src="assets/hiw/w/t${k}${p}${hi?'@2x':''}.webp?r=41" alt="" style="left:${V[k][0]+r[0]}px;top:${V[k][1]+r[1]}px;width:${r[2]}px;height:${r[3]}px;z-index:${p==='f'?3:1}">`})}world.insertAdjacentHTML('afterbegin',html)})();
+(()=>{const hi=(devicePixelRatio||1)>1.4&&innerWidth>700;let html='';for(let k=0;k<9;k++){const m=TILE[k];['b','f'].forEach(p=>{const r=m[p];if(!r)return;html+=`<img class="t ${p==='f'?'front':''}" src="assets/hiw/w/t${k}${p}${hi?'@2x':''}.webp?r=43" alt="" style="left:${V[k][0]+r[0]}px;top:${V[k][1]+r[1]}px;width:${r[2]}px;height:${r[3]}px;z-index:${p==='f'?3:1}">`})}world.insertAdjacentHTML('afterbegin',html)})();
 // path + arclength
 const STEP=8,NP=PATH.length,LEN=(NP-1)*STEP;
 const at=s=>{const f=clamp(s/LEN)*(NP-1),i=Math.min(NP-2,Math.floor(f)),u=f-i;return [lerp(PATH[i][0],PATH[i+1][0],u),lerp(PATH[i][1],PATH[i+1][1],u)]};
@@ -546,7 +552,7 @@ function fit(){if(!PH){sc=clamp(Math.min(W/1440,H/900),.62,1.35);ox=(W-1440*sc)/
 const rail=$('#rail');NAMES.concat(['Zoom out']).forEach((n,i)=>{const a=document.createElement('a');a.href='#';a.innerHTML=`<span>${n}</span>`;a.onclick=e=>{e.preventDefault();let top;if(i<8){const f=KF.find(k=>k[1]===SS[i]);top=journey.offsetTop+(i?f[0]+H*.25+BSf():0)}else top=journey.offsetTop+Y9b+H*.1+BSf();scrollTo({top,behavior:'smooth'})};rail.appendChild(a)});const rl=$$('a',rail);
 // phone copy overlay: clone each station's copy
 const pc=$('#pcopy');$$('#world .cp').forEach(c=>{const d=c.cloneNode(true);d.removeAttribute('style');d.removeAttribute('id');pc.appendChild(d)});const pcs=$$('.cp',pc),wcs=$$('#world .cp');pcs.forEach((c,i)=>{if(wcs[i].classList.contains('hero'))c.classList.add('pc-hero')});
-const ZT=[['Kron · Platform','claude-sonnet-4.5 · $0.004'],['Ana · Growth','gpt-5 · $0.011'],['support-bot · CX','gemini-2.5-flash · $0.001'],['Sam · Data','claude-haiku-4.5 · $0.002'],['ci-runner · Infra','claude-sonnet-4.5 · $0.006'],['Lee · Sales','gpt-5-mini · $0.001']];const CROWD=[];(()=>{const cr=$('#crowd');for(let i=0;i<12;i++){const im=document.createElement('img');im.src='assets/hiw/ball.webp?r=41';im.alt='';cr.appendChild(im);CROWD.push(im);if(i%2===1){const t=document.createElement('div');t.className='ztag';const d=ZT[(i>>1)%ZT.length];t.innerHTML=`<b>${d[0]}</b><span>${d[1]}</span>`;cr.appendChild(t);im._tag=t}}})();
+const ZT=[['Kron · Platform','claude-sonnet-4.5 · $0.004'],['Ana · Growth','gpt-5 · $0.011'],['support-bot · CX','gemini-2.5-flash · $0.001'],['Sam · Data','claude-haiku-4.5 · $0.002'],['ci-runner · Infra','claude-sonnet-4.5 · $0.006'],['Lee · Sales','gpt-5-mini · $0.001']];const CROWD=[];(()=>{const cr=$('#crowd');for(let i=0;i<12;i++){const im=document.createElement('img');im.src='assets/hiw/ball.webp?r=43';im.alt='';cr.appendChild(im);CROWD.push(im);if(i%2===1){const t=document.createElement('div');t.className='ztag';const d=ZT[(i>>1)%ZT.length];t.innerHTML=`<b>${d[0]}</b><span>${d[1]}</span>`;cr.appendChild(t);im._tag=t}}})();
 // state
 let TRIALP=null,sDisp=0,prev=at(0),tReach=new Array(8).fill(null),formed=false,lastT=performance.now();
 const Q0='Summarize last quarter’s churn for the board deck',ANS='Churn fell to 3.1% in Q3. Three accounts drove most of it, all on the legacy plan. Suggested slide: one chart of monthly churn with those three called out.';
@@ -583,6 +589,7 @@ function journeyFrame(now,dt){
   const vx=bx-prev[0],vy=by-prev[1],sp=Math.hypot(vx,vy);prev=[bx,by];const a=Math.atan2(vy,vx)*180/Math.PI,st=1+Math.min(.16,sp*.006);
   const g=formed?1:formT;ball.style.transform=`translate(${bx}px,${by}px) rotate(${a}deg) scale(${st*(.25+.75*g)},${(.25+.75*g)/st}) rotate(${-a}deg)`;ball.style.opacity=(s>LEN-40?clamp((LEN-s)/40):1)*(formed?1:formT)*(HB?hbHand:1);
   if(HB)heroBFrame(y0,bx,by,tcx,tcy,scz);
+  manyFrame(y0,s,W/2+(bx-tcx)*scz,H/2+(by-tcy)*scz);
   
   // hero composer types on load; send presses; prompt dims as the ball forms
   typeTo(q0,Q0,Math.round(clamp((tl-600)/1500)*Q0.length),t=>t+(tl<2400?'<b></b>':''));send.classList.toggle('press',tl>2250&&tl<2550);q0.style.opacity=tl>2500?.35:1;$('#you0').classList.toggle('in',formed&&s<40);
@@ -616,30 +623,40 @@ function journeyFrame(now,dt){
   const ri=zpd>.5?8:nearest;rl.forEach((r,i)=>{if(i<9)r.classList.toggle('on',i===ri&&y>-H*.5&&y<JH+H*.3)});
 }
 function resetSt(i){}
+/* ===== Enter: logos fan out around the ball (the request can go to any of them) ===== */
+const MANY=[['anthropic.svg','Anthropic'],['openai.svg','OpenAI'],['gemini.svg','Google'],['meta.svg','Meta'],['mistralai.svg','Mistral'],['deepseek.svg','DeepSeek'],['xai.svg','xAI'],['amazon-bedrock.png','Bedrock'],['azure.png','Azure']];
+const manyEl=$('#many'),manySvg=$('#many svg');MANY.forEach(([f,n])=>{const d=document.createElement('i');d.className='lg';d.innerHTML=`<img src="assets/providers/${f}" alt=""><em>${n}</em>`;manyEl.appendChild(d)});const manyLg=$$('#many .lg');
+function manyFrame(y0,s,sx,sy){const inn=HB?clamp((y0/BSf()-.86)/.12):clamp((y0-H*.18)/(H*.22));const out=1-clamp((s-40)/220);const v=PH?0:inn*out;
+  manyEl.style.opacity=v;manyEl.style.visibility=v>0.01?'visible':'hidden';if(v<=0.01)return;
+  const R=Math.min(300,W*.24,H*.34),cy=sy;$('#many .mh').style.top=Math.max(90,cy-R-200)+'px';let d='';
+  manyLg.forEach((e,i)=>{const n=manyLg.length,a=Math.PI*(1.06+.88*i/(n-1)),r=R*(i%2?.86:1),x=sx+Math.cos(a)*r,y=cy+Math.sin(a)*r*.62,k=clamp(inn*1.6-i*.06);
+    e.style.left=x+'px';e.style.top=y+'px';e.style.transform=`scale(${.6+.4*k})`;e.style.opacity=k;d+=`M${x.toFixed(1)} ${(y+23).toFixed(1)} Q${((x+sx)/2).toFixed(1)} ${(cy-10).toFixed(1)} ${sx.toFixed(1)} ${(cy-40).toFixed(1)} `});
+  manySvg.innerHTML=`<path d="${d}"/>`}
+
 /* ===== Zoom-out to FAQ: the world's pipes continue into the FAQ exactly where the zoom-out leaves them ===== */
 const faqx=$('#faqx'),fx=$('#fx');let FV=localStorage.getItem('hiwFaq')||'t1';
 const PIPES=[[2060,120],[2450,120],[4030,176]];const WHO=['KRON · PLATFORM','ANA · GROWTH','SAM · DATA','LEE · SALES'];
 function faqGeo(){const scE0=sc*(PH?.5:.72),tcx=PH?3330:3150;const Z=window.ZEND||{a:scE0,e:W/2-tcx*scE0};const X=wx=>Z.e+wx*Z.a;
   return PIPES.map(([wx,pw])=>{const w=pw*Z.a*(pw>150?1.241:1.372);return {x:X(wx)-w/2,w,c:X(wx),m:pw>150,pw:pw*Z.a}})}
 // balls sit beside each question; they follow the questions when one opens (the pipes never change)
-function placeBalls(){if(FV!=='t1')return;const fr=faqx.getBoundingClientRect();$$('#fx .fb.q').forEach((b,i)=>{const d=$$('#faq details')[i];if(!d)return;const r=d.querySelector('summary').getBoundingClientRect();const y=r.top+r.height/2-fr.top;b.style.top=(y-b.offsetHeight/2)+'px';const t=$$('#fx .ft')[i];if(t)t.style.top=y+'px'})}
+function placeBalls(){if(FV!=='t1')return;const fr=faqx.getBoundingClientRect();$$('#fx .fb.q').forEach((b,i)=>{const d=$$('#faq .qa')[i];if(!d)return;const r=d.querySelector('button').getBoundingClientRect();const y=r.top+r.height/2-fr.top;b.style.top=(y-b.offsetHeight/2)+'px';const t=$$('#fx .ft')[i];if(t)t.style.top=y+'px'})}
 window.buildFaqFx=buildFaqFx;function buildFaqFx(){const geo=faqGeo(),t4=FV==='t4';let html='';
   if(!t4){// pipe length is set once from the closed list, so opening a question never stretches them
-    const open=$$('#faq details').map(d=>d.open);$$('#faq details').forEach(d=>d.open=false);const fr=faqx.getBoundingClientRect(),last=$$('#faq summary').at(-1).getBoundingClientRect();const ph=last.bottom-fr.top+260;$$('#faq details').forEach((d,i)=>d.open=open[i]);
+    const fr=faqx.getBoundingClientRect(),list=$('#faq .fl').getBoundingClientRect(),ph=Math.max(list.bottom-fr.top,fr.height-160)+120;
     fx.style.setProperty('--ph',ph+'px');const main=geo[2];
     geo.forEach(g=>{html+=`<i class="fp${g.m?' m':''}" style="left:${g.x}px;width:${g.w}px;height:${ph}px"></i>`});
-    const bs=Math.min(46,main.pw*.62);$$('#faq details').forEach((d,i)=>{html+=`<i class="fb q" style="--bs:${bs}px;left:${main.c}px;top:0"></i>`;const tx=main.x+main.w+10;if(tx+150<W)html+=`<span class="ft" style="left:${tx}px;top:0">${WHO[i]} ASKED</span>`});
+    const bs=Math.min(46,main.pw*.62);$$('#faq .qa').forEach((d,i)=>{html+=`<i class="fb q" style="--bs:${bs}px;left:${main.c}px;top:0"></i>`;const tx=main.x+main.w+10;if(tx+150<W)html+=`<span class="ft" style="left:${tx}px;top:0">${WHO[i]} ASKED</span>`});
     geo.slice(0,2).forEach((g,i)=>{const b2=Math.min(40,g.pw*.62);html+=`<i class="fb drift" style="--bs:${b2}px;left:${g.c}px;top:0;animation-delay:${-i*5.3}s"></i>`});
-    faqx.style.setProperty('--fl','24px');
+    {const gL=geo[1].x+geo[1].w,gR=main.x,M=Math.max(56,(gR-gL)*.07);faqx.style.setProperty('--fl',(gL+M)+'px');faqx.style.setProperty('--fr',(W-gR+M)+'px')}
   }else{// each pipe ends in a dish (like the world's end dish) and rings spread out from it
     const drop=PH?40:120;let maxRy=0;
-    geo.forEach((g,i)=>{const k=g.pw/176,dw=720*k,dh=232*k,top=drop-106*k;html+=`<i class="fp${g.m?' m':''}" style="left:${g.x}px;width:${g.w}px;height:${drop+4}px"></i><img class="dish4" src="assets/hiw/dish.webp?r=41" alt="" style="left:${g.c-dw/2}px;top:${top}px;width:${dw}px;height:${dh}px">`;
+    geo.forEach((g,i)=>{const k=g.pw/176,dw=720*k,dh=232*k,top=drop-106*k;html+=`<i class="fp${g.m?' m':''}" style="left:${g.x}px;width:${g.w}px;height:${drop+4}px"></i><img class="dish4" src="assets/hiw/dish.webp?r=43" alt="" style="left:${g.c-dw/2}px;top:${top}px;width:${dw}px;height:${dh}px">`;
       const R=dw*2.4,Ry=R*.18;maxRy=Math.max(maxRy,Ry);for(let k2=0;k2<4;k2++)html+=`<i class="ring4" style="left:${g.c}px;top:${drop+6*k}px;width:${R*2}px;height:${Ry*2}px;animation-delay:${-(k2*1.4+i*.7)}s"></i>`});
-    html+=`<div class="pool" style="top:${drop}px"></div>`;faqx.style.setProperty('--t4top',(drop+Math.max(260,maxRy*.9+140))+'px')}
+    html+=`<div class="pool" style="top:${drop}px"></div>`;faqx.style.setProperty('--fl','48px');faqx.style.setProperty('--fr','48px');faqx.style.setProperty('--t4top',(drop+Math.max(260,maxRy*.9+140))+'px')}
   fx.innerHTML=html;faqx.classList.add('in');placeBalls()}
 function setFaq(v){FV=v;localStorage.setItem('hiwFaq',v);faqx.classList.toggle('t1',v==='t1');faqx.classList.toggle('t4',v==='t4');$$('#faqSw button').forEach(b=>b.classList.toggle('on',b.dataset.f===v));requestAnimationFrame(()=>requestAnimationFrame(buildFaqFx))}
 $$('#faqSw button').forEach(b=>b.onclick=()=>setFaq(b.dataset.f));
-$$('#faq details').forEach(d=>d.addEventListener('toggle',()=>requestAnimationFrame(placeBalls)));
+document.addEventListener('faq:resize',placeBalls);
 addEventListener('resize',()=>{clearTimeout(buildFaqFx._t);buildFaqFx._t=setTimeout(buildFaqFx,250)});
 document.fonts.ready.then(()=>setFaq(FV));
 
@@ -668,11 +685,12 @@ addEventListener('resize',()=>{clearTimeout(onResize._t);onResize._t=setTimeout(
 const foot=$('.gfoot');const sT={};
 function frame(now){const dt=Math.min(64,now-(frame.l||now));frame.l=now;
   cap.classList.toggle('sc',scrollY>40);
-  const jr=journey.getBoundingClientRect();if(jr.bottom>-50&&jr.top<H)journeyFrame(now,dt||16);else rl.forEach(r=>r.classList.remove('on'));
+  const jr=journey.getBoundingClientRect();rail.style.opacity=jr.bottom<H*.75?0:'';rail.style.pointerEvents=jr.bottom<H*.75?'none':'';if(jr.bottom>-50&&jr.top<H)journeyFrame(now,dt||16);else rl.forEach(r=>r.classList.remove('on'));
   const fr=foot.getBoundingClientRect();if(fr.bottom<H+H*.15)foot.classList.add('reveal');else if(fr.top>H)foot.classList.remove('reveal');
   requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 })();
 </script>
+<script src="assets/site/faq.js?r=1"></script>
 </body>
 </html>

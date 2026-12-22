@@ -21,3 +21,5 @@ $$('.code .copy').forEach(b=>{const p=b.closest('.code').querySelector('pre:not(
 // show all rows
 $$('[data-more]').forEach(b=>{const tb=b.closest('.tbl');b.addEventListener('click',e=>{e.preventDefault();const open=tb.classList.toggle('all');b.textContent=open?b.dataset.less:b.dataset.more})});
 })();
+/* search inside a table (provider pages): opens the full list while typing */
+(function(){document.querySelectorAll('input[data-filter]').forEach(q=>{const tb=document.querySelector(q.dataset.filter);if(!tb)return;const rows=[...tb.querySelectorAll('a.tr')];q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();tb.classList.toggle('all',!!v);rows.forEach(r=>r.style.display=!v||r.textContent.toLowerCase().includes(v)?'':'none')})})})();

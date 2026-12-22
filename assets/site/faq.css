@@ -1,0 +1,21 @@
+/* Shared FAQ: the homepage component (heading left, glass questions right, smooth open) */
+.nfaq{container-type:inline-size}
+.nfaq .fg{display:grid;grid-template-columns:1fr 1.4fr;gap:64px;align-items:start}
+.nfaq h2{font-weight:400;font-size:clamp(34px,3.6vw,52px);line-height:1.1;letter-spacing:-.035em;margin:0;color:var(--ink,#10202B)}
+.nfaq h2 span{color:var(--ink-3,#8A959C)}
+.nfaq .fd{font-size:20px;line-height:1.5;margin:22px 0 0;color:var(--ink-2,#55626B)}
+.nfaq .fd a{color:var(--steel,#2F5F7E);text-decoration:underline;text-underline-offset:4px}
+.nfaq .qa{border:1px solid #fff;background:rgba(255,255,255,.72);border-radius:22px;margin-bottom:14px;box-shadow:0 24px 48px -32px rgba(47,95,126,.35);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);max-width:none;padding:0}
+.nfaq .qa button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;text-align:left;padding:24px 28px;font-size:18px;line-height:1.35;color:var(--ink,#10202B);transition:color .3s}
+.nfaq .qa button:hover{color:var(--steel,#2F5F7E)}
+.nfaq .qa button:focus-visible{outline:2px solid var(--steel,#2F5F7E);outline-offset:-4px;border-radius:22px}
+.nfaq .qa .pm{width:22px;height:22px;position:relative;flex:none}
+.nfaq .qa .pm::before,.nfaq .qa .pm::after{content:"";position:absolute;left:4px;right:4px;top:10.5px;height:1px;background:currentColor;transition:transform .5s cubic-bezier(.22,.8,.24,1)}
+.nfaq .qa .pm::after{transform:rotate(90deg)}
+.nfaq .qa.open .pm::after{transform:rotate(0)}
+.nfaq .qa .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.22,.8,.24,1)}
+.nfaq .qa.open .a{grid-template-rows:1fr}
+.nfaq .qa .a>div{overflow:hidden}
+.nfaq .qa .a p{margin:0;padding:0 28px 26px;color:var(--ink-2,#55626B);max-width:680px;font-size:16px;line-height:1.6}
+@container (max-width:900px){.nfaq .fg{grid-template-columns:1fr;gap:32px}}
+@media (max-width:700px){.nfaq .fg{gap:28px}.nfaq .fd{font-size:17px}.nfaq .qa button{padding:18px 20px;font-size:17px;min-height:56px}.nfaq .qa .a p{padding:0 20px 22px}}
