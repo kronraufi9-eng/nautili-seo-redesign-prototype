@@ -275,14 +275,15 @@ body.hb #world .cp.hero,body.hb #world .composer[data-st="0"],body.hb #you0,body
 @media (max-width:700px){#heroB .hb-copy{top:30svh}#heroB .hb-ctas{flex-direction:column;align-items:stretch;max-width:320px;margin-left:auto;margin-right:auto}#heroSw{left:50%;transform:translateX(-50%);bottom:12px}}
 
 /* ===== Zoom-out to FAQ: T1 (pipes carry on) / T4 (pipes pour into water) ===== */
-#faqx{position:relative;overflow:hidden;background:linear-gradient(180deg,#EEF3F6 0,#F4F7F9 70%)}
+#faqx{position:relative;z-index:2;overflow:visible;background:linear-gradient(180deg,#EEF3F6 0,#F4F7F9 70%)}
 #faqx>#faq{z-index:2}
 #faqx #faq{position:relative;padding:200px var(--fr,48px) 180px var(--fl,48px);max-width:none;margin:0}
 #faqx #faq .fg{max-width:1180px;margin:0 auto}
 #fx{position:absolute;inset:0;pointer-events:none;z-index:1}
-#fx .fp{position:absolute;top:0;background:url(assets/hiw/pipe_branch.png?r=35) 0 0/100% 4px repeat-y}#fx .fp.m{background-image:url(assets/hiw/pipe_main.png?r=35)}
+#fx .fp{position:absolute;top:0;background:url(assets/hiw/pipe_branch.png?r=35) 0 0/100% 4px repeat-y}#fx .fp.m{background-image:url(assets/hiw/pipe_main.png?r=35);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 90px);mask-image:linear-gradient(180deg,transparent 0,#000 90px)}
 #faqx.t1 #fx .fp{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 220px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 220px),transparent)}
-#fx .fb{position:absolute;width:var(--bs,40px);height:var(--bs,40px);margin-left:calc(var(--bs,40px) / -2);background:url(assets/hiw/ball.webp?r=49) center/170% no-repeat;border-radius:50%;opacity:0;transition:opacity .6s,top .5s var(--ease)}
+#faqx.t1 #fx .fp.m{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 90px,#000 calc(100% - 220px),transparent);mask-image:linear-gradient(180deg,transparent 0,#000 90px,#000 calc(100% - 220px),transparent)}
+#fx .fb{position:absolute;width:var(--bs,40px);height:var(--bs,40px);margin-left:calc(var(--bs,40px) / -2);background:url(assets/hiw/ball.webp?r=52) center/170% no-repeat;border-radius:50%;opacity:0;transition:opacity .6s,top .5s var(--ease)}
 #fx .ft{position:absolute;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.85);border:1px solid #fff;box-shadow:0 10px 24px -14px rgba(47,95,126,.4);font:10.5px "Chivo Mono",monospace;letter-spacing:.06em;color:var(--steel);white-space:nowrap;transform:translateY(-50%);opacity:0;transition:opacity .6s,top .5s var(--ease)}
 #faqx.in #fx .fb,#faqx.in #fx .ft{opacity:1}
 #fx .drift{animation:fdrift 11s linear infinite}
@@ -306,6 +307,7 @@ body.hb #world .cp.hero,body.hb #world .composer[data-st="0"],body.hb #you0,body
 .cap5 span{display:block;font:12px var(--mono);color:var(--ink-3);margin-top:2px;transition:color .6s}
 .cap5 .b{display:none}
 #m5.in{translate:-50% 0}
+#dishEnd,#spl7{transition:opacity .6s}#world.zo #dishEnd,#world.zo #spl7{opacity:0}
 #world.zo .anc,#world.zo .ld,#world.zo .cap5,#world.zo .job5{opacity:0!important;transition:opacity .6s!important}
 #m5.on{background:var(--steel);border-color:rgba(255,255,255,.25);box-shadow:0 22px 40px -16px rgba(47,95,126,.55)}
 #m5.on b{color:#fff}#m5.on .a{display:none}#m5.on .b{display:block;color:rgba(255,255,255,.78)}
@@ -408,14 +410,14 @@ body.hb #world .cp.hero,body.hb #world .composer[data-st="0"],body.hb #you0,body
 <main>
 <section id="journey" aria-label="The life of one AI request">
  <div id="stage">
-  <div id="heroB" aria-hidden="false"><img class="sph" src="assets/hiw/sphere.webp?r=49" alt=""><div class="hb-copy"><h1>This is you.<br>One AI request.</h1><p>Scroll to leave the editor. Nautili names you, checks you, routes you and brings you back with an answer.</p><div class="hb-ctas"><a class="btn btn-p" href="#" id="hbGo">Start the trip ↓</a><a class="btn btn-s" href="#">Book a demo</a></div></div></div>
+  <div id="heroB" aria-hidden="false"><img class="sph" src="assets/hiw/sphere.webp?r=52" alt=""><div class="hb-copy"><h1>This is you.<br>One AI request.</h1><p>Scroll to leave the editor. Nautili names you, checks you, routes you and brings you back with an answer.</p><div class="hb-ctas"><a class="btn btn-p" href="#" id="hbGo">Start the trip ↓</a><a class="btn btn-s" href="#">Book a demo</a></div></div></div>
   <div id="many" aria-hidden="true"><div class="mh"><h2>One request.<br><span>Any model, any provider.</span></h2><p>Behind one endpoint, the same request can go to Anthropic, OpenAI, Google, Meta, Mistral and 50 more providers. Nautili picks, you don’t rewire.</p></div><svg></svg></div>
   <div id="world">
    
-   <img class="dish" src="assets/hiw/dish.webp?r=49" alt="" style="left:650px;top:1224px"><img class="dish" src="assets/hiw/dish.webp?r=49" alt="" style="left:3670px;top:4829px">
-   <div id="ball"><img class="main" src="assets/hiw/ball.webp?r=49" alt=""></div>
-   <div id="ghost"><img src="assets/hiw/drop_ghost.webp?r=49" alt=""></div>
-   <div id="grey"><img src="assets/hiw/drop_grey.webp?r=49" alt=""></div>
+   <img class="dish" src="assets/hiw/dish.webp?r=52" alt="" style="left:650px;top:1224px"><img class="dish" id="dishEnd" src="assets/hiw/dish.webp?r=52" alt="" style="left:3670px;top:4829px">
+   <div id="ball"><img class="main" src="assets/hiw/ball.webp?r=52" alt=""></div>
+   <div id="ghost"><img src="assets/hiw/drop_ghost.webp?r=52" alt=""></div>
+   <div id="grey"><img src="assets/hiw/drop_grey.webp?r=52" alt=""></div>
    <i class="rip" id="ripA" style="left:1010px;top:1330px"></i><i class="rip b" id="ripB" style="left:1010px;top:1330px"></i>
 
    <!-- 00 hero -->
@@ -460,7 +462,7 @@ body.hb #world .cp.hero,body.hb #world .composer[data-st="0"],body.hb #you0,body
 
    <!-- 06 tested -->
    <div class="cp" data-st="6" id="evaluation" style="left:2976px;top:3750px"><h2 class="h2 split">A copy of you gets tested.<br><span>Nothing changes until it passes.</span></h2><p class="lead rv">Trials replay real traffic on a candidate model and score it against your bar. When one passes, routing can switch.</p></div>
-   <img class="evp" src="assets/hiw/evals_pill@2x.webp?r=49" alt="" style="left:3190px;top:4204px"><div class="evr" id="ev6" style="left:3274px;top:4320px"><div class="rg"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="evg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FB3D6"/><stop offset="1" stop-color="#2F5F7E"/></linearGradient></defs><circle cx="50" cy="50" r="46" fill="none" stroke="#E4ECF1" stroke-width="7"/><circle id="arc6" cx="50" cy="50" r="46" fill="none" stroke="url(#evg)" stroke-width="7" stroke-linecap="round" stroke-dasharray="289.03" stroke-dashoffset="289.03" transform="rotate(-90 50 50)"/></svg><b id="n6">0</b></div><div class="tx"><h6>EVALS · TRIAL</h6><p>97 of 100 replays<br>passed your bar</p><em><i></i>kept · candidate B</em></div></div>
+   <img class="evp" src="assets/hiw/evals_pill@2x.webp?r=52" alt="" style="left:3190px;top:4204px"><div class="evr" id="ev6" style="left:3274px;top:4320px"><div class="rg"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="evg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FB3D6"/><stop offset="1" stop-color="#2F5F7E"/></linearGradient></defs><circle cx="50" cy="50" r="46" fill="none" stroke="#E4ECF1" stroke-width="7"/><circle id="arc6" cx="50" cy="50" r="46" fill="none" stroke="url(#evg)" stroke-width="7" stroke-linecap="round" stroke-dasharray="289.03" stroke-dashoffset="289.03" transform="rotate(-90 50 50)"/></svg><b id="n6">0</b></div><div class="tx"><h6>EVALS · TRIAL</h6><p>97 of 100 replays<br>passed your bar</p><em><i></i>kept · candidate B</em></div></div>
 
    <!-- 07 answer -->
    <div class="cp" data-st="7" id="compatibility" style="left:2976px;top:4650px"><h2 class="h2 split">You come back<br><span>with an answer.</span></h2><p class="lead rv">Streaming, tool calls and errors look exactly like the provider’s. And you were one of 41,862 requests today.</p></div>
@@ -537,7 +539,7 @@ const V=[[0,0],[0,900],[0,1800],[1440,1800],[1440,2700],[1440,3600],[2880,3600],
 const NAMES=['Enter','Connect','Get a name','Leave secrets','Get checked','Get routed','Get tested','Answer'];
 const world=$('#world'),ball=$('#ball'),stage=$('#stage'),journey=$('#journey');
 // tiles
-(()=>{const hi=(devicePixelRatio||1)>1.4&&innerWidth>700;let html='';for(let k=0;k<9;k++){const m=TILE[k];['b','f'].forEach(p=>{const r=m[p];if(!r)return;html+=`<img class="t ${p==='f'?'front':''}" src="assets/hiw/w/t${k}${p}${hi?'@2x':''}.webp?r=49" alt="" style="left:${V[k][0]+r[0]}px;top:${V[k][1]+r[1]}px;width:${r[2]}px;height:${r[3]}px;z-index:${p==='f'?3:1}">`})}world.insertAdjacentHTML('afterbegin',html)})();
+(()=>{const hi=(devicePixelRatio||1)>1.4&&innerWidth>700;let html='';for(let k=0;k<9;k++){const m=TILE[k];['b','f'].forEach(p=>{const r=m[p];if(!r)return;html+=`<img class="t ${p==='f'?'front':''}" src="assets/hiw/w/t${k}${p}${hi?'@2x':''}.webp?r=52" alt="" style="left:${V[k][0]+r[0]}px;top:${V[k][1]+r[1]}px;width:${r[2]}px;height:${r[3]}px;z-index:${p==='f'?3:1}">`})}world.insertAdjacentHTML('afterbegin',html)})();
 // path + arclength
 const STEP=8,NP=PATH.length,LEN=(NP-1)*STEP;
 const at=s=>{const f=clamp(s/LEN)*(NP-1),i=Math.min(NP-2,Math.floor(f)),u=f-i;return [lerp(PATH[i][0],PATH[i+1][0],u),lerp(PATH[i][1],PATH[i+1][1],u)]};
@@ -557,7 +559,7 @@ function fit(){if(!PH){sc=clamp(Math.min(W/1440,H/900),.62,1.35);ox=(W-1440*sc)/
 const rail=$('#rail');NAMES.concat(['Zoom out']).forEach((n,i)=>{const a=document.createElement('a');a.href='#';a.innerHTML=`<span>${n}</span>`;a.onclick=e=>{e.preventDefault();let top;if(i<8){const f=KF.find(k=>k[1]===SS[i]);top=journey.offsetTop+(i?f[0]+H*.25+BSf():0)}else top=journey.offsetTop+Y9b+H*.1+BSf();scrollTo({top,behavior:'smooth'})};rail.appendChild(a)});const rl=$$('a',rail);
 // phone copy overlay: clone each station's copy
 const pc=$('#pcopy');$$('#world .cp').forEach(c=>{const d=c.cloneNode(true);d.removeAttribute('style');d.removeAttribute('id');pc.appendChild(d)});const pcs=$$('.cp',pc),wcs=$$('#world .cp');pcs.forEach((c,i)=>{if(wcs[i].classList.contains('hero'))c.classList.add('pc-hero')});
-const ZT=[['Kron · Platform','claude-sonnet-4.5 · $0.004'],['Ana · Growth','gpt-5 · $0.011'],['support-bot · CX','gemini-2.5-flash · $0.001'],['Sam · Data','claude-haiku-4.5 · $0.002'],['ci-runner · Infra','claude-sonnet-4.5 · $0.006'],['Lee · Sales','gpt-5-mini · $0.001']];const CROWD=[];(()=>{const cr=$('#crowd');for(let i=0;i<12;i++){const im=document.createElement('img');im.src='assets/hiw/ball.webp?r=49';im.alt='';cr.appendChild(im);CROWD.push(im);if(i%2===1){const t=document.createElement('div');t.className='ztag';const d=ZT[(i>>1)%ZT.length];t.innerHTML=`<b>${d[0]}</b><span>${d[1]}</span>`;cr.appendChild(t);im._tag=t}}})();
+const ZT=[['Kron · Platform','claude-sonnet-4.5 · $0.004'],['Ana · Growth','gpt-5 · $0.011'],['support-bot · CX','gemini-2.5-flash · $0.001'],['Sam · Data','claude-haiku-4.5 · $0.002'],['ci-runner · Infra','claude-sonnet-4.5 · $0.006'],['Lee · Sales','gpt-5-mini · $0.001']];const CROWD=[];(()=>{const cr=$('#crowd');for(let i=0;i<12;i++){const im=document.createElement('img');im.src='assets/hiw/ball.webp?r=52';im.alt='';cr.appendChild(im);CROWD.push(im);if(i%2===1){const t=document.createElement('div');t.className='ztag';const d=ZT[(i>>1)%ZT.length];t.innerHTML=`<b>${d[0]}</b><span>${d[1]}</span>`;cr.appendChild(t);im._tag=t}}})();
 // state
 let TRIALP=null,sDisp=0,prev=at(0),tReach=new Array(8).fill(null),formed=false,lastT=performance.now();
 const Q0='Summarize last quarter’s churn for the board deck',ANS='Churn fell to 3.1% in Q3. Three accounts drove most of it, all on the legacy plan. Suggested slide: one chart of monthly churn with those three called out.';
@@ -576,9 +578,9 @@ function journeyFrame(now,dt){
   let cx,cy,wcx,wcy;if(!PH){const o0=OFF[leg],o1=OFF[Math.min(7,leg+1)],e=eio(lt);cx=bx-lerp(o0[0],o1[0],e);cy=by-lerp(o0[1],o1[1],e);if(s>=SS[7]){cx=bx-OFF[7][0];cy=by-OFF[7][1]}
     cy+=380*p8d;wcx=cx+720;wcy=cy+450}
   else{wcx=bx;wcy=by-(H*.18)/sc+380*p8d}
-  const scE=sc*(PH?.5:.72),z=zpd,scz=Math.exp(lerp(Math.log(sc),Math.log(scE),z)),ez=eio(z);
-  const zc_=$('#zcopy');let zcy=4260;if(!PH){const zt=zc_.offsetTop+zc_.offsetHeight+44;zcy=4030-(zt-H/2)/scE;const zl=W/2+(2540-3150)*scE+56;zc_.style.left=Math.max(96,zl)+'px';zc_.style.width=Math.min(760,W-Math.max(96,zl)-40)+'px'}
-  const tcx=lerp(wcx,PH?3330:3150,ez),tcy=lerp(wcy,zcy,ez);
+  const ZE=zEnd(),scE=ZE.s,z=zpd,scz=Math.exp(lerp(Math.log(sc),Math.log(scE),z)),ez=eio(z);
+  const zc_=$('#zcopy');let zcy=4260;if(!PH){const zt=zc_.offsetTop+zc_.offsetHeight+44;zcy=4030-(zt-H/2)/scE;const zl=W/2+(2540-ZE.x)*scE+56;zc_.style.left=Math.max(96,zl)+'px';zc_.style.width=Math.min(760,W-Math.max(96,zl)-40)+'px'}
+  const tcx=lerp(wcx,ZE.x,ez),tcy=lerp(wcy,zcy,ez);
   world.style.transform=`translate(${W/2-tcx*scz}px,${H/2-tcy*scz}px) scale(${scz})`;world.classList.toggle('zo',z>.12);
   if(z>.985&&!PH){const e=W/2-tcx*scz;if(!window.ZEND||Math.abs(ZEND.a-scz)>.0005||Math.abs(ZEND.e-e)>.5){window.ZEND={a:scz,e};if(window.buildFaqFx)buildFaqFx()}}
   // keep each station's copy at least 72px from the left edge of the screen (desktop)
@@ -645,21 +647,22 @@ function manyFrame(y0,s,sx,sy,scz){const inn=HB?clamp((y0/BSA()-.86)/.12):clamp(
 /* ===== Zoom-out to FAQ: the world's pipes continue into the FAQ exactly where the zoom-out leaves them ===== */
 const faqx=$('#faqx'),fx=$('#fx');let FV=localStorage.getItem('hiwFaq2')||'t4';
 const PIPES=[[2060,120],[2450,120],[4030,176]];const WHO=['KRON · PLATFORM','ANA · GROWTH','SAM · DATA','LEE · SALES'];
-function faqGeo(){const scE0=sc*(PH?.5:.72),tcx=PH?3330:3150;const Z=window.ZEND||{a:scE0,e:W/2-tcx*scE0};const X=wx=>Z.e+wx*Z.a;
+function faqGeo(){const ZE=zEnd(),scE0=ZE.s,tcx=ZE.x;const Z=window.ZEND||{a:scE0,e:W/2-tcx*scE0};const X=wx=>Z.e+wx*Z.a;
   return PIPES.map(([wx,pw])=>{const w=pw*Z.a*(pw>150?1.241:1.372);return {x:X(wx)-w/2,w,c:X(wx),m:pw>150,pw:pw*Z.a}})}
 // balls sit beside each question; they follow the questions when one opens (the pipes never change)
 function placeBalls(){if(FV!=='t1')return;const fr=faqx.getBoundingClientRect();$$('#fx .fb.q').forEach((b,i)=>{const d=$$('#faq .qa')[i];if(!d)return;const r=d.querySelector('button').getBoundingClientRect();const y=r.top+r.height/2-fr.top;b.style.top=(y-b.offsetHeight/2)+'px';const t=$$('#fx .ft')[i];if(t)t.style.top=y+'px'})}
-window.buildFaqFx=buildFaqFx;function buildFaqFx(){const geo=faqGeo(),t4=FV==='t4';let html='';
+window.buildFaqFx=buildFaqFx;function zEnd(){if(PH)return {s:sc*.5,x:3330};const L=1960,R=4440;return {s:Math.min(sc*.72,(W-110)/(R-L)),x:(L+R)/2}}
+function buildFaqFx(){const geo=faqGeo(),t4=FV==='t4';let html='';
   if(!t4){// pipe length is set once from the closed list, so opening a question never stretches them
     const fr=faqx.getBoundingClientRect(),list=$('#faq .fl').getBoundingClientRect(),ph=Math.max(list.bottom-fr.top,fr.height-160)+120;
     fx.style.setProperty('--ph',ph+'px');const main=geo[2];
-    geo.forEach(g=>{html+=`<i class="fp${g.m?' m':''}" style="left:${g.x}px;width:${g.w}px;height:${ph}px"></i>`});
+    geo.forEach(g=>{const up=g.m?150:0;html+=`<i class="fp${g.m?' m':''}" style="left:${g.x}px;width:${g.w}px;top:${-up}px;height:${ph+up}px"></i>`});
     const bs=Math.min(46,main.pw*.62);$$('#faq .qa').forEach((d,i)=>{html+=`<i class="fb q" style="--bs:${bs}px;left:${main.c}px;top:0"></i>`;const tx=main.x+main.w+10;if(tx+150<W)html+=`<span class="ft" style="left:${tx}px;top:0">${WHO[i]} ASKED</span>`});
     geo.slice(0,2).forEach((g,i)=>{const b2=Math.min(40,g.pw*.62);html+=`<i class="fb drift" style="--bs:${b2}px;left:${g.c}px;top:0;animation-delay:${-i*5.3}s"></i>`});
     {const gL=geo[1].x+geo[1].w,gR=main.x,M=Math.max(56,(gR-gL)*.07);faqx.style.setProperty('--fl',(gL+M)+'px');faqx.style.setProperty('--fr',(W-gR+M)+'px')}
   }else{// each pipe ends in a dish (like the world's end dish) and rings spread out from it
     const drop=PH?40:120;let maxRy=0;
-    geo.forEach((g,i)=>{const gap=Math.min(...geo.filter(h=>h!==g).map(h=>Math.abs(h.c-g.c))),k0=g.pw/176,dw=Math.min(720*k0,gap*.66),k=dw/720,dh=232*k,top=drop-106*k;html+=`<i class="fp${g.m?' m':''}" style="left:${g.x}px;width:${g.w}px;height:${drop+4}px"></i><img class="dish4" src="assets/hiw/dish.webp?r=49" alt="" style="left:${g.c-dw/2}px;top:${top}px;width:${dw}px;height:${dh}px">`;
+    geo.forEach((g,i)=>{const gap=Math.min(...geo.filter(h=>h!==g).map(h=>Math.abs(h.c-g.c))),k0=g.pw/176,dw=Math.min(720*k0,gap*.66),k=dw/720,dh=232*k,top=drop-106*k;const up=g.m?150:0;html+=`<i class="fp${g.m?' m':''}" style="left:${g.x}px;width:${g.w}px;top:${-up}px;height:${drop+4+up}px"></i><img class="dish4" src="assets/hiw/dish.webp?r=52" alt="" style="left:${g.c-dw/2}px;top:${top}px;width:${dw}px;height:${dh}px">`;
       const R=Math.max(dw,260)*2.4,Ry=R*.18;maxRy=Math.max(maxRy,Ry);for(let k2=0;k2<4;k2++)html+=`<i class="ring4" style="left:${g.c}px;top:${drop+6*k}px;width:${R*2}px;height:${Ry*2}px;animation-delay:${-(k2*1.4+i*.7)}s"></i>`});
     html+=`<div class="pool" style="top:${drop}px"></div>`;faqx.style.setProperty('--fl','48px');faqx.style.setProperty('--fr','48px');faqx.style.setProperty('--t4top',(drop+Math.max(260,maxRy*.9+140))+'px')}
   fx.innerHTML=html;faqx.classList.add('in');placeBalls()}
