@@ -14,7 +14,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Providers"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between Managed and BYOK?", "acceptedAnswer": {"@type": "Answer", "text": "Managed uses Nautili-issued credentials, so there is nothing to set up with the provider. BYOK registers your own provider key, and requests go to the provider under your account."}}, {"@type": "Question", "name": "Which provider is cheapest for a model?", "acceptedAnswer": {"@type": "Answer", "text": "Each model page lists every provider that serves it with its price per 1M tokens, cheapest first. Routing profiles can send each request to the cheapest one that passes your rules."}}, {"@type": "Question", "name": "What happens if a provider is down?", "acceptedAnswer": {"@type": "Answer", "text": "Nautili falls back to the next provider your routing profile allows, so requests keep working."}}, {"@type": "Question", "name": "Can I limit which providers my team uses?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Model access rules decide which providers and regions each team can use, and run before the request is sent."}}]}]}</script>
 </head>
 <body>
-<script src="assets/site/nav.js?r=6" data-nav="resources"></script>
+<script src="assets/site/nav.js?r=8" data-nav="resources"></script>
 <main>
 
 <section class="wrap hero idx">
@@ -81,7 +81,7 @@
 <footer class="gfoot">
  <div class="gf">
   <div class="gf-a ch dark1"><img src="assets/nautili.svg" alt="nautili" width="93" height="28" style="filter:brightness(0) invert(1)"><p class="gf-tag">The AI gateway for knowing, controlling and cutting AI spend.</p><p class="gf-small">Built by DevZero · © 2026 Nautili</p></div>
-  <div class="gf-b ch pearl"><h5>Product</h5><a href="how-it-works.html">How it works</a><a href="#">Spend attribution</a><a href="#">Budgets and access</a><a href="#">Trials and routing</a><a href="#">Nautili Harness</a><a href="#">Security</a><a href="index.html#pricing">Pricing</a></div>
+  <div class="gf-b ch pearl"><h5>Product</h5><a href="how-it-works.html">How it works</a><a href="spend-attribution.html">Spend attribution</a><a href="#">Budgets and access</a><a href="#">Trials and routing</a><a href="#">Nautili Harness</a><a href="#">Security</a><a href="index.html#pricing">Pricing</a></div>
   <div class="gf-c ch lilac"><h5>Solutions</h5><a href="#">Engineering leaders</a><a href="#">Platform teams</a><a href="#">AI product teams</a><a href="#">Claude Code for teams</a><a href="#">Cursor for teams</a><a href="#">Codex for teams</a></div>
   <div class="gf-d ch mint"><h5>Resources</h5><div class="gf-cols"><a href="#">Docs</a><a href="#">Guides</a><a href="#">Blog</a><a href="#">Compare gateways</a><a href="models.html">Models</a><a href="providers.html">Providers</a><a href="#">About</a><a href="#">Careers</a></div></div>
   <a class="gf-e ch dark2" href="#"><h5>Get started</h5><span>Point one URL at Nautili.</span><em>Try it free →</em></a>

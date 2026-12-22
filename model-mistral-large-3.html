@@ -14,7 +14,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Models", "item": "https://nautili.ai/models"}, {"@type": "ListItem", "position": 2, "name": "Mistral", "item": "https://nautili.ai/providers/mistral"}, {"@type": "ListItem", "position": 3, "name": "Mistral Large 3"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does Mistral Large 3 cost?", "acceptedAnswer": {"@type": "Answer", "text": "It costs $2.00 per 1M input tokens and $6.00 per 1M output tokens. All prices are provider list prices and do not include Nautili plan fees."}}, {"@type": "Question", "name": "Which providers serve Mistral Large 3?", "acceptedAnswer": {"@type": "Answer", "text": "3 providers serve it: Amazon Bedrock, Azure and Mistral. All 3 charge the same list price."}}, {"@type": "Question", "name": "What is the context window of Mistral Large 3?", "acceptedAnswer": {"@type": "Answer", "text": "128K tokens, with up to 32K output tokens per request."}}, {"@type": "Question", "name": "What can Mistral Large 3 do?", "acceptedAnswer": {"@type": "Answer", "text": "It accepts text and returns text and supports tool use and structured output. Its weights are open, so several providers can host it."}}, {"@type": "Question", "name": "How do I call Mistral Large 3 through Nautili?", "acceptedAnswer": {"@type": "Answer", "text": "Point your SDK at your Nautili gateway URL and use the model name mistralai/mistral-large-3. Nautili records the cost of each request and routes it to the provider your routing profile picks."}}]}]}</script>
 </head>
 <body>
-<script src="assets/site/nav.js?r=6" data-nav="resources"></script>
+<script src="assets/site/nav.js?r=8" data-nav="resources"></script>
 <main>
 
 <section class="wrap hero">
@@ -61,7 +61,7 @@
 
 <section class="wrap two">
  <div><h2 class="h2">Call it through Nautili.</h2><p class="sub">Keep the SDK you use. Change the base URL, keep the model name. Nautili records the cost of each request and who sent it.</p>
-  <div class="side-links"><a class="lnk" href="#">Attribute spend to a person, team or project</a><a class="lnk" href="#">Routing profiles</a><a class="lnk" href="how-it-works.html">How a request moves through Nautili</a></div></div>
+  <div class="side-links"><a class="lnk" href="spend-attribution.html">Attribute spend to a person, team or project</a><a class="lnk" href="#">Routing profiles</a><a class="lnk" href="how-it-works.html">How a request moves through Nautili</a></div></div>
  <div>
   <div class="glass code">
    <div class="code-bar"><div class="tabs"><button type="button" class="on">Python</button><button type="button">TypeScript</button><button type="button">cURL</button></div><button class="copy" type="button" aria-label="Copy code" data-copy=""><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" stroke-linecap="round"/></svg></button></div>
@@ -101,7 +101,7 @@
 <footer class="gfoot">
  <div class="gf">
   <div class="gf-a ch dark1"><img src="assets/nautili.svg" alt="nautili" width="93" height="28" style="filter:brightness(0) invert(1)"><p class="gf-tag">The AI gateway for knowing, controlling and cutting AI spend.</p><p class="gf-small">Built by DevZero · © 2026 Nautili</p></div>
-  <div class="gf-b ch pearl"><h5>Product</h5><a href="how-it-works.html">How it works</a><a href="#">Spend attribution</a><a href="#">Budgets and access</a><a href="#">Trials and routing</a><a href="#">Nautili Harness</a><a href="#">Security</a><a href="index.html#pricing">Pricing</a></div>
+  <div class="gf-b ch pearl"><h5>Product</h5><a href="how-it-works.html">How it works</a><a href="spend-attribution.html">Spend attribution</a><a href="#">Budgets and access</a><a href="#">Trials and routing</a><a href="#">Nautili Harness</a><a href="#">Security</a><a href="index.html#pricing">Pricing</a></div>
   <div class="gf-c ch lilac"><h5>Solutions</h5><a href="#">Engineering leaders</a><a href="#">Platform teams</a><a href="#">AI product teams</a><a href="#">Claude Code for teams</a><a href="#">Cursor for teams</a><a href="#">Codex for teams</a></div>
   <div class="gf-d ch mint"><h5>Resources</h5><div class="gf-cols"><a href="#">Docs</a><a href="#">Guides</a><a href="#">Blog</a><a href="#">Compare gateways</a><a href="models.html">Models</a><a href="providers.html">Providers</a><a href="#">About</a><a href="#">Careers</a></div></div>
   <a class="gf-e ch dark2" href="#"><h5>Get started</h5><span>Point one URL at Nautili.</span><em>Try it free →</em></a>
