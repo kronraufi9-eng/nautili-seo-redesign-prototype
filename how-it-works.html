@@ -282,7 +282,7 @@ body.hb #world .cp.hero,body.hb #world .composer[data-st="0"],body.hb #you0,body
 #fx{position:absolute;inset:0;pointer-events:none;z-index:1}
 #fx .fp{position:absolute;top:0;background:url(assets/hiw/pipe_branch.png?r=35) 0 0/100% 4px repeat-y}#fx .fp.m{background-image:url(assets/hiw/pipe_main.png?r=35)}
 #faqx.t1 #fx .fp{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 220px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 220px),transparent)}
-#fx .fb{position:absolute;width:var(--bs,40px);height:var(--bs,40px);margin-left:calc(var(--bs,40px) / -2);background:url(assets/hiw/ball.webp?r=45) center/170% no-repeat;border-radius:50%;opacity:0;transition:opacity .6s,top .5s var(--ease)}
+#fx .fb{position:absolute;width:var(--bs,40px);height:var(--bs,40px);margin-left:calc(var(--bs,40px) / -2);background:url(assets/hiw/ball.webp?r=49) center/170% no-repeat;border-radius:50%;opacity:0;transition:opacity .6s,top .5s var(--ease)}
 #fx .ft{position:absolute;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.85);border:1px solid #fff;box-shadow:0 10px 24px -14px rgba(47,95,126,.4);font:10.5px "Chivo Mono",monospace;letter-spacing:.06em;color:var(--steel);white-space:nowrap;transform:translateY(-50%);opacity:0;transition:opacity .6s,top .5s var(--ease)}
 #faqx.in #fx .fb,#faqx.in #fx .ft{opacity:1}
 #fx .drift{animation:fdrift 11s linear infinite}
@@ -306,6 +306,7 @@ body.hb #world .cp.hero,body.hb #world .composer[data-st="0"],body.hb #you0,body
 .cap5 span{display:block;font:12px var(--mono);color:var(--ink-3);margin-top:2px;transition:color .6s}
 .cap5 .b{display:none}
 #m5.in{translate:-50% 0}
+#world.zo .anc,#world.zo .ld,#world.zo .cap5,#world.zo .job5{opacity:0!important;transition:opacity .6s!important}
 #m5.on{background:var(--steel);border-color:rgba(255,255,255,.25);box-shadow:0 22px 40px -16px rgba(47,95,126,.55)}
 #m5.on b{color:#fff}#m5.on .a{display:none}#m5.on .b{display:block;color:rgba(255,255,255,.78)}
 .anc{position:absolute;z-index:4;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;border:2px solid rgba(47,95,126,.7);opacity:0;transition:opacity .6s .3s}
@@ -339,7 +340,11 @@ body.hb #world .cp.hero,body.hb #world .composer[data-st="0"],body.hb #you0,body
 #many .mh h2 span{color:var(--ink-3)}
 #many .mh p{margin:14px auto 0;max-width:560px;font-size:16px;line-height:1.55;color:var(--ink-2)}
 #many svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
-#many svg path{fill:none;stroke:rgba(47,95,126,.38);stroke-width:1.2;stroke-dasharray:3 5}
+#many svg .ml{fill:none;stroke:rgba(47,95,126,.22);stroke-width:1.3}
+#many svg .mp{fill:none;stroke:#7FB3D6;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:.07 .93;animation:mpulse 2.6s cubic-bezier(.45,.05,.55,.95) infinite}
+#many svg .mp:nth-of-type(odd){animation-delay:-1.3s}
+@keyframes mpulse{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+#many svg .md{fill:url(#mrim);stroke:rgba(47,95,126,.5);stroke-width:1.2}
 #many .lg{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(255,255,255,.9);border:1px solid #fff;box-shadow:0 10px 22px -10px rgba(47,95,126,.4);display:grid;place-items:center;transition:transform .6s var(--ease),opacity .6s}
 #many .lg img{width:22px;height:22px;object-fit:contain}
 #many .lg em{position:absolute;top:52px;left:50%;transform:translateX(-50%);font:10.5px var(--mono);font-style:normal;color:var(--ink-3);white-space:nowrap}
@@ -403,14 +408,14 @@ body.hb #world .cp.hero,body.hb #world .composer[data-st="0"],body.hb #you0,body
 <main>
 <section id="journey" aria-label="The life of one AI request">
  <div id="stage">
-  <div id="heroB" aria-hidden="false"><img class="sph" src="assets/hiw/sphere.webp?r=45" alt=""><div class="hb-copy"><h1>This is you.<br>One AI request.</h1><p>Scroll to leave the editor. Nautili names you, checks you, routes you and brings you back with an answer.</p><div class="hb-ctas"><a class="btn btn-p" href="#" id="hbGo">Start the trip ↓</a><a class="btn btn-s" href="#">Book a demo</a></div></div></div>
+  <div id="heroB" aria-hidden="false"><img class="sph" src="assets/hiw/sphere.webp?r=49" alt=""><div class="hb-copy"><h1>This is you.<br>One AI request.</h1><p>Scroll to leave the editor. Nautili names you, checks you, routes you and brings you back with an answer.</p><div class="hb-ctas"><a class="btn btn-p" href="#" id="hbGo">Start the trip ↓</a><a class="btn btn-s" href="#">Book a demo</a></div></div></div>
   <div id="many" aria-hidden="true"><div class="mh"><h2>One request.<br><span>Any model, any provider.</span></h2><p>Behind one endpoint, the same request can go to Anthropic, OpenAI, Google, Meta, Mistral and 50 more providers. Nautili picks, you don’t rewire.</p></div><svg></svg></div>
   <div id="world">
    
-   <img class="dish" src="assets/hiw/dish.webp?r=45" alt="" style="left:650px;top:1224px"><img class="dish" src="assets/hiw/dish.webp?r=45" alt="" style="left:3670px;top:4829px">
-   <div id="ball"><img class="main" src="assets/hiw/ball.webp?r=45" alt=""></div>
-   <div id="ghost"><img src="assets/hiw/drop_ghost.webp?r=45" alt=""></div>
-   <div id="grey"><img src="assets/hiw/drop_grey.webp?r=45" alt=""></div>
+   <img class="dish" src="assets/hiw/dish.webp?r=49" alt="" style="left:650px;top:1224px"><img class="dish" src="assets/hiw/dish.webp?r=49" alt="" style="left:3670px;top:4829px">
+   <div id="ball"><img class="main" src="assets/hiw/ball.webp?r=49" alt=""></div>
+   <div id="ghost"><img src="assets/hiw/drop_ghost.webp?r=49" alt=""></div>
+   <div id="grey"><img src="assets/hiw/drop_grey.webp?r=49" alt=""></div>
    <i class="rip" id="ripA" style="left:1010px;top:1330px"></i><i class="rip b" id="ripB" style="left:1010px;top:1330px"></i>
 
    <!-- 00 hero -->
@@ -455,7 +460,7 @@ body.hb #world .cp.hero,body.hb #world .composer[data-st="0"],body.hb #you0,body
 
    <!-- 06 tested -->
    <div class="cp" data-st="6" id="evaluation" style="left:2976px;top:3750px"><h2 class="h2 split">A copy of you gets tested.<br><span>Nothing changes until it passes.</span></h2><p class="lead rv">Trials replay real traffic on a candidate model and score it against your bar. When one passes, routing can switch.</p></div>
-   <img class="evp" src="assets/hiw/evals_pill@2x.webp?r=45" alt="" style="left:3190px;top:4204px"><div class="evr" id="ev6" style="left:3274px;top:4320px"><div class="rg"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="evg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FB3D6"/><stop offset="1" stop-color="#2F5F7E"/></linearGradient></defs><circle cx="50" cy="50" r="46" fill="none" stroke="#E4ECF1" stroke-width="7"/><circle id="arc6" cx="50" cy="50" r="46" fill="none" stroke="url(#evg)" stroke-width="7" stroke-linecap="round" stroke-dasharray="289.03" stroke-dashoffset="289.03" transform="rotate(-90 50 50)"/></svg><b id="n6">0</b></div><div class="tx"><h6>EVALS · TRIAL</h6><p>97 of 100 replays<br>passed your bar</p><em><i></i>kept · candidate B</em></div></div>
+   <img class="evp" src="assets/hiw/evals_pill@2x.webp?r=49" alt="" style="left:3190px;top:4204px"><div class="evr" id="ev6" style="left:3274px;top:4320px"><div class="rg"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="evg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FB3D6"/><stop offset="1" stop-color="#2F5F7E"/></linearGradient></defs><circle cx="50" cy="50" r="46" fill="none" stroke="#E4ECF1" stroke-width="7"/><circle id="arc6" cx="50" cy="50" r="46" fill="none" stroke="url(#evg)" stroke-width="7" stroke-linecap="round" stroke-dasharray="289.03" stroke-dashoffset="289.03" transform="rotate(-90 50 50)"/></svg><b id="n6">0</b></div><div class="tx"><h6>EVALS · TRIAL</h6><p>97 of 100 replays<br>passed your bar</p><em><i></i>kept · candidate B</em></div></div>
 
    <!-- 07 answer -->
    <div class="cp" data-st="7" id="compatibility" style="left:2976px;top:4650px"><h2 class="h2 split">You come back<br><span>with an answer.</span></h2><p class="lead rv">Streaming, tool calls and errors look exactly like the provider’s. And you were one of 41,862 requests today.</p></div>
@@ -498,7 +503,7 @@ const eo=t=>1-Math.pow(1-clamp(t),3),eio=t=>{t=clamp(t);return t<.5?4*t*t*t:1-Ma
 const seg=(t,a,b)=>clamp((t-a)/(b-a));
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let W=innerWidth,H=innerHeight,PH=W<=700;
-let HB=(new URLSearchParams(location.search).get('hero')||localStorage.getItem('hiwHero')||'a')==='b';const BSf=()=>HB?H*.9:0;document.body.classList.toggle('hb',HB);
+let HB=(new URLSearchParams(location.search).get('hero')||localStorage.getItem('hiwHero2')||'b')==='b';const BSA=()=>H*.9,BSf=()=>HB?H*.9+H*.85:0;/* .9H dome to ball, then .85H hold on 'any model, any provider' */ document.body.classList.toggle('hb',HB);
 const T0=performance.now();
 Promise.race([Promise.all([document.fonts.ready,new Promise(r=>setTimeout(r,1400))]),new Promise(r=>setTimeout(r,3500))]).then(()=>document.documentElement.classList.add('ready'));
 /* word split */
@@ -532,7 +537,7 @@ const V=[[0,0],[0,900],[0,1800],[1440,1800],[1440,2700],[1440,3600],[2880,3600],
 const NAMES=['Enter','Connect','Get a name','Leave secrets','Get checked','Get routed','Get tested','Answer'];
 const world=$('#world'),ball=$('#ball'),stage=$('#stage'),journey=$('#journey');
 // tiles
-(()=>{const hi=(devicePixelRatio||1)>1.4&&innerWidth>700;let html='';for(let k=0;k<9;k++){const m=TILE[k];['b','f'].forEach(p=>{const r=m[p];if(!r)return;html+=`<img class="t ${p==='f'?'front':''}" src="assets/hiw/w/t${k}${p}${hi?'@2x':''}.webp?r=45" alt="" style="left:${V[k][0]+r[0]}px;top:${V[k][1]+r[1]}px;width:${r[2]}px;height:${r[3]}px;z-index:${p==='f'?3:1}">`})}world.insertAdjacentHTML('afterbegin',html)})();
+(()=>{const hi=(devicePixelRatio||1)>1.4&&innerWidth>700;let html='';for(let k=0;k<9;k++){const m=TILE[k];['b','f'].forEach(p=>{const r=m[p];if(!r)return;html+=`<img class="t ${p==='f'?'front':''}" src="assets/hiw/w/t${k}${p}${hi?'@2x':''}.webp?r=49" alt="" style="left:${V[k][0]+r[0]}px;top:${V[k][1]+r[1]}px;width:${r[2]}px;height:${r[3]}px;z-index:${p==='f'?3:1}">`})}world.insertAdjacentHTML('afterbegin',html)})();
 // path + arclength
 const STEP=8,NP=PATH.length,LEN=(NP-1)*STEP;
 const at=s=>{const f=clamp(s/LEN)*(NP-1),i=Math.min(NP-2,Math.floor(f)),u=f-i;return [lerp(PATH[i][0],PATH[i+1][0],u),lerp(PATH[i][1],PATH[i+1][1],u)]};
@@ -552,7 +557,7 @@ function fit(){if(!PH){sc=clamp(Math.min(W/1440,H/900),.62,1.35);ox=(W-1440*sc)/
 const rail=$('#rail');NAMES.concat(['Zoom out']).forEach((n,i)=>{const a=document.createElement('a');a.href='#';a.innerHTML=`<span>${n}</span>`;a.onclick=e=>{e.preventDefault();let top;if(i<8){const f=KF.find(k=>k[1]===SS[i]);top=journey.offsetTop+(i?f[0]+H*.25+BSf():0)}else top=journey.offsetTop+Y9b+H*.1+BSf();scrollTo({top,behavior:'smooth'})};rail.appendChild(a)});const rl=$$('a',rail);
 // phone copy overlay: clone each station's copy
 const pc=$('#pcopy');$$('#world .cp').forEach(c=>{const d=c.cloneNode(true);d.removeAttribute('style');d.removeAttribute('id');pc.appendChild(d)});const pcs=$$('.cp',pc),wcs=$$('#world .cp');pcs.forEach((c,i)=>{if(wcs[i].classList.contains('hero'))c.classList.add('pc-hero')});
-const ZT=[['Kron · Platform','claude-sonnet-4.5 · $0.004'],['Ana · Growth','gpt-5 · $0.011'],['support-bot · CX','gemini-2.5-flash · $0.001'],['Sam · Data','claude-haiku-4.5 · $0.002'],['ci-runner · Infra','claude-sonnet-4.5 · $0.006'],['Lee · Sales','gpt-5-mini · $0.001']];const CROWD=[];(()=>{const cr=$('#crowd');for(let i=0;i<12;i++){const im=document.createElement('img');im.src='assets/hiw/ball.webp?r=45';im.alt='';cr.appendChild(im);CROWD.push(im);if(i%2===1){const t=document.createElement('div');t.className='ztag';const d=ZT[(i>>1)%ZT.length];t.innerHTML=`<b>${d[0]}</b><span>${d[1]}</span>`;cr.appendChild(t);im._tag=t}}})();
+const ZT=[['Kron · Platform','claude-sonnet-4.5 · $0.004'],['Ana · Growth','gpt-5 · $0.011'],['support-bot · CX','gemini-2.5-flash · $0.001'],['Sam · Data','claude-haiku-4.5 · $0.002'],['ci-runner · Infra','claude-sonnet-4.5 · $0.006'],['Lee · Sales','gpt-5-mini · $0.001']];const CROWD=[];(()=>{const cr=$('#crowd');for(let i=0;i<12;i++){const im=document.createElement('img');im.src='assets/hiw/ball.webp?r=49';im.alt='';cr.appendChild(im);CROWD.push(im);if(i%2===1){const t=document.createElement('div');t.className='ztag';const d=ZT[(i>>1)%ZT.length];t.innerHTML=`<b>${d[0]}</b><span>${d[1]}</span>`;cr.appendChild(t);im._tag=t}}})();
 // state
 let TRIALP=null,sDisp=0,prev=at(0),tReach=new Array(8).fill(null),formed=false,lastT=performance.now();
 const Q0='Summarize last quarter’s churn for the board deck',ANS='Churn fell to 3.1% in Q3. Three accounts drove most of it, all on the legacy plan. Suggested slide: one chart of monthly churn with those three called out.';
@@ -579,17 +584,17 @@ function journeyFrame(now,dt){
   // keep each station's copy at least 72px from the left edge of the screen (desktop)
   if(!PH)wcs.forEach(c=>{const L=parseFloat(c.style.left)||0;const sx=W/2+(L-tcx)*scz;const dx=(z>.12||sx<-60||sx>=72)?0:Math.min(132,72-sx)/scz;const v=dx>0.5?dx.toFixed(1)+'px 0':'';if(c._dx!==v){c._dx=v;c.style.translate=v}});
   // many requests take the same pipe
-  {const tt=now/1000,N=CROWD.length;CROWD.forEach((c,i)=>{const th=(i/N)*.8,q=clamp((z-th)/.12);if(q<=0){if(c._v){c.style.opacity=0;c._v=0}return}c._v=1;const si=(i/N*LEN+tt*300)%LEN,[x,yy]=at(si),pop=1+.3*Math.sin(Math.PI*q);const sy=H/2+(yy-tcy)*scz,edge=clamp((H-70-sy)/90);c._edge=edge;c.style.opacity=Math.min(1,q*1.4)*edge;c.style.transform=`translate(${x}px,${yy}px) scale(${(.8+(i%4)*.06)*q*pop})`;
+  {const tt=now/1000,N=CROWD.length;CROWD.forEach((c,i)=>{const th=(i/N)*.8,q=clamp((z-th)/.12);if(q<=0){if(c._v){c.style.opacity=0;c._v=0}return}c._v=1;const si=(i/N*LEN+tt*300)%LEN,[x,yy]=at(si),pop=1+.3*Math.sin(Math.PI*q);const sy=H/2+(yy-tcy)*scz,edge=clamp((H-8-sy-55*scz)/36)*(si>LEN-60?clamp((LEN-si)/60):1);c._edge=edge;c.style.opacity=Math.min(1,q*1.4)*edge;c.style.transform=`translate(${x}px,${yy}px) scale(${(.8+(i%4)*.06)*q*pop})`;
     if(c._tag){const [x2,y2]=at(si+16),hz=Math.abs(x2-x)>Math.abs(y2-yy),k=1/scz,t=c._tag;const busy=(x>3260&&x<3640&&hz)||(!hz&&yy<4080)||PH;
-      t.style.opacity=busy?0:Math.min(1,clamp((z-.6)/.3))*Math.min(1,q*1.4)*Math.min(c._edge,clamp((H-120-(H/2+(yy-tcy)*scz))/90));t.style.transform=hz?(x>3700?`translate(${x+50}px,${yy+112}px) scale(${k}) translateX(-100%)`:`translate(${x}px,${yy+112}px) scale(${k}) translateX(-50%)`):`translate(${x-104}px,${yy}px) scale(${k}) translate(-100%,-50%)`}})}
+      t.style.opacity=busy?0:Math.min(1,clamp((z-.6)/.3))*Math.min(1,q*1.4)*Math.min(c._edge,clamp((H-60-(H/2+(yy-tcy)*scz))/60));t.style.transform=hz?(x>3700?`translate(${x+50}px,${yy+112}px) scale(${k}) translateX(-100%)`:`translate(${x}px,${yy+112}px) scale(${k}) translateX(-50%)`):`translate(${x-104}px,${yy}px) scale(${k}) translate(-100%,-50%)`}})}
   CROWD.forEach(c=>{if(c._tag&&!c._v)c._tag.style.opacity=0});
   if(z>.85)zc_.classList.add('show');else if(z<.5)zc_.classList.remove('show');zc_.style.opacity=z>.5?1:0;
   // ball: forms in the hero, then stretches a little along its motion
-  const tl=now-T0;if(HB)formed=true;const hbHand=HB?clamp((y0/BSf()-.9)/.1):1;const formT=formed?1:eo(seg(tl,2500,3300));if(scrollY>8&&!formed){formed=true}if(tl>3300)formed=true;
+  const tl=now-T0;if(HB)formed=true;const hbHand=HB?clamp((y0/BSA()-.9)/.1):1;const formT=formed?1:eo(seg(tl,2500,3300));if(scrollY>8&&!formed){formed=true}if(tl>3300)formed=true;
   const vx=bx-prev[0],vy=by-prev[1],sp=Math.hypot(vx,vy);prev=[bx,by];const a=Math.atan2(vy,vx)*180/Math.PI,st=1+Math.min(.16,sp*.006);
   const g=formed?1:formT;ball.style.transform=`translate(${bx}px,${by}px) rotate(${a}deg) scale(${st*(.25+.75*g)},${(.25+.75*g)/st}) rotate(${-a}deg)`;ball.style.opacity=(s>LEN-40?clamp((LEN-s)/40):1)*(formed?1:formT)*(HB?hbHand:1);
   if(HB)heroBFrame(y0,bx,by,tcx,tcy,scz);
-  manyFrame(y0,s,W/2+(bx-tcx)*scz,H/2+(by-tcy)*scz);
+  manyFrame(y0,s,W/2+(bx-tcx)*scz,H/2+(by-tcy)*scz,scz);
   
   // hero composer types on load; send presses; prompt dims as the ball forms
   typeTo(q0,Q0,Math.round(clamp((tl-600)/1500)*Q0.length),t=>t+(tl<2400?'<b></b>':''));send.classList.toggle('press',tl>2250&&tl<2550);q0.style.opacity=tl>2500?.35:1;$('#you0').classList.toggle('in',formed&&s<40);
@@ -626,12 +631,16 @@ function resetSt(i){}
 /* ===== Enter: logos fan out around the ball (the request can go to any of them) ===== */
 const MANY=[['anthropic.svg','Anthropic'],['openai.svg','OpenAI'],['gemini.svg','Google'],['meta.svg','Meta'],['mistralai.svg','Mistral'],['deepseek.svg','DeepSeek'],['xai.svg','xAI'],['amazon-bedrock.png','Bedrock'],['azure.png','Azure']];
 const manyEl=$('#many'),manySvg=$('#many svg');MANY.forEach(([f,n])=>{const d=document.createElement('i');d.className='lg';d.innerHTML=`<img src="assets/providers/${f}" alt=""><em>${n}</em>`;manyEl.appendChild(d)});const manyLg=$$('#many .lg');
-function manyFrame(y0,s,sx,sy){const inn=HB?clamp((y0/BSf()-.86)/.12):clamp((y0-H*.18)/(H*.22));const out=1-clamp((s-40)/220);const v=PH?0:inn*out;
+manySvg.innerHTML='<defs><radialGradient id="mrim"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#BFDDF0"/></radialGradient></defs>'+MANY.map(()=>'<path class="ml"/><path class="mp" pathLength="1"/><circle class="md" r="3.2"/>').join('');
+const mL=$$('#many .ml'),mP=$$('#many .mp'),mD=$$('#many .md');
+function manyFrame(y0,s,sx,sy,scz){const inn=HB?clamp((y0/BSA()-.86)/.12):clamp((y0-H*.18)/(H*.22));const out=1-clamp((s-40)/220);const v=(PH||!HB)?0:inn*out;
   manyEl.style.opacity=v;manyEl.style.visibility=v>0.01?'visible':'hidden';if(v<=0.01)return;
-  const R=Math.min(300,W*.24,H*.34),cy=sy;$('#many .mh').style.top=Math.max(90,cy-90-Math.min(170,H*.2)-230)+'px';let d='';
-  const X=Math.min(W*.42,560),Hh=Math.min(170,H*.2);manyLg.forEach((e,i)=>{const n=manyLg.length,u=i/(n-1)*2-1,x=sx+u*X,y=cy-90-Hh*(1-u*u),k=clamp(inn*1.6-Math.abs(u)*.3);
-    e.style.left=x+'px';e.style.top=y+'px';e.style.transform=`scale(${.6+.4*k})`;e.style.opacity=k;d+=`M${x.toFixed(1)} ${(y+23).toFixed(1)} Q${((x+sx)/2).toFixed(1)} ${(cy-10).toFixed(1)} ${sx.toFixed(1)} ${(cy-40).toFixed(1)} `});
-  manySvg.innerHTML=`<path d="${d}"/>`}
+  const X=Math.min(W*.42,560),Hh=Math.min(170,H*.2),cy=sy,r=62*scz+3;$('#many .mh').style.top=Math.max(90,cy-90-Hh-230)+'px';
+  manyLg.forEach((e,i)=>{const n=manyLg.length,u=i/(n-1)*2-1,x=sx+u*X,y=cy-90-Hh*(1-u*u),k=clamp(inn*1.6-Math.abs(u)*.3);
+    e.style.left=x+'px';e.style.top=y+'px';e.style.transform=`scale(${.6+.4*k})`;e.style.opacity=k;
+    const ang=Math.PI*(1.5+u*.42),px=sx+Math.cos(ang)*r,py=cy+Math.sin(ang)*r,nx=Math.cos(ang),ny=Math.sin(ang),y1=y+26;
+    const d=`M${x.toFixed(1)} ${y1.toFixed(1)} C${x.toFixed(1)} ${(y1+Math.max(40,(py-y1)*.55)).toFixed(1)} ${(px+nx*70).toFixed(1)} ${(py+ny*70).toFixed(1)} ${px.toFixed(1)} ${py.toFixed(1)}`;
+    mL[i].setAttribute('d',d);mP[i].setAttribute('d',d);mD[i].setAttribute('cx',px.toFixed(1));mD[i].setAttribute('cy',py.toFixed(1));mL[i].style.opacity=k;mP[i].style.opacity=k;mD[i].style.opacity=k})}
 
 /* ===== Zoom-out to FAQ: the world's pipes continue into the FAQ exactly where the zoom-out leaves them ===== */
 const faqx=$('#faqx'),fx=$('#fx');let FV=localStorage.getItem('hiwFaq2')||'t4';
@@ -650,7 +659,7 @@ window.buildFaqFx=buildFaqFx;function buildFaqFx(){const geo=faqGeo(),t4=FV==='t
     {const gL=geo[1].x+geo[1].w,gR=main.x,M=Math.max(56,(gR-gL)*.07);faqx.style.setProperty('--fl',(gL+M)+'px');faqx.style.setProperty('--fr',(W-gR+M)+'px')}
   }else{// each pipe ends in a dish (like the world's end dish) and rings spread out from it
     const drop=PH?40:120;let maxRy=0;
-    geo.forEach((g,i)=>{const gap=Math.min(...geo.filter(h=>h!==g).map(h=>Math.abs(h.c-g.c))),k0=g.pw/176,dw=Math.min(720*k0,gap*.82),k=dw/720,dh=232*k,top=drop-106*k;html+=`<i class="fp${g.m?' m':''}" style="left:${g.x}px;width:${g.w}px;height:${drop+4}px"></i><img class="dish4" src="assets/hiw/dish.webp?r=45" alt="" style="left:${g.c-dw/2}px;top:${top}px;width:${dw}px;height:${dh}px">`;
+    geo.forEach((g,i)=>{const gap=Math.min(...geo.filter(h=>h!==g).map(h=>Math.abs(h.c-g.c))),k0=g.pw/176,dw=Math.min(720*k0,gap*.66),k=dw/720,dh=232*k,top=drop-106*k;html+=`<i class="fp${g.m?' m':''}" style="left:${g.x}px;width:${g.w}px;height:${drop+4}px"></i><img class="dish4" src="assets/hiw/dish.webp?r=49" alt="" style="left:${g.c-dw/2}px;top:${top}px;width:${dw}px;height:${dh}px">`;
       const R=Math.max(dw,260)*2.4,Ry=R*.18;maxRy=Math.max(maxRy,Ry);for(let k2=0;k2<4;k2++)html+=`<i class="ring4" style="left:${g.c}px;top:${drop+6*k}px;width:${R*2}px;height:${Ry*2}px;animation-delay:${-(k2*1.4+i*.7)}s"></i>`});
     html+=`<div class="pool" style="top:${drop}px"></div>`;faqx.style.setProperty('--fl','48px');faqx.style.setProperty('--fr','48px');faqx.style.setProperty('--t4top',(drop+Math.max(260,maxRy*.9+140))+'px')}
   fx.innerHTML=html;faqx.classList.add('in');placeBalls()}
@@ -663,7 +672,7 @@ document.fonts.ready.then(()=>setFaq(FV));
 
 /* ===== Hero B driver: dome (top arc) → whole sphere → shrinks onto the ball → ball takes over ===== */
 const hbS=$('#heroB .sph'),hbC=$('#heroB .hb-copy');
-function heroBFrame(y0,bx,by,tcx,tcy,scz){const p=clamp(y0/BSf());
+function heroBFrame(y0,bx,by,tcx,tcy,scz){const p=clamp(y0/BSA());
   const ex=W/2+(bx-tcx)*scz,ey=H/2+(by-tcy)*scz,ed=120*scz;            // the ball, on screen
   const D0=PH?Math.max(W*1.7,H*1.05):Math.max(W*1.3,H*1.75),sx=W/2,sy=H*(PH?.2:.22)+D0/2;   // the dome: top arc of a big sphere
   // two moves: the dome rises until you see the whole sphere, then the sphere shrinks onto the ball
@@ -673,7 +682,7 @@ function heroBFrame(y0,bx,by,tcx,tcy,scz){const p=clamp(y0/BSf());
   hbS.style.width=S+'px';hbS.style.transform=`translate(${cx-S/2}px,${cy-S/2}px)`;hbS.style.opacity=1-clamp((p-.9)/.1);
   hbC.style.opacity=1-clamp(p/.28);hbC.style.transform=`translate(-50%,${-70*eo(clamp(p/.4))}px)`;hbC.style.visibility=p>.3?'hidden':'visible';
   $('#heroB').style.visibility=p>=1?'hidden':'visible'}
-function setHero(v){HB=v==='b';localStorage.setItem('hiwHero',v);document.body.classList.toggle('hb',HB);$$('#heroSw button').forEach(b=>b.classList.toggle('on',(b.dataset.h==='b')===HB));buildKF();scrollTo({top:journey.offsetTop,behavior:'instant'})}
+function setHero(v){HB=v==='b';localStorage.setItem('hiwHero2',v);document.body.classList.toggle('hb',HB);$$('#heroSw button').forEach(b=>b.classList.toggle('on',(b.dataset.h==='b')===HB));buildKF();scrollTo({top:journey.offsetTop,behavior:'instant'})}
 $$('#heroSw button').forEach(b=>b.onclick=()=>setHero(b.dataset.h));$$('#heroSw button').forEach(b=>b.classList.toggle('on',(b.dataset.h==='b')===HB));
 $('#hbGo').onclick=e=>{e.preventDefault();scrollTo({top:journey.offsetTop+BSf()+H*.05,behavior:'smooth'})};
 
