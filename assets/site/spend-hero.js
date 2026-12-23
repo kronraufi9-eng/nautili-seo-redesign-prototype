@@ -20,21 +20,31 @@ const inn=$('.inn'),inw=$('.in-w'),inf=$('.in-f');let motes=[],inside=null;
 (function fill(){let q=5;const n=()=>(q=(q*16807)%2147483647)/2147483647;
   // requests hang at different depths, so they stream past the camera on the way in
   for(let i=0;i<400&&motes.length<40;i++){const z=.25+n()*1.5,a=n()*6.283,d=.12+n()*.9,X=Math.cos(a)*d*(1+z*.5),Y=Math.sin(a)*d*(1+z*.5);if(motes.some(m=>Math.hypot(m.X-X,m.Y-Y)<.13))continue;const el=document.createElement('i');el.innerHTML='<b class="bbl"></b>';el.style.setProperty('--w',(-n()*9).toFixed(1)+'s');el.style.setProperty('--t',(6+n()*6).toFixed(1)+'s');inf.appendChild(el);motes.push({el,X,Y,x:Math.cos(a)*d,y:Math.sin(a)*d,z,s:9+n()*17})}})();
-// the pools section comes up from the depth: small and far in the water, then right in front of you
-const pw=$('.pwrap'),pb=$('.pbox');
+// the bubble of the team you dived into comes up from the depth: small and far in the water, then right in front of you
+const pw=$('.pwrap'),pb=$('.pbox'),pc=$('.pools-c'),tgs=$$('.tg'),SP=window.spPools;let target='Platform',vial=null,up=false,flying=0;
+function aim(t){target=t;const i=tgs.findIndex(g=>g.dataset.t===t),wt=190+ +$('.lv rect',tgs[i]).getAttribute('y');vial={cx:796+104*i,wt,my:wt+(624-wt)*.42}}aim('Platform');
+// on low screens the section is pinned a little higher, so the back link and the whole bubble fit; on phones the bubble goes to the top, its team right under it
+function fit(){const l=SP.lens(),H=innerHeight;let S=0;if(l&&innerWidth<=760)S=pb.offsetTop-18;else if(l&&innerWidth>980){const a=pc.offsetTop+10,b=pb.offsetTop+l.offsetTop+l.offsetHeight;if(b>H-14)S=Math.max(0,a-Math.max(14,(H-b+a)/2))}pools.style.top=S?-S.toFixed(1)+'px':''}
+const parts=()=>{const l=SP.lens();return l?$$('.mb',l):pl},clear=()=>{pb.style.scale=pb.style.transformOrigin=pb.style.opacity='';[...pl,...parts()].forEach(o=>o.style.scale=o.style.opacity='')};
 function land(p){const z=seg(p,.64,.92),I=z>=1;R.classList.toggle('near',p>.8);pw.style.visibility=z>0?'visible':'';inw.style.setProperty('--lt',seg(p,.64,.86).toFixed(3));
-  if(I!==inside){inside=I;R.classList.toggle('in',I)}
-  if(I||z<=0){pb.style.scale=pb.style.transformOrigin='';pl.forEach(o=>o.style.scale=o.style.opacity='');return}
-  const s=pools.getBoundingClientRect(),e=1-Math.pow(1-z,2.4);pb.style.transformOrigin=`${(innerWidth/2-s.left-pb.offsetLeft).toFixed(1)}px ${(innerHeight/2-s.top-pb.offsetTop).toFixed(1)}px`;pb.style.scale=Math.exp(Math.log(.14)*(1-e)).toFixed(4);
-  pl.forEach((o,i)=>{const k=seg(z,i*.05,.62+i*.07);o.style.opacity=seg(k,0,.45).toFixed(3);o.style.scale=(.45+.55*(1-Math.pow(1-k,3))).toFixed(4)})}
-function unland(){pw.style.visibility='';pb.style.scale=pb.style.transformOrigin='';pl.forEach(o=>o.style.scale=o.style.opacity='')}
+  if(z<=0)up=false;else if(!up){up=SP.show(target);fit()}
+  if(I!==inside){if(inside&&!I){clear();const t=SP.team();if(t&&t!==target)aim(t)}inside=I;R.classList.toggle('in',I);if(I)clear()}
+  if(p<=.47&&!flying&&target!=='Platform')aim('Platform');
+  if(I||z<=0)return;
+  const s=pools.getBoundingClientRect(),e=1-Math.pow(1-z,2.4);pb.style.transformOrigin=`${(innerWidth/2-s.left-pb.offsetLeft).toFixed(1)}px ${(innerHeight/2-s.top-pb.offsetTop).toFixed(1)}px`;pb.style.scale=Math.exp(Math.log(.14)*(1-e)).toFixed(4);pb.style.opacity=seg(z,0,.16).toFixed(3);
+  parts().forEach((o,i)=>{const k=seg(z,.1+i*.045,.6+i*.045);o.style.opacity=seg(k,0,.45).toFixed(3);o.style.scale=(.3+.7*(1-Math.pow(1-k,3))).toFixed(4)})}
+function unland(){pw.style.visibility=pools.style.top='';up=false;stop();aim('Platform');SP.show(null);clear()}
+// click a vial: the page scrolls itself through the glass and into that team
+const stop=()=>{cancelAnimationFrame(flying);flying=0};['wheel','touchstart','keydown','pointerdown'].forEach(n=>addEventListener(n,()=>flying&&stop(),{passive:true}));
+window.spHero={to(t){stop();aim(t);const a=scrollY,b=a+wrap.getBoundingClientRect().top+(wrap.offsetHeight-innerHeight)*.96,t0=performance.now(),ms=2900;
+  (function f(n){const k=cl((n-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;scrollTo({top:a+(b-a)*e,behavior:'instant'});flying=k<1?requestAnimationFrame(f):0})(t0)}};
 function dive(d,p){const o=seg(d,.3,.62);R.style.setProperty('--q',(1-seg(d,0,.22)).toFixed(3));if(d>0)R.style.setProperty('--t',(1-seg(d,0,.12)).toFixed(3));
   inn.style.visibility=d>.2?'visible':'hidden';inw.style.opacity=o.toFixed(3);inf.style.opacity=(o*(1-seg(p,.7,.83))).toFixed(3);svg.style.visibility=d>=.98?'hidden':'';
   if(d<=0)return;
   // hold the water's middle and pull it to the middle of the screen while the glass opens around you
-  const W=innerWidth,H=innerHeight,r=svg.getBoundingClientRect(),b=sh.getBoundingClientRect(),u=svg.clientWidth/632,S=Math.max(W,H*.5)/(60*u)*1.25,s=Math.exp(Math.log(S)*(d<.5?2*d*d:1-Math.pow(-2*d+2,2)/2)),k=io(seg(d,0,.62)),ax=r.left-b.left+56*u,ay=r.top-b.top+430*u,X=ax+(b.width/2-ax)*k,Y=ay+(H/2-ay)*k;
-  cam.setAttribute('transform',`translate(${(796*(1-s)+(X-ax)/u).toFixed(3)} ${(430*(1-s)+(Y-ay)/u).toFixed(3)}) scale(${s.toFixed(4)})`);
-  const off=inn.getBoundingClientRect().left-b.left,m=s*u,L=X-off-30*m,T=Y-(430-290)*m,Q=X-off+30*m,B=Y+(624-430)*m;
+  const W=innerWidth,H=innerHeight,r=svg.getBoundingClientRect(),b=sh.getBoundingClientRect(),u=svg.clientWidth/632,{cx,wt,my}=vial,S=Math.max(W/60,H/(624-wt)/.84)/u*1.25,s=Math.exp(Math.log(S)*(d<.5?2*d*d:1-Math.pow(-2*d+2,2)/2)),k=io(seg(d,0,.62)),ax=r.left-b.left+(cx-740)*u,ay=r.top-b.top+my*u,X=ax+(b.width/2-ax)*k,Y=ay+(H/2-ay)*k;
+  cam.setAttribute('transform',`translate(${(cx*(1-s)+(X-ax)/u).toFixed(3)} ${(my*(1-s)+(Y-ay)/u).toFixed(3)}) scale(${s.toFixed(4)})`);
+  const off=inn.getBoundingClientRect().left-b.left,m=s*u,L=X-off-30*m,T=Y-(my-wt)*m,Q=X-off+30*m,B=Y+(624-my)*m;
   inw.style.clipPath=inf.style.clipPath=d>=1?'none':`inset(${T.toFixed(1)}px ${(W-Q).toFixed(1)}px ${(H-B).toFixed(1)}px ${L.toFixed(1)}px round 0 0 ${(30*m).toFixed(1)}px ${(30*m).toFixed(1)}px)`;
   const f=seg(d,.25,1),fe=1-Math.pow(1-f,2);motes.forEach(t=>{const g=.18+fe*(.82+t.z*.5);t.el.style.transform=`translate(${(W/2+t.x*W*.62*g).toFixed(1)}px,${(H/2+t.y*H*.7*g).toFixed(1)}px) scale(${(t.s/18*(.3+fe*.7)*(.55+t.z*.55)).toFixed(3)})`})}
 function tick(t){raf=0;const p=prog(),dt=Math.min(3,last?(t-last)/16.7:1);last=t;cur+=(p-cur)*(1-Math.pow(.88,dt));if(Math.abs(p-cur)<.0004)cur=p;place(cur);if(cur!==p)raf=requestAnimationFrame(tick);else last=0}
@@ -71,5 +81,5 @@ function gather(){const now=performance.now(),src=$('.gl',V).getBoundingClientRe
 function watch(){ob&&ob.disconnect();if(!on()||C())return formed();const r=$('.pbox').getBoundingClientRect();if(r.bottom<0)return formed();pools.classList.add('prep');ob=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){ob.disconnect();gather()}},{rootMargin:'0px 0px -38% 0px'});ob.observe($('.pbox'))}
 $$('.tg').forEach(x=>x.addEventListener('click',()=>{if(on()&&pools.classList.contains('prep')){ob&&ob.disconnect();formed()}},true));
 function reset(){mark();if(raf){cancelAnimationFrame(raf);raf=0}glass=[];drops=[];homes=[];clearTimeout(arm);broken=false;V.classList.remove('crk','brk');R.classList.remove('broke','up','in','near');inside=null;unland();inn.style.visibility='';svg.style.visibility='';['--q','--e','--t','--l','--c','--ty'].forEach(k=>R.style.removeProperty(k));$$('.big-l .b').forEach(b=>{b._y=b._y||+b.getAttribute('y');b.setAttribute('y',b._y+(innerWidth<=760?2.5:0))});cam.removeAttribute('transform');if(on()){cur=prog();if(!C()&&cur>.72){broken=true;V.classList.add('brk');R.classList.add('broke')}place(cur)}watch()}
-addEventListener('scroll',kick,{passive:true});addEventListener('resize',()=>{size();if(on()){place(cur);kick()}});reset();document.fonts&&document.fonts.ready.then(()=>on()&&place(cur));
+addEventListener('scroll',kick,{passive:true});addEventListener('resize',()=>{size();if(on()){if(C()&&up)fit();place(cur);kick()}});reset();document.fonts&&document.fonts.ready.then(()=>on()&&place(cur));
 })();

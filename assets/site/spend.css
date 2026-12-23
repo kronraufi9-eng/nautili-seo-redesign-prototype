@@ -158,8 +158,9 @@ button.mb{cursor:pointer}button.mb:hover{box-shadow:inset 0 0 0 1.2px rgba(47,95
 .in-w::before{content:"";position:absolute;inset:0;opacity:var(--lt,0);background:#F7F9FA}
 .in-f i{position:absolute;left:0;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;transition:opacity .6s}.in-f b{width:100%;height:100%;opacity:.8;animation:rq var(--t) ease-in-out var(--w) infinite alternate}@keyframes rq{from{transform:translate(-3px,16px)}to{transform:translate(4px,-18px)}}
 /* the pools section waits, pinned, inside the water; you fly up to it and then it scrolls on like any section */
-.hc .pwrap{position:relative;z-index:5;margin-top:calc(-100vh - 130vh);margin-top:calc(-100svh - 130vh);visibility:hidden}.hc .pwrap::after{content:"";display:block;height:130vh}
+.hc .pwrap{position:relative;z-index:5;margin-top:calc(-100vh - 150vh);margin-top:calc(-100svh - 150vh);visibility:hidden}.hc .pwrap::after{content:"";display:block;height:150vh}
 .hc .pwrap .pools{position:sticky;top:0}.hc .pools-c{opacity:0;translate:0 18px;transition:opacity .35s,translate .35s}.hc.near .pools-c{opacity:1;translate:none;transition:opacity .8s var(--ease),translate .9s var(--ease)}
+@media (max-width:760px){.hc .pwrap{margin-top:calc(-100svh - 200vh)}.hc .pwrap::after{height:200vh}}
 .hc:not(.near) .pools-c>*{opacity:0!important}
 .hc:not(.in) .pwrap,.hc:not(.in) .pwrap *{pointer-events:none!important}
 @media (max-width:980px){
