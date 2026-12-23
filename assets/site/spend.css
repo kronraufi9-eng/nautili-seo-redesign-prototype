@@ -168,3 +168,8 @@ button.mb{cursor:pointer}button.mb:hover{box-shadow:inset 0 0 0 1.2px rgba(47,95
 }
 /* inside a pool: the bubble and the story sit lower, the way back stays where it is */
 @media (min-width:981px){.lens{top:calc(1.5% + 48px)}.crumbs{margin-bottom:62px}}
+/* next team, top right */
+.nx{position:absolute;z-index:4;right:0;top:0;display:flex;align-items:center;gap:12px;font-size:14px;color:var(--steel);cursor:pointer;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}.zoomed .nx{opacity:1;visibility:visible;transition-delay:.25s}.hc:not(.near) .nx{opacity:0}
+.nx i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px rgba(104,148,180,.4),0 14px 26px -16px rgba(47,95,126,.55);transition:background .25s,color .25s}.nx svg{transition:translate .35s var(--ease)}
+.nx:hover i{background:var(--ink);color:#fff}.nx:hover svg{translate:2px 0}.nx:focus-visible{outline:2px solid var(--steel);outline-offset:5px;border-radius:999px}
+@media (max-width:980px){.nx{top:calc(100% + 24px)}}

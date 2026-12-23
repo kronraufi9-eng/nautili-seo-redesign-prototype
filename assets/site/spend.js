@@ -60,6 +60,15 @@ function dive(t){const p=pools.find(x=>x.dataset.t===t);if(stack.length)return;p
 // in hero C the section is pinned while you fly up to it, with one team already open
 const pw=$('.pwrap'),HC=()=>document.documentElement.classList.contains('hc'),held=()=>HC()?Math.max(0,pw.getBoundingClientRect().bottom-sec.getBoundingClientRect().bottom):0;
 function toPools(){sec.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}
+// the arrow, top right: swim on to the next team, in the order of the vials
+const ORD=$$('.tg').map(g=>g.dataset.t).filter(t=>DATA[t]),nx=document.createElement('button');nx.type='button';nx.className='nx';nx.innerHTML='<span></span><i><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></i>';stage.appendChild(nx);
+const after=t=>ORD[(ORD.indexOf(t)+1)%ORD.length];
+nx.addEventListener('click',e=>{e.stopPropagation();if(busy||!stack.length)return;const old=stack.at(-1),t=after(stack[0].t),k=kb;kb=false;
+  while(stack.length>1)stack.shift().el.remove();stack=[];old.j&&old.j.stop();busy=true;stage.classList.add('busy');
+  const d=DATA[t],one=d.kids.length===1,st={t,src:pools.find(p=>p.dataset.t===t)};prev(t);st.el=lensFor(one?d.kids[0].parts:d.kids,!one);stage.appendChild(st.el);panel(st);kb=k;stack.push(st);
+  const A=old.el.animate([{transform:'none',opacity:1},{transform:'translate(-7%,12%) scale(.76)',opacity:0}],{fill:'both',duration:RM?0:360,easing:'cubic-bezier(.5,0,.8,.5)'}),B=st.el.animate([{transform:'translate(26%,12%) scale(.76)',opacity:0},{opacity:1,offset:.5},{transform:'none',opacity:1}],{fill:'both',duration:RM?0:820,delay:RM?0:280,easing:'cubic-bezier(.2,.75,.25,1)'});
+  if(!RM)$$('.mb',st.el).forEach((b,i)=>b.animate([{scale:.4,opacity:0},{scale:1.05,opacity:1,offset:.7},{scale:1,opacity:1}],{duration:700,delay:380+i*45,easing:'ease-out',fill:'backwards'}));
+  Promise.all([A.finished,B.finished]).then(()=>{old.el.remove();B.cancel();busy=false;stage.classList.remove('busy');st.j=jelly(st.el,$$('.mb',st.el),()=>!busy&&stack.at(-1)===st,true)})});
 window.spPools={team:()=>stack.length?stack[0].t:null,lens:()=>stack.length?stack.at(-1).el:null,
   show(t){if(busy)return false;while(stack.length){const m=stack.pop();m.j&&m.j.stop();m.el.remove()}
     p0.classList.toggle('off',!!t);p0.inert=!!t;sec.classList.toggle('zoomed',!!t);if(!t){pp.hidden=true;return true}
@@ -78,6 +87,7 @@ function panel(st){const d=DATA[st.t],w=st.who,one=!w&&d.kids.length===1?d.kids[
   const line=w?`${w.ag?'An agent in':'On'} ${w.ag?st.t:w.tool+', in '+st.t}. ${q.toLocaleString('en-US')} requests at about $${per<.1?per.toFixed(3):per.toFixed(2)} each. ${w.parts.length>1?`${w.parts[0].n} is ${Math.round(w.parts[0].v/v*100)}% of it.`:`All of it is ${w.parts[0].n}.`}`
    :one?`${one.n} runs all of it: ${q.toLocaleString('en-US')} requests at about $${per.toFixed(3)} each, from ${one.parts.length} ${st.t==='CX'?'queues':'repos'}.`
    :`${Math.round(d.v/d.b*100)}% of a ${usd(d.b)} budget, across ${q.toLocaleString('en-US')} requests. ${d.kids[0].n} spends the most.`;
+  const nt=after(st.t);$('span',nx).textContent=nt;nx.setAttribute('aria-label','Next team: '+nt);
   pp.hidden=false;pp.classList.remove('sw');void pp.offsetWidth;pp.classList.add('sw');
   pp.innerHTML=`<div class="crumbs"><button type="button" class="bk" data-o="${w?2:1}">All teams</button>${w?`<span>/</span><button type="button" data-o="1">${st.t}</button>`:''}</div><h3>${w?w.n:st.t}<span>${usd(v)}</span></h3><p class="p">${line}</p>
   <div class="days"><div class="dh"><span>DAY BY DAY</span><b>Peak ${lab(pk)}</b></div><div class="dtip"></div><div class="db" tabindex="0" role="group" aria-label="Spend by day. Use the arrow keys.">${dd.map((x,i)=>`<i class="${i%7===4||i%7===5?'we':''}" style="--v:${(x/mx*100).toFixed(1)};--i:${i}"></i>`).join('')}</div><div class="dl"><span>1 DEC</span><span>22 DEC</span></div></div>
