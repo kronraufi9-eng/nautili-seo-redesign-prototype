@@ -5,7 +5,7 @@ const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const tip=$('.ttip'),tide=$('.tide');
 $$('.tg').forEach(g=>{const show=()=>{const r=$('.gl',g).getBoundingClientRect(),t=tide.getBoundingClientRect();tip.textContent=`${g.dataset.p}% of a ${usd(g.dataset.b)} budget`;tip.style.left=Math.max(0,Math.min(t.width-tip.offsetWidth,r.left-t.left+r.width/2-tip.offsetWidth/2))+'px';tip.style.top=(r.top-t.top-46)+'px';tip.classList.add('on')},hide=()=>tip.classList.remove('on');
   g.addEventListener('mouseenter',show);g.addEventListener('mouseleave',hide);g.addEventListener('focus',()=>{if(g.matches(':focus-visible'))show()});g.addEventListener('blur',hide);
-  const go=()=>{hide();pick(g.dataset.t);$('#pools').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})};g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+  const go=()=>{hide();pick(g.dataset.t);toPools()};g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
 // numbers count up with the water
 const nums=$$('.tl-r span');if(!RM){const T=nums.map(n=>+n.dataset.v);const run=()=>{const t0=performance.now();(function f(t){const k=1-Math.pow(1-Math.min(1,(t-t0)/2000),3);nums.forEach((n,i)=>n.textContent=usd(T[i]*k));if(k<1)requestAnimationFrame(f)})(t0)};
   const h=document.documentElement;if(h.classList.contains('ready'))run();else new MutationObserver((m,o)=>{if(h.classList.contains('ready')){o.disconnect();run()}}).observe(h,{attributes:true,attributeFilter:['class']})}
@@ -56,8 +56,12 @@ function enter(src,st){if(busy)return;busy=true;const from=layer(),d=DATA[st.t],
   const p=fly(from,st.el,src,false);stack.push(st);p.then(()=>{from.classList.add('off');from.inert=true;busy=false;stage.classList.remove('busy');st.j=jelly(st.el,$$('.mb',st.el),()=>!busy&&stack.at(-1)===st,true)})}
 function out(n=1){if(busy||!stack.length)return;busy=true;const st=stack.pop();while(--n>0&&stack.length){const m=stack.pop();m.el.remove();st.src=m.src}const to=layer();to.classList.remove('off');to.inert=false;stage.classList.add('busy');if(stack.length)panel(stack.at(-1));else{sec.classList.remove('zoomed');pp.hidden=true}
   fly(to,st.el,st.src,true).then(()=>{st.el.remove();st.j&&st.j.stop();busy=false;stage.classList.remove('busy');if(!stack.length)jp.kick();else stack.at(-1).j.kick();if(kb)st.src.focus({preventScroll:true})})}
-function dive(t){const p=pools.find(x=>x.dataset.t===t);if(stack.length)return;prev(t);enter(p,{t});setTimeout(()=>{const r=stack[0].el,sm=innerWidth<=980,k=sm?0:$('.crumbs',pp).getBoundingClientRect().top-stage.getBoundingClientRect().top-r.offsetTop,h=r.offsetHeight-k,y=stage.getBoundingClientRect().top+r.offsetTop+k,m=sm?18:Math.max(14,(innerHeight-h)/2);if(sm||y<0||y+h>innerHeight)scrollBy({top:y-m,behavior:RM?'auto':'smooth'})},60)}
-function pick(t){const go=()=>dive(t);if(stack.length){out(9);setTimeout(go,MS+80)}else setTimeout(go,RM?0:650)}
+function dive(t){const p=pools.find(x=>x.dataset.t===t);if(stack.length)return;prev(t);enter(p,{t});setTimeout(()=>{const r=stack[0].el,sm=innerWidth<=980,k=sm?0:$('.crumbs',pp).getBoundingClientRect().top-stage.getBoundingClientRect().top-r.offsetTop,h=r.offsetHeight-k,y=stage.getBoundingClientRect().top+r.offsetTop+k,m=sm?18:Math.max(14,(innerHeight-h)/2);const hd=held();if((sm||y<0||y+h>innerHeight)&&!(hd&&y<m))scrollBy({top:y-m+hd,behavior:RM?'auto':'smooth'})},60)}
+// in hero C the section is pinned while you fly up to it: scroll to where it lets go, and open the pool once you are there
+const pw=$('.pwrap'),HC=()=>document.documentElement.classList.contains('hc'),held=()=>HC()?Math.max(0,pw.getBoundingClientRect().bottom-sec.getBoundingClientRect().bottom):0;
+function toPools(){if(!HC())return sec.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});scrollTo({top:scrollY+pw.getBoundingClientRect().bottom-sec.offsetHeight,behavior:'smooth'})}
+$$('a[href="#pools"]').forEach(a=>a.addEventListener('click',e=>{if(HC()){e.preventDefault();toPools()}}));
+function pick(t){const t0=performance.now(),go=()=>{if(HC()&&!document.documentElement.classList.contains('in')){if(performance.now()-t0<6000)setTimeout(go,80);return}dive(t)};if(stack.length){out(9);setTimeout(go,MS+80)}else setTimeout(go,RM?0:650)}
 let kb=false;addEventListener('keydown',e=>{kb=true;if(e.key==='Escape'&&stack.length)out()});addEventListener('pointerdown',()=>kb=false);
 stage.addEventListener('click',e=>{if(stack.length&&!e.target.closest('.lens'))out()});
 // --- the story next to the lens
